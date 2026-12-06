@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analogizer para Analogue Pocket: vídeo analógico, mandos SNAC y pistolas</title>
-<meta name="description" content="Analogizer es un adaptador FPGA que lleva vídeo analógico (RGBS, YPbPr, Y/C, RGBHV), mandos originales y pistolas de luz a los cores de Analogue Pocket.">
+<meta name="description" content="Analogizer es un adaptador FPGA que lleva vídeo analógico (RGBS, YPbPr, Y/C, RGBHV), mandos originales y pistolas de luz a los cores de Analogue Pocket. Fotos, mandos compatibles, cores, cables y precios.">
 <meta property="og:title" content="Analogizer para Analogue Pocket: vídeo analógico, mandos SNAC y pistolas">
-<meta property="og:description" content="Analogizer es un adaptador FPGA que lleva vídeo analógico (RGBS, YPbPr, Y/C, RGBHV), mandos originales y pistolas de luz a los cores de Analogue Pocket.">
+<meta property="og:description" content="Analogizer es un adaptador FPGA que lleva vídeo analógico (RGBS, YPbPr, Y/C, RGBHV), mandos originales y pistolas de luz a los cores de Analogue Pocket. Fotos, mandos compatibles, cores, cables y precios.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
@@ -14,38 +14,76 @@
 body{margin:0;background:#101418}
 a{color:#FFB224}a:hover{color:#FFD07A}
 .hd{font:600 12px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#A4AEB8}
-.r{display:grid;grid-template-columns:1.1fr .9fr 2.3fr 1.2fr;gap:12px;align-items:center;padding:14px 20px;min-width:860px;font:400 15px/1.35 Inter,sans-serif}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;padding:0 0 8px;font-size:15px}
+.nav a{color:#C4CCD3;text-decoration:none}.nav a:hover{color:#FFB224}
+.sec{padding-bottom:72px;display:flex;flex-direction:column;gap:20px;scroll-margin-top:16px}
+.sec h2{margin:0;font:700 36px/1.1 'Space Grotesk',sans-serif}
+.lead{margin:0;color:#A4AEB8;max-width:780px}
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.cards>.card{flex:1 1 300px;min-width:0}
+.card{background:#181E24;border:1px solid #2A323A;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card h3{margin:0;font:700 22px/1.2 'Space Grotesk',sans-serif}
+.card p{margin:0;color:#C4CCD3}
+.card ul{margin:0;padding-left:20px;color:#C4CCD3;display:flex;flex-direction:column;gap:6px}
+.card li::marker{color:#FFB224}
+.t{background:#181E24;border:1px solid #2A323A;border-radius:14px;overflow-x:auto}
+.r{display:grid;grid-template-columns:var(--cols);gap:12px;align-items:start;padding:14px 20px;min-width:var(--minw,760px);font:400 15px/1.4 Inter,sans-serif}
 .r+.r{border-top:1px solid #2A323A}
+.r.h{background:#13181D;font:600 12px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#A4AEB8;align-items:center}
+.r.g{background:#151B21;font:700 13px/1.2 'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FFB224;padding:10px 20px}
+.r b{font-weight:600}
+.m{color:#A4AEB8}
+@media(max-width:700px){.t{overflow-x:visible}.r{min-width:0!important;grid-template-columns:1fr!important;gap:4px;padding:12px 16px}.r.h{display:none}.r>div:empty{display:none}.r>div[data-l]:not(:first-child)::before{content:attr(data-l);display:block;color:#8A95A0;font:600 11px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}}
 .ok{color:#4FD1C5;font-weight:600}
 .btn{display:inline-block;background:#FFB224;color:#101418;font:600 16px/1 Inter,sans-serif;padding:16px 28px;border-radius:10px;text-decoration:none;min-height:18px}
 .btn:hover{background:#FFD07A;color:#101418}
+.btn2{display:inline-block;border:1px solid #3A444D;color:#E9EDF0;font:600 16px/1 Inter,sans-serif;padding:15px 24px;border-radius:10px;text-decoration:none}
+.btn2:hover{border-color:#FFB224;color:#FFB224}
+.pill{border:1px solid #3A444D;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;display:inline-block}
+.chip{display:inline-block;border:1px solid #3A444D;border-radius:8px;padding:4px 10px;font-size:14px;color:#E9EDF0;background:#13181D}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .pr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #2A323A;padding-top:12px}
 .pr b{white-space:nowrap}
+.gal{column-width:300px;column-gap:16px}
+.gal figure{break-inside:avoid;margin:0 0 16px;display:flex;flex-direction:column;gap:8px}
+.gal img,.pg img{width:100%;height:auto;display:block;border-radius:10px;background:#181E24}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
+.pg3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.pg figure,.ph{margin:0;display:flex;flex-direction:column;gap:8px}
+.pg .crop img{aspect-ratio:4/3;object-fit:cover}
+.cap b{display:block;font-weight:600}
+.cap span{display:block;color:#A4AEB8;font-size:14px;line-height:1.4}
+.stats{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:64px}
+.stat{flex:1 1 200px;border-top:2px solid #FFB224;padding-top:12px;display:flex;flex-direction:column;gap:2px}
+.stat b{font:700 40px/1 'Space Grotesk',sans-serif;color:#FFB224}
+.stat span{color:#C4CCD3;font-size:15px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step i{flex:none;width:36px;height:36px;border-radius:50%;background:#FFB224;color:#101418;font:700 18px/36px 'Space Grotesk',sans-serif;text-align:center;font-style:normal}
+.step p{margin:0;color:#C4CCD3}.step b{color:#E9EDF0}
+.faq{border-top:1px solid #2A323A;padding:16px 0;display:flex;flex-direction:column;gap:6px}
+.faq b{font:700 18px/1.3 'Space Grotesk',sans-serif}
+.faq p{margin:0;color:#C4CCD3;max-width:820px}
 </style>
 </head>
 <body>
 <div style="background:#101418;color:#E9EDF0;font-family:Inter,sans-serif;font-size:16px;line-height:1.5">
-
 <div style="max-width:1120px;margin:0 auto;padding:0 24px">
 
-<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 0">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 0 12px">
 <div style="font:700 22px/1 'Space Grotesk',sans-serif;letter-spacing:.04em">ANALOGIZER <span style="font:500 14px/1 Inter,sans-serif;color:#A4AEB8;letter-spacing:0">para Analogue Pocket</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"><a href="../" hreflang="en" lang="en" style="color:#A4AEB8;font-weight:500;text-decoration:none">English</a><a href="#comprar" style="color:#FFB224;font-weight:600;text-decoration:none">Precio y compra ↓</a></div>
+<a href="../" hreflang="en" lang="en" style="color:#A4AEB8;font-weight:500;text-decoration:none">English</a>
 </div>
+<nav class="nav" aria-label="Secciones"><a href="#action">En acción</a><a href="#video">Vídeo</a><a href="#controllers">Mandos</a><a href="#cores">Cores</a><a href="#hardware">Hardware</a><a href="#start">Primeros pasos</a><a href="#faq">FAQ</a><a href="#comprar">Comprar</a></nav>
 
-<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:40px 0 64px">
+
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:40px 0 48px">
 <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:24px">
 <h1 style="margin:0;font:700 56px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.01em">Tu Analogue Pocket, en una CRT.</h1>
-<p style="margin:0;font-size:18px;color:#C4CCD3">Salida de vídeo analógica, mandos originales (SNAC) y pistola de luz para tus cores favoritos, con un adaptador FPGA.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<span style="border:1px solid #3A444D;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px">RGBS</span>
-<span style="border:1px solid #3A444D;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px">RGsB</span>
-<span style="border:1px solid #3A444D;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px">YPbPr</span>
-<span style="border:1px solid #3A444D;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px">Y/C</span>
-<span style="border:1px solid #3A444D;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px">RGBHV</span>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<p style="margin:0;font-size:18px;color:#C4CCD3">Salida de vídeo analógica, mandos originales (SNAC) y pistolas de luz para tus cores favoritos, con un adaptador FPGA.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill">RGBS</span><span class="pill">RGsB</span><span class="pill">YPbPr</span><span class="pill">Y/C</span><span class="pill">RGBHV</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
 <a class="btn" href="#comprar">Comprar Analogizer</a>
+<a class="btn2" href="#action">Míralo en acción</a>
 <span style="color:#A4AEB8">desde <strong style="color:#E9EDF0">54,95 €</strong></span>
 </div>
 </div>
@@ -54,106 +92,230 @@ a{color:#FFB224}a:hover{color:#FFD07A}
 </div>
 </div>
 
-<div style="display:flex;flex-wrap:wrap;gap:20px;padding-bottom:72px">
-<div style="flex:1 1 300px;background:#181E24;border:1px solid #2A323A;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div class="stats">
+<div class="stat"><b>5</b><span>señales de vídeo analógico</span></div>
+<div class="stat"><b>8</b><span>familias de mandos originales</span></div>
+<div class="stat"><b>3</b><span>pistolas de luz</span></div>
+<div class="stat"><b>25+</b><span>cores con soporte Analogizer</span></div>
+</div>
+
+<div class="cards" style="padding-bottom:72px">
+<div class="card">
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFB224" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-<h3 style="margin:0;font:700 22px/1.2 'Space Grotesk',sans-serif">Vídeo analógico</h3>
-<p style="margin:0;color:#C4CCD3">RGBS, RGsB, YPbPr, Y/C y RGBHV hacia tu CRT, tu PVM o un monitor SVGA, por un conector VGA.</p>
+<h3>Vídeo analógico</h3>
+<p>RGBS, RGsB, YPbPr, Y/C y RGBHV hacia tu CRT, tu PVM o un monitor SVGA, por un conector VGA. Es la señal propia del core: resolución y frecuencia originales.</p>
 </div>
-<div style="flex:1 1 300px;background:#181E24;border:1px solid #2A323A;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div class="card">
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFB224" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/></svg>
-<h3 style="margin:0;font:700 22px/1.2 'Space Grotesk',sans-serif">Mandos originales (SNAC)</h3>
-<p style="margin:0;color:#C4CCD3">Neo Geo y arcade (DB15), NES, SNES, PC Engine, Mega Drive, PlayStation, N64, y teclado y ratón PS/2.</p>
+<h3>Mandos originales (SNAC)</h3>
+<p>Neo Geo y arcade (DB15), NES, SNES, PC Engine, Mega Drive, PlayStation, N64, y teclado y ratón PS/2. Y mandos Bluetooth con un receptor 8BitDo.</p>
 </div>
-<div style="flex:1 1 300px;background:#181E24;border:1px solid #2A323A;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<div class="card">
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFB224" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>
-<h3 style="margin:0;font:700 22px/1.2 'Space Grotesk',sans-serif">Pistola de luz</h3>
-<p style="margin:0;color:#C4CCD3">Zapper en el core NES, Light Phaser en Master System y GunCon en PlayStation.</p>
+<h3>Pistolas de luz</h3>
+<p>Zapper en el core NES, Light Phaser en Master System y GunCon en PlayStation.</p>
 </div>
 </div>
 
-<div style="padding-bottom:72px;display:flex;flex-direction:column;gap:20px">
-<div style="display:flex;flex-direction:column;gap:8px">
-<h2 style="margin:0;font:700 36px/1.1 'Space Grotesk',sans-serif">Cuatro salidas. El mismo juego.</h2>
-<p style="margin:0;color:#A4AEB8">Cuatro fotos del mismo juego, en la misma CRT. Calidad recomendada, de mejor a peor: RGB por SCART, YPbPr, S-Video, compuesto y SVGA.</p>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:16px">
-<figure style="flex:1 1 220px;margin:0;display:flex;flex-direction:column;gap:8px">
-<img loading="lazy" src="../assets/v_rgbs.jpg" alt="Juego en una CRT con vídeo RGBS" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block">
-<figcaption><strong>RGBS</strong><br><span style="color:#A4AEB8;font-size:14px">SCART o BNC (PVM)</span></figcaption>
-</figure>
-<figure style="flex:1 1 220px;margin:0;display:flex;flex-direction:column;gap:8px">
-<img loading="lazy" src="../assets/v_ypbpr.jpg" alt="Juego en una CRT con vídeo YPbPr" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block">
-<figcaption><strong>YPbPr</strong><br><span style="color:#A4AEB8;font-size:14px">Componentes, 3 RCA</span></figcaption>
-</figure>
-<figure style="flex:1 1 220px;margin:0;display:flex;flex-direction:column;gap:8px">
-<img loading="lazy" src="../assets/v_comp.jpg" alt="Juego en una CRT con vídeo compuesto" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block">
-<figcaption><strong>Compuesto</strong><br><span style="color:#A4AEB8;font-size:14px">RCA, con adaptador Y/C activo</span></figcaption>
-</figure>
-<figure style="flex:1 1 220px;margin:0;display:flex;flex-direction:column;gap:8px">
-<img loading="lazy" src="../assets/v_yc.jpg" alt="Juego en una CRT con vídeo Y/C en PAL" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block">
-<figcaption><strong>Y/C (PAL)</strong><br><span style="color:#A4AEB8;font-size:14px">S-Video, MiniDIN4</span></figcaption>
-</figure>
+
+<div id="action" class="sec">
+<h2>Cores reales, CRT reales</h2>
+<p class="lead">Fotos de hardware real: una Analogue Pocket con Analogizer, una CRT y mandos originales. Sin montajes.</p>
+<div class="gal">
+<figure><img src="../assets/act_snes.jpg" alt="Dos mandos de SNES delante de una CRT Sony con Stunt Race FX, con la Pocket y Analogizer" loading="lazy"><figcaption class="cap"><b>SNES · Stunt Race FX</b><span>Core SNES con mandos originales de SNES.</span></figcaption></figure>
+<figure><img src="../assets/act_sonic.jpg" alt="Sonic the Hedgehog 2 en una CRT, con la Pocket y Analogizer delante" loading="lazy"><figcaption class="cap"><b>Mega Drive · Sonic the Hedgehog 2</b><span>La imagen de la CRT junto a la pantalla de la propia Pocket.</span></figcaption></figure>
+<figure><img src="../assets/act_doom.jpg" alt="The Ultimate Doom en una CRT Sony, con la Pocket en un soporte y un DualShock 2" loading="lazy"><figcaption class="cap"><b>Doom · port nativo</b><span>Doom en la Pocket, jugado con un DualShock 2.</span></figcaption></figure>
+<figure><img src="../assets/gun.jpg" alt="Pocket con Analogizer, CRT Sony, adaptador SNAC PSX y pistola GunCon" loading="lazy"><figcaption class="cap"><b>PlayStation · GunCon</b><span>Core PlayStation con pistola GunCon, adaptador SNAC PSX y cable de sincronía.</span></figcaption></figure>
+<figure><img src="../assets/act_psx_race.jpg" alt="Un juego de carreras en una CRT Sony con la Pocket en un soporte y un DualShock delante" loading="lazy"><figcaption class="cap"><b>PlayStation · DualShock</b><span>Core PlayStation con un DualShock en el adaptador SNAC PSX.</span></figcaption></figure>
+<figure><img src="../assets/act_arcade.jpg" alt="Arcade Sunset Riders en una CRT con un joystick arcade casero y la Pocket" loading="lazy"><figcaption class="cap"><b>Arcade · Sunset Riders</b><span>Un core arcade jugado con un joystick de arcade.</span></figcaption></figure>
+<figure><img src="../assets/act_n64.jpg" alt="Mario Tennis en una CRT Sony con la Pocket en un soporte y dos mandos de N64" loading="lazy"><figcaption class="cap"><b>Nintendo 64 · Mario Tennis</b><span>Core N64 con mandos originales de N64.</span></figcaption></figure>
+<figure><img src="../assets/act_dualshock.jpg" alt="Una CRT Sony, la Pocket con Analogizer y un mando de PlayStation delante" loading="lazy"><figcaption class="cap"><b>Mando de PlayStation</b><span>Un mando de PlayStation conectado por SNAC, en una CRT Sony.</span></figcaption></figure>
+<figure><img src="../assets/act_cps1.jpg" alt="Un arcade Capcom CPS1 en una CRT con la Pocket y un mando" loading="lazy"><figcaption class="cap"><b>Arcade · Capcom CPS1</b><span>Un core arcade CPS1 con un mando nativo.</span></figcaption></figure>
 </div>
 </div>
 
-<div style="padding-bottom:72px;display:flex;flex-direction:column;gap:20px">
-<div style="display:flex;flex-direction:column;gap:8px">
-<h2 style="margin:0;font:700 36px/1.1 'Space Grotesk',sans-serif">Cores con Analogizer</h2>
-<p style="margin:0;color:#A4AEB8">Más de 25 cores: consolas, ordenadores, arcade y juegos nativos. Estos son algunos, con lo que ofrece cada uno. <span class="ok">✓</span> = disponible.</p>
+
+<div id="video" class="sec">
+<h2>Cinco señales de vídeo. Cualquier pantalla.</h2>
+<p class="lead">Analogizer saca el vídeo propio del core, con la resolución y la frecuencia del sistema original y sin más proceso que adaptar la señal. Está pensado para CRT de 15 kHz, y también sirve un monitor SVGA.</p>
+<div class="pg">
+<figure class="crop"><img src="../assets/v_rgbs.jpg" alt="Juego en una CRT con vídeo RGBS" loading="lazy"><figcaption class="cap"><b>RGBS</b><span>SCART o BNC (PVM)</span></figcaption></figure>
+<figure class="crop"><img src="../assets/v_ypbpr.jpg" alt="Juego en una CRT con vídeo YPbPr" loading="lazy"><figcaption class="cap"><b>YPbPr</b><span>Componentes, 3 RCA</span></figcaption></figure>
+<figure class="crop"><img src="../assets/v_comp.jpg" alt="Juego en una CRT con vídeo compuesto" loading="lazy"><figcaption class="cap"><b>Compuesto</b><span>RCA, con adaptador Y/C activo</span></figcaption></figure>
+<figure class="crop"><img src="../assets/v_yc.jpg" alt="Juego en una CRT con vídeo Y/C en PAL" loading="lazy"><figcaption class="cap"><b>Y/C (PAL)</b><span>S-Video, MiniDIN4</span></figcaption></figure>
 </div>
-<div style="background:#181E24;border:1px solid #2A323A;border-radius:14px;overflow-x:auto">
-<div class="r hd" style="background:#13181D"><div>Core</div><div>Vídeo analógico</div><div>Mandos SNAC</div><div>Pistola de luz</div></div>
-<div class="r"><div style="font-weight:600">PlayStation</div><div class="ok">✓ Analogizer</div><div>DualShock y DualShock 2 (PSX)</div><div>GunCon</div></div>
-<div class="r"><div style="font-weight:600">Nintendo 64</div><div class="ok">✓ Analogizer</div><div>Mandos N64, hasta 4 jugadores</div><div style="color:#A4AEB8">—</div></div>
-<div class="r"><div style="font-weight:600">NES</div><div class="ok">✓ Analogizer</div><div>DB15, NES, SNES, PC Engine y PSX</div><div>Zapper</div></div>
-<div class="r"><div style="font-weight:600">Master System</div><div class="ok">✓ Analogizer</div><div>DB15, NES, SNES, PC Engine, PSX, Master System y Mega Drive</div><div>Light Phaser</div></div>
-<div class="r"><div style="font-weight:600">Mega Drive</div><div class="ok">✓ Analogizer</div><div>DB15, NES, SNES, PC Engine y PSX</div><div style="color:#A4AEB8">—</div></div>
-<div class="r"><div style="font-weight:600">MSX</div><div class="ok">✓ Analogizer</div><div>Teclado PS/2, DB15, NES, SNES, PC Engine y PSX</div><div style="color:#A4AEB8">—</div></div>
-<div class="r"><div style="font-weight:600">Rally-X</div><div class="ok">✓ Analogizer</div><div>DB15, NES, SNES, PC Engine y PSX</div><div style="color:#A4AEB8">—</div></div>
-<div class="r"><div style="font-weight:600">Xain'd Sleena</div><div class="ok">✓ Analogizer</div><div>DB15, NES, SNES, PC Engine y PSX</div><div style="color:#A4AEB8">—</div></div>
-<div class="r"><div style="font-weight:600">Doom, Quake y Tyrian</div><div class="ok">✓ Analogizer</div><div>SNES y PSX</div><div style="color:#A4AEB8">—</div></div>
+<p class="lead">Calidad en una CRT, de mejor a peor: <b style="color:#E9EDF0">RGB por SCART</b>, <b style="color:#E9EDF0">YPbPr</b>, <b style="color:#E9EDF0">S-Video</b>, <b style="color:#E9EDF0">compuesto</b>, SVGA.</p>
+
+<div class="cards" style="align-items:stretch">
+<div class="card" style="flex:1 1 380px">
+<h3>Elige el modo en el menú del core</h3>
+<p>Opciones: RGBS, RGsB, YPbPr, Y/C NTSC, Y/C PAL y Scandoubler RGBHV. Cada una tiene también una versión “Pocket OFF” que apaga la pantalla de la Pocket mientras juegas en la tele.</p>
 </div>
-<p style="margin:0;color:#A4AEB8">Lista completa en el <a href="https://github.com/RndMnkIII/Analogizer/wiki">wiki de Analogizer</a>. ¿Ya tienes el core? Instálalo con Pupdate y abre «Analogizer Setup».</p>
+<div class="ph" style="flex:1 1 380px"><img src="../assets/hw_menu_video.jpg" alt="Pantalla de la Pocket con el menú de modo de vídeo de Analogizer: RGBS, RGsB y YPbPr" loading="lazy" style="width:100%;height:220px;object-fit:cover;object-position:50% 40%;border-radius:10px;display:block"></div>
 </div>
 
-<div id="comprar" style="padding-bottom:72px;display:flex;flex-direction:column;gap:20px">
-<h2 style="margin:0;font:700 36px/1.1 'Space Grotesk',sans-serif">Precio, envío y dónde comprar</h2>
-<div style="display:flex;flex-wrap:wrap;gap:20px">
+<h3 style="margin:16px 0 0;font:700 24px/1.2 'Space Grotesk',sans-serif">¿Qué cable necesito?</h3>
+<div class="t" style="--cols:1fr 2fr 2fr;--minw:720px"><div class="r h"><div>Señal</div><div>Cable o adaptador</div><div>Notas</div></div><div class="r "><div data-l="Señal"><b>RGBS</b></div><div data-l="Cable o adaptador">VGA a SCART</div><div data-l="Notas">Hay modelos con jack de audio. La mejor calidad en una CRT.</div></div><div class="r "><div data-l="Señal"><b>RGBS</b></div><div data-l="Cable o adaptador">VGA a BNC</div><div data-l="Notas">Para CRT con entradas BNC, normalmente monitores profesionales PVM.</div></div><div class="r "><div data-l="Señal"><b>RGsB</b></div><div data-l="Cable o adaptador">VGA a SCART, o VGA a componentes</div><div data-l="Notas">Sincronía en el verde: pon el interruptor SOG en ON.</div></div><div class="r "><div data-l="Señal"><b>YPbPr</b></div><div data-l="Cable o adaptador">VGA a componentes (3 RCA)</div><div data-l="Notas">Pon el interruptor SOG en ON.</div></div><div class="r "><div data-l="Señal"><b>Y/C</b></div><div data-l="Cable o adaptador">Adaptador Y/C activo + cable S-Video (MiniDIN4) o compuesto (RCA)</div><div data-l="Notas">Necesita 5 V por USB-C. NTSC y PAL.</div></div><div class="r "><div data-l="Señal"><b>RGBHV</b></div><div data-l="Cable o adaptador">Cable VGA normal</div><div data-l="Notas">Directo a un monitor SVGA, a través del scandoubler.</div></div></div>
+<p class="lead" style="font-size:14px">Cables usados y probados por el autor: VGA a SCART con jack de audio de <a href="https://manuferhi.com/p/cable-rgb-scart-for-mister-sidi-and-n-go" target="_blank" rel="noopener">Manuferhi</a> o <a href="https://ultimatemister.com/product/rgb-scart-cable/" target="_blank" rel="noopener">Ultimate Mister</a> (con una resistencia de 470 Ω en CSYNC). Para una Sony PVM hacen falta cuatro cables BNC: R, G, B y Csync.</p>
 
-<div style="flex:1 1 320px;background:#181E24;border:1px solid #2A323A;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px">
-<div class="hd">Precio · tienda de España, en €</div>
+<h3 style="margin:16px 0 0;font:700 24px/1.2 'Space Grotesk',sans-serif">Pantallas que funcionan</h3>
+<div class="t" style="--cols:1.4fr 1.8fr 1.6fr;--minw:720px"><div class="r h"><div>Pantalla</div><div>Entrada usada</div><div>Resultado</div></div><div class="r "><div data-l="Pantalla"><b>Sony PVM-9044D</b><br><span class="m">CRT Trinitron HR</span></div><div data-l="Entrada usada">Y/C, compuesto, RGBS, YPbPr y RGsB (BNC)</div><div data-l="Resultado"><span class="ok">Funciona en NTSC y PAL</span></div></div><div class="r "><div data-l="Pantalla"><b>Sony KV-M1420E</b><br><span class="m">CRT Trinitron, PAL</span></div><div data-l="Entrada usada">RGBS (SCART), compuesto (RCA)</div><div data-l="Resultado"><span class="ok">Funciona en PAL; en NTSC por RGB SCART</span></div></div><div class="r "><div data-l="Pantalla"><b>Sony KV-14FV300</b><br><span class="m">CRT, NTSC</span></div><div data-l="Entrada usada">YPbPr</div><div data-l="Resultado"><span class="ok">OK</span></div></div><div class="r "><div data-l="Pantalla"><b>Sony EVM-9010PR</b><br><span class="m">CRT, PAL</span></div><div data-l="Entrada usada">Compuesto</div><div data-l="Resultado"><span class="ok">OK</span></div></div><div class="r "><div data-l="Pantalla"><b>Sharp 37GT-27S</b><br><span class="m">CRT, PAL</span></div><div data-l="Entrada usada">RGBS (SCART)</div><div data-l="Resultado"><span class="ok">OK</span></div></div><div class="r "><div data-l="Pantalla"><b>NEC MultiSync LV15m</b><br><span class="m">LCD, SVGA</span></div><div data-l="Entrada usada">RGBHV</div><div data-l="Resultado"><span class="ok">OK</span></div></div><div class="r "><div data-l="Pantalla"><b>NEC MultiSync 1560V+</b><br><span class="m">LCD, SVGA</span></div><div data-l="Entrada usada">RGBHV</div><div data-l="Resultado"><span class="ok">OK</span></div></div></div>
+<p class="lead" style="font-size:14px">Resultados comunicados por usuarios. La tabla completa, con todos los informes, está en el <a href="https://github.com/RndMnkIII/Analogizer/blob/main/docs/Analogizer%20-%20Compatibility%20Device%20Table.pdf" target="_blank" rel="noopener">documento de compatibilidad (PDF)</a>.</p>
+</div>
+
+
+<div id="controllers" class="sec">
+<h2>Todos los mandos que tengas</h2>
+<p class="lead">Analogizer tiene un puerto USB 3 tipo A para adaptadores SNAC, el mismo estándar que usa MiSTer. Así juegas cada core con el mando para el que se hizo, y puedes aprovechar los que ya tengas en casa.</p>
+
+<div class="pg">
+<figure class="crop"><img src="../assets/hw_psx_snac.jpg" alt="Adaptador SNAC PSX en caja blanca con conector USB 3" loading="lazy"><figcaption class="cap"><b>Adaptador SNAC PSX</b><span>Para DualShock y DualShock 2.</span></figcaption></figure>
+<figure class="crop"><img src="../assets/hw_pce_harness.jpg" alt="Arnés PC Engine morado con extremos USB 3 macho y hembra" loading="lazy"><figcaption class="cap"><b>Arnés PC Engine</b><span>Va entre el adaptador SNAC y Analogizer.</span></figcaption></figure>
+<figure class="crop"><img src="../assets/hw_pce_use.jpg" alt="Analogizer, cables USB 3, el arnés morado y un mando de PC Engine sobre una mesa" loading="lazy" style="object-position:50% 88%"><figcaption class="cap"><b>Conectado</b><span>Analogizer, arnés y un mando de PC Engine.</span></figcaption></figure>
+<figure class="crop"><img src="../assets/hw_ps2.jpg" alt="Render 3D de un adaptador SNAC con dos puertos PS/2 y conector USB 3" loading="lazy"><figcaption class="cap"><b>Adaptador SNAC PS/2</b><span>Teclado y ratón. Render 3D.</span></figcaption></figure>
+</div>
+
+<div class="t" style="--cols:1.5fr .6fr 1.7fr 2.2fr;--minw:860px"><div class="r h"><div>Mando</div><div>Jugadores</div><div>Dónde se conecta</div><div>Notas</div></div><div class="r "><div data-l="Mando"><b>PlayStation</b><br><span class="m">DualShock, DualShock 2</span></div><div data-l="Jugadores">2</div><div data-l="Dónde se conecta">Adaptador SNAC PSX</div><div data-l="Notas">Disponible en la tienda de Analogizer. También funciona con los adaptadores SNAC PSX de MiSTer.</div></div><div class="r "><div data-l="Mando"><b>Neo Geo / arcade</b><br><span class="m">DB15, hasta 6 botones</span></div><div data-l="Jugadores">1–2</div><div data-l="Dónde se conecta">Adaptador SNAC DB15</div><div data-l="Notas">También vale un mando de Mega Drive con un adaptador Genesis a Neo Geo; el adaptador DB15 debe dar 5 V en su pin de alimentación.</div></div><div class="r "><div data-l="Mando"><b>NES</b></div><div data-l="Jugadores">1–2</div><div data-l="Dónde se conecta">Adaptador SNAC NES</div><div data-l="Notas"></div></div><div class="r "><div data-l="Mando"><b>SNES</b></div><div data-l="Jugadores">1–2</div><div data-l="Dónde se conecta">Adaptador SNAC SNES</div><div data-l="Notas">Opción de menú para intercambiar A,B con X,Y.</div></div><div class="r "><div data-l="Mando"><b>PC Engine / TurboGrafx-16</b><br><span class="m">2 y 6 botones</span></div><div data-l="Jugadores">1–4</div><div data-l="Dónde se conecta">Adaptador SNAC PC Engine + arnés PC Engine</div><div data-l="Notas">Con el multitap de 5 jugadores de NEC, hasta 4 jugadores. El arnés está en la tienda.</div></div><div class="r "><div data-l="Mando"><b>Mega Drive / Genesis</b><br><span class="m">3 y 6 botones</span></div><div data-l="Jugadores">—</div><div data-l="Dónde se conecta">Arnés Genesis</div><div data-l="Notas">Arnés en la tienda.</div></div><div class="r "><div data-l="Mando"><b>Nintendo 64</b></div><div data-l="Jugadores">1–4</div><div data-l="Dónde se conecta">Adaptador SNAC N64 + arnés N64</div><div data-l="Notas">Arnés en la tienda; la guía de montaje pública está en el repositorio.</div></div><div class="r "><div data-l="Mando"><b>PS/2</b><br><span class="m">Teclado y ratón</span></div><div data-l="Jugadores">—</div><div data-l="Dónde se conecta">Adaptador SNAC PS/2 + SNAC Passthru</div><div data-l="Notas">Disponible en la tienda.</div></div></div>
+
+<div class="cards">
+<div class="card">
+<h3>Mandos Bluetooth</h3>
+<p>Un receptor 8BitDo Retro Receiver (versión SNES o PSX) en el adaptador SNAC correspondiente permite usar muchos mandos inalámbricos:</p>
+<ul>
+<li>Mandos y arcade sticks Bluetooth de 8BitDo</li>
+<li>Mando Xbox Bluetooth</li>
+<li>DualShock 3, DualShock 4, DualShock 4 Pro</li>
+<li>Wiimote, Wii U Pro</li>
+<li>Joy-Con y Pro de Switch</li>
+</ul>
+<p style="font-size:14px"><a href="https://www.8bitdo.com/retro-receiver-snes-sfc-classic/" target="_blank" rel="noopener">Retro Receiver SNES</a> · <a href="https://www.8bitdo.com/retro-receiver-for-ps/" target="_blank" rel="noopener">Retro Receiver PSX</a></p>
+</div>
+<div class="card">
+<h3>Pistolas de luz</h3>
+<ul>
+<li><b style="color:#E9EDF0">Zapper</b>: core NES</li>
+<li><b style="color:#E9EDF0">Light Phaser</b>: core Master System</li>
+<li><b style="color:#E9EDF0">GunCon</b>: core PlayStation, con el adaptador SNAC PSX y el cable de sincronía</li>
+</ul>
+</div>
+<div class="card">
+<h3>Controles de recreativa</h3>
+<p>Un adaptador JAMMA a DB15 convierte los controles de una recreativa en un mando DB15 de dos jugadores, sin adaptador SNAC. Es para usuarios avanzados: hay que saber regular tensiones, o podrías dañar el adaptador o la Pocket.</p>
+</div>
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>Adaptadores SNAC compatibles</h3>
+<ul>
+<li><a href="https://analogizer-fpga.com/products/psx-snac-adapter-usb-3-type-a-male-female-cable" target="_blank" rel="noopener">Adaptador SNAC PSX (tienda Analogizer)</a></li>
+<li><a href="https://ultimatemister.com/product/snac-db15-neogeo/" target="_blank" rel="noopener">Ultimate Mister: SNAC DB15 Neo Geo</a></li>
+<li><a href="https://ultimatemister.com/product/ultimate-snac-mini-hdmi/" target="_blank" rel="noopener">Ultimate Mister: Ultimate SNAC Mini</a> (NES, SNES, PC Engine; necesita el cable de mando correspondiente)</li>
+<li><a href="https://antoniovillena.com/product/splitter-for-official-mister/" target="_blank" rel="noopener">Antonio Villena: splitter</a> (DB15, NES, SNES, PC Engine)</li>
+<li><a href="https://misterfpga.co.uk/product/mister-snac-adapter-usb/" target="_blank" rel="noopener">MiSTer FPGA UK: SNAC USB</a> con sus <a href="https://misterfpga.co.uk/product/mister-snac-controller-adapters/" target="_blank" rel="noopener">placas de mando</a></li>
+<li><a href="https://misterfpga.co.uk/product/mister-snac-playstation-psx-adapter/" target="_blank" rel="noopener">MiSTer FPGA UK: PSX</a> · <a href="https://manuferhi.com/p/mister-snac-playstation-adapter" target="_blank" rel="noopener">Manuferhi: PSX</a></li>
+</ul>
+</div>
+<div class="card">
+<h3>Configúralo en el menú del core</h3>
+<p><b style="color:#E9EDF0">SNAC Adapter</b>: elige el tipo de mando.</p>
+<div class="chips"><span class="chip">DB15 Normal</span><span class="chip">DB15 Fast</span><span class="chip">NES</span><span class="chip">SNES</span><span class="chip">SNES A,B ↔ X,Y</span><span class="chip">PCE 2BTN</span><span class="chip">PCE 6BTN</span><span class="chip">PCE Multitap</span></div>
+<p><b style="color:#E9EDF0">Controller Assignment</b>: manda los mandos SNAC al jugador 1, al 2, a ambos, intercambiados, y a los jugadores 3 y 4 en cores de cuatro jugadores.</p>
+</div>
+</div>
+</div>
+
+
+<div id="cores" class="sec">
+<h2>Cores con Analogizer</h2>
+<p class="lead">Más de 25 cores: consolas, ordenadores, arcade y juegos nativos. Todos dan vídeo analógico salvo que se indique. Es una selección; la lista completa y al día está en la <a href="https://github.com/RndMnkIII/Analogizer/wiki" target="_blank" rel="noopener">wiki de Analogizer</a>.</p>
+<div class="t" style="--cols:1.3fr 2.2fr 1fr 2fr;--minw:860px"><div class="r h"><div>Core</div><div>Mandos SNAC</div><div>Pistola</div><div>Notas</div></div><div class="r g"><div>Consolas</div><div></div><div></div><div></div></div><div class="r "><div data-l="Core"><b>PlayStation</b></div><div data-l="Mandos SNAC">DualShock, DualShock 2 (PSX)</div><div data-l="Pistola">GunCon</div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Nintendo 64</b></div><div data-l="Mandos SNAC">Mandos N64, hasta 4 jugadores</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>NES</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola">Zapper</div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>SNES</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Master System</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX, Master System, Mega Drive</div><div data-l="Pistola">Light Phaser</div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Mega Drive / Genesis</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"><span class="m">Mandos Genesis de 3 y 6 botones con el arnés Genesis.</span></div></div><div class="r "><div data-l="Core"><b>PC Engine / TurboGrafx-16</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>PC Engine CD</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Neo Geo</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Atari Lynx</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Game Boy Color</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r g"><div>Ordenadores</div><div></div><div></div><div></div></div><div class="r "><div data-l="Core"><b>Amiga</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>MSX / MSX2</b></div><div data-l="Mandos SNAC">Teclado PS/2, DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r g"><div>Arcade</div><div></div><div></div><div></div></div><div class="r "><div data-l="Core"><b>Cores JT (Jotego)</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"><span class="m">Se configura con Pupdate.</span></div></div><div class="r "><div data-l="Core"><b>Rally-X</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Xain'd Sleena</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Slapfight</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Atari System 1</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Gauntlet</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div><div class="r "><div data-l="Core"><b>Irem M92</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"><span class="m">YPbPr tiene una salvedad en la lista de compatibilidad; mira la wiki.</span></div></div><div class="r "><div data-l="Core"><b>Alpha Mission</b></div><div data-l="Mandos SNAC">DB15, NES, SNES, PC Engine</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"><span class="m">Vídeo: solo RGBS, RGsB y YPbPr.</span></div></div><div class="r g"><div>Juegos nativos</div><div></div><div></div><div></div></div><div class="r "><div data-l="Core"><b>Doom, Quake, Tyrian</b></div><div data-l="Mandos SNAC">SNES, PSX</div><div data-l="Pistola"><span class="m">—</span></div><div data-l="Notas"></div></div></div>
+<p class="lead" style="font-size:14px">¿Ya tienes el core? Instálalo con Pupdate y abre las opciones de Analogizer en su menú.</p>
+</div>
+
+
+<div id="hardware" class="sec">
+<h2>Conoce el adaptador</h2>
+<p class="lead">Analogizer se conecta a la Pocket por el puerto de cartucho. En un lateral tiene un conector VGA para el vídeo y un puerto USB 3 para mandos SNAC.</p>
+<div class="pg pg3">
+<figure class="crop"><img src="../assets/hw_case_pocket.jpg" alt="Analogizer en su caja negra junto a una Analogue Pocket" loading="lazy"><figcaption class="cap"><b>Junto a la Pocket</b><span>Caja negra con los conectores VGA y USB 3.</span></figcaption></figure>
+<figure class="crop"><img src="../assets/hw_insert.jpg" alt="Analogizer insertado en la ranura de cartucho de una Analogue Pocket" loading="lazy"><figcaption class="cap"><b>Ranura de cartucho</b><span>Se pone en la Pocket como un cartucho.</span></figcaption></figure>
+<figure><img src="../assets/hw_ports.jpg" alt="Analogizer con el puerto VGA y el puerto SNAC señalados" loading="lazy"><figcaption class="cap"><b>VGA y SNAC</b><span>VGA para el vídeo, USB 3 tipo A para los mandos.</span></figcaption></figure>
+<figure><img src="../assets/hw_usbc.jpg" alt="Puerto de alimentación USB-C marcado +5V" loading="lazy"><figcaption class="cap"><b>USB-C, 5 V</b><span>Alimentación externa.</span></figcaption></figure>
+<figure><img src="../assets/hw_ab_switch.jpg" alt="Interruptor A/B señalado: modo de mando" loading="lazy"><figcaption class="cap"><b>Interruptor A/B</b><span>Elige la disposición de señales del puerto SNAC. A es la predeterminada.</span></figcaption></figure>
+<figure class="crop"><img src="../assets/hw_sog.jpg" alt="Interruptor SOG OFF / ON en la caja de Analogizer" loading="lazy"><figcaption class="cap"><b>Interruptor SOG</b><span>Sincronía en el verde, para YPbPr y RGsB.</span></figcaption></figure>
+</div>
+<div class="cards">
+<div class="card">
+<h3>De un vistazo</h3>
+<ul>
+<li><b style="color:#E9EDF0">Vídeo:</b> conector VGA con RGBS, RGsB, YPbPr, Y/C y RGBHV.</li>
+<li><b style="color:#E9EDF0">Mandos:</b> puerto USB 3 tipo A para adaptadores SNAC.</li>
+<li><b style="color:#E9EDF0">Alimentación:</b> USB-C, 5 V. Hace falta para el adaptador Y/C activo, para RGB en tele con SCART y para alimentar los mandos nativos.</li>
+<li><b style="color:#E9EDF0">Interruptores:</b> A/B para la disposición SNAC y SOG para la sincronía en el verde.</li>
+<li><b style="color:#E9EDF0">Imagen:</b> la señal propia del core, con sus tiempos originales.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Para desarrolladores de cores</h3>
+<p>Añadir Analogizer a un core requiere un módulo Verilog, unas opciones de menú y un pequeño cambio en el archivo de configuración del core. La interfaz, las señales y las opciones de menú están documentadas en el repositorio.</p>
+<p><a href="https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md" target="_blank" rel="noopener">Leer la especificación</a></p>
+</div>
+</div>
+</div>
+
+
+<div id="start" class="sec">
+<h2>Empieza en cinco pasos</h2>
+<div class="cards" style="gap:28px">
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:22px">
+<div class="step"><i>1</i><p><b>Conéctalo.</b> Inserta Analogizer en la ranura de cartucho de la Pocket.</p></div>
+<div class="step"><i>2</i><p><b>Conecta tu pantalla.</b> Usa el cable de la tabla de arriba: SCART, componentes, BNC, S-Video o compuesto con el adaptador Y/C activo, o VGA.</p></div>
+<div class="step"><i>3</i><p><b>Añade alimentación si hace falta.</b> Por USB-C, para Y/C, para RGB en teles con SCART y para los mandos nativos. Para YPbPr y RGsB, pon el interruptor SOG en ON.</p></div>
+</div>
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:22px">
+<div class="step"><i>4</i><p><b>Instala un core.</b> Usa Pupdate para instalar un core con soporte Analogizer y elige el modo de vídeo en su menú.</p></div>
+<div class="step"><i>5</i><p><b>Añade tus mandos.</b> Conecta un adaptador SNAC al puerto USB 3 y elige el tipo de adaptador y la asignación de jugadores en el menú.</p></div>
+<p style="margin:0;color:#A4AEB8;font-size:14px">Cómo se configura cada core (menú del core, archivo Analogizer o archivo JT) se explica en la <a href="https://github.com/RndMnkIII/Analogizer/wiki" target="_blank" rel="noopener">wiki</a>.</p>
+</div>
+</div>
+</div>
+
+
+<div id="faq" class="sec">
+<h2>Preguntas frecuentes</h2>
+<div><div class="faq"><b>¿Qué salida de vídeo uso?</b><p>La mejor calidad en una CRT es RGB por SCART, luego YPbPr, S-Video, compuesto y SVGA. Usa la mejor entrada que tenga tu pantalla.</p></div><div class="faq"><b>¿Puedo apagar la pantalla de la Pocket?</b><p>Sí. Cada modo de vídeo tiene una versión “Pocket OFF” que apaga la pantalla de la Pocket.</p></div><div class="faq"><b>¿Cambia la imagen?</b><p>No. Saca el vídeo que genera el core, con la resolución y la frecuencia originales, y solo adapta la señal a cada salida.</p></div><div class="faq"><b>¿Necesito alimentación externa?</b><p>Para el adaptador Y/C activo, para RGB en teles con SCART y para alimentar los mandos nativos, sí: usa el puerto USB-C con 5 V.</p></div><div class="faq"><b>¿Necesito un arnés para mi mando?</b><p>Los mandos PC Engine y el multitap de NEC necesitan un arnés entre el adaptador SNAC y Analogizer; se vende en la tienda y el diseño de la placa es público. Los mandos de Mega Drive y N64 también usan un arnés de la tienda. Los adaptadores DB15, NES, SNES y PSX se conectan directamente.</p></div><div class="faq"><b>¿Puedo usar mandos inalámbricos?</b><p>Sí, con un receptor 8BitDo Retro Receiver en un adaptador SNAC de SNES o de PSX. Admite mandos 8BitDo, Xbox, DualShock 3 y 4, Wii y Switch.</p></div><div class="faq"><b>¿Funciona con cualquier core?</b><p>Solo con cores que incluyen soporte para Analogizer. Hay más de 25, y la lista sigue creciendo.</p></div><div class="faq"><b>¿Puedo usar un monitor SVGA?</b><p>Sí. El modo RGBHV usa un scandoubler y funciona con un cable VGA normal.</p></div></div>
+</div>
+
+
+<div id="comprar" class="sec">
+<h2>Precio, envío y dónde comprar</h2>
+<div class="cards">
+<div class="card" style="gap:14px">
+<div class="hd">Precio · tienda en España, en €</div>
 <div style="font:700 48px/1 'Space Grotesk',sans-serif;color:#FFB224">54,95 €</div>
-<div style="color:#A4AEB8">Analogizer-FPGA Adapter R3. Packs y accesorios:</div>
-<div class="pr"><span>Analogizer + cable de sync PSX (pack)</span><b>63,80 €</b></div>
-<div class="pr"><span>Cable de sync PSX SNAC</span><b>12,90 €</b></div>
-<div class="pr"><span>Arnés PC Engine / multitap 5P</span><b>18,95 €</b></div>
-<div class="pr"><span>Arnés SEGA Genesis, 3 y 6 botones</span><b>18,95 €</b></div>
-<div class="pr"><span>Adaptador SNAC PS/2 + SNAC Passthru</span><b>24,75 €</b></div>
-<div class="pr"><span>Arnés SNAC N64</span><b>21,75 €</b></div>
+<div style="color:#A4AEB8">Adaptador Analogizer-FPGA R3. Packs y accesorios:</div>
+<div class="pr"><span>Analogizer + cable de sincronía PSX (pack)</span><b>63,80 €</b></div><div class="pr"><span>Cable de sincronía SNAC PSX</span><b>12,90 €</b></div><div class="pr"><span>Arnés de cables PC Engine / multitap 5P</span><b>18,95 €</b></div><div class="pr"><span>Arnés de cables SEGA Genesis, 3 y 6 botones</span><b>18,95 €</b></div><div class="pr"><span>Adaptador SNAC PS/2 + SNAC Passthru</span><b>24,75 €</b></div><div class="pr"><span>Arnés de cables SNAC N64</span><b>21,75 €</b></div>
 </div>
-
-<div style="flex:1 1 320px;background:#181E24;border:1px solid #2A323A;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div class="card" style="gap:14px">
 <div class="hd">Envío</div>
-<p style="margin:0;color:#C4CCD3">Envío a muchos países. El coste y el plazo de tu país se ven en la tienda.</p>
+<p>Se envía a muchos países. El coste y el plazo de envío a tu país se ven en la tienda.</p>
 <div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #2A323A;padding-top:12px"><strong>Unión Europea</strong><span style="color:#C4CCD3">Factura con IVA español (21 %).</span></div>
-<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #2A323A;padding-top:12px"><strong>Estados Unidos</strong><span style="color:#C4CCD3">Aranceles incluidos (DDP): sin cargos en la entrega.</span></div>
-<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #2A323A;padding-top:12px"><strong>Resto del mundo</strong><span style="color:#C4CCD3">Sin IVA en la factura.</span></div>
-<div style="border-top:1px solid #2A323A;padding-top:12px;color:#A4AEB8">Pago con PayPal, Visa, Mastercard, American Express y Klarna.</div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #2A323A;padding-top:12px"><strong>Estados Unidos</strong><span style="color:#C4CCD3">Aranceles incluidos (DDP): sin cargos a la entrega.</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #2A323A;padding-top:12px"><strong>Resto del mundo</strong><span style="color:#C4CCD3">Factura sin IVA.</span></div>
+<div style="border-top:1px solid #2A323A;padding-top:12px;color:#A4AEB8">Paga con PayPal, Visa, Mastercard, American Express o Klarna.</div>
 </div>
-
-<div style="flex:1 1 320px;background:#181E24;border:1px solid #2A323A;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:space-between">
+<div class="card" style="gap:14px;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:14px">
 <div class="hd">Dónde comprar</div>
-<h3 style="margin:0;font:700 26px/1.2 'Space Grotesk',sans-serif">Tienda oficial</h3>
-<p style="margin:0;color:#C4CCD3">Compra directa al creador, con factura. Contacto en la propia tienda.</p>
+<h3>Tienda oficial</h3>
+<p>Compra directamente al fabricante, con factura. El contacto está en la propia tienda.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
 <a class="btn" href="https://analogizer-fpga.com">Ir a analogizer-fpga.com</a>
 <span style="color:#A4AEB8;font-size:14px">X: @RndMnkIII · YouTube: @javivi2097</span>
 </div>
 </div>
-
 </div>
 </div>
 
@@ -164,5 +326,6 @@ a{color:#FFB224}a:hover{color:#FFD07A}
 
 </div>
 </div>
+
 </body>
 </html>
