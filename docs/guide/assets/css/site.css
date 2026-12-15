@@ -275,6 +275,15 @@ footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
   * { animation: none !important; scroll-behavior: auto !important; }
 }
 
+/* Wide screens keep the phone layout: one stacked column, centred and kept readable */
+@media (min-width: 821px) {
+  .wrap { max-width: 640px; }
+  .topbar .wrap { max-width: 1080px; }   /* the menu bar keeps the full width so every tab is visible */
+  .hero .wrap { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .grid, .grid.wide, #ladder, #other-outputs, .builder, .sheet { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 820px) {
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-art { max-width: 520px; }
