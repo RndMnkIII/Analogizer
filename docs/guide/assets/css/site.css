@@ -288,6 +288,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
 .strip:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 2px; border-radius: 8px; }
 .strip figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; display: flex; flex-direction: column; }
 .strip img { display: block; height: 240px; width: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+.strip figure a, .photos figure a { display: block; }
 .strip figcaption { width: 0; min-width: 100%; margin-top: 6px; font-size: .78rem; color: var(--muted); }  /* a caption never widens its photo */
 .gallery-credit { font-size: .82rem; margin: 0; }
 

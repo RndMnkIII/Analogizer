@@ -279,5 +279,5 @@ window.AzI18n && window.AzI18n.add({
   "Previous photos": "Fotos anteriores",
   "Next photos": "Fotos siguientes",
   "Photos of Analogizer setups": "Fotos de montajes con Analogizer",
-  "Photos by Analogizer users.": "Fotos de usuarios de Analogizer."
+  "Photos by Analogizer users. Tap a photo to open it full size.": "Fotos de usuarios de Analogizer. Toca una foto para abrirla a tamaño completo."
 });
