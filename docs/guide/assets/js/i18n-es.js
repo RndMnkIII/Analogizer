@@ -275,9 +275,9 @@ window.AzI18n && window.AzI18n.add({
   "Aleste 2 on a Sony HR Trinitron professional monitor.": "Aleste 2 en un monitor profesional Sony HR Trinitron.",
   "Sonic on an LG TV.": "Sonic en un televisor LG.",
   "Analogizer in the wild": "Analogizer en acción",
-  "Pockets with Analogizer on CRT TVs, professional monitors, LCD screens and tiny TVs. Swipe for more.": "Pockets con Analogizer en televisores CRT, monitores profesionales, pantallas LCD y teles minúsculas. Desliza para ver más.",
-  "Previous photos": "Fotos anteriores",
-  "Next photos": "Fotos siguientes",
+  "Pockets with Analogizer on CRT TVs, professional monitors, LCD screens and tiny TVs. Swipe or use the arrows for more.": "Pockets con Analogizer en televisores CRT, monitores profesionales, pantallas LCD y teles minúsculas. Desliza o usa las flechas para ver más.",
+  "Previous photo": "Foto anterior",
+  "Next photo": "Foto siguiente",
   "Photos of Analogizer setups": "Fotos de montajes con Analogizer",
   "Photos by Analogizer users. Tap a photo to open it full size.": "Fotos de usuarios de Analogizer. Toca una foto para abrirla a tamaño completo."
 });

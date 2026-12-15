@@ -146,10 +146,31 @@
     });
   }
 
-  /* ---------- home page: arrows of the photo strip (swiping works by itself) ---------- */
-  const strip = document.getElementById('photo-strip');
-  if (strip) document.querySelectorAll('[data-strip]').forEach(b => b.addEventListener('click', () =>
-    strip.scrollBy({ left: +b.dataset.strip * Math.max(200, strip.clientWidth * 0.85), behavior: 'smooth' })));
+  /* ---------- photo carousels: arrows, keys and the n / N counter (swiping works by itself) ---------- */
+  document.querySelectorAll('[data-carousel]').forEach(c => {
+    const strip = c.querySelector('.strip'), slides = [].slice.call(strip.children), count = c.querySelector('.car-count');
+    const prev = c.querySelector('[data-car="-1"]'), next = c.querySelector('[data-car="1"]');
+    const step = () => (slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : strip.clientWidth) || 1;
+    const index = () => Math.max(0, Math.min(slides.length - 1, Math.round(strip.scrollLeft / step())));
+    const go = i => strip.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * step(), behavior: 'smooth' });
+    let raf = 0;
+    const sync = () => {
+      raf = 0;
+      const i = index();
+      if (count && slides.length > 1) count.textContent = (i + 1) + ' / ' + slides.length;
+      prev.setAttribute('aria-disabled', i === 0);
+      next.setAttribute('aria-disabled', i === slides.length - 1);
+    };
+    strip.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
+    prev.addEventListener('click', () => go(index() - 1));
+    next.addEventListener('click', () => go(index() + 1));
+    strip.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+    });
+    window.addEventListener('resize', sync);
+    sync();
+  });
 
   /* ---------- floating assistant everywhere except the start page ---------- */
   if (!embedEl) A.mount({});

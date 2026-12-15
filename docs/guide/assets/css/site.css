@@ -275,27 +275,31 @@ footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
   * { animation: none !important; scroll-behavior: auto !important; }
 }
 
-/* ---------- photo strip (home) and photo rows (content pages) ---------- */
+/* ---------- photo carousel (home and content pages) ----------
+   One photo at a time, swipe or use the arrows; the counter sits on the photo. */
 .gallery { padding-top: 0; }
-.gallery-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.gallery-head h2 { margin-bottom: .3em; }
-.gallery-nav { display: flex; gap: 8px; margin-bottom: .5em; flex: none; }
-.gallery-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2);
-  color: var(--text); font: 400 1.35rem/1 var(--font); padding: 0 0 3px; cursor: pointer; transition: border-color .15s, background .15s; }
-.gallery-nav button:hover { border-color: var(--blue-2); background: var(--blue-dim); }
-.strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-  padding: 4px 2px 14px; margin: 14px 0 0; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.strip:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 2px; border-radius: 8px; }
-.strip figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; display: flex; flex-direction: column; }
-.strip img { display: block; height: 240px; width: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
-.strip figure a, .photos figure a { display: block; }
-.strip figcaption { width: 0; min-width: 100%; margin-top: 6px; font-size: .78rem; color: var(--muted); }  /* a caption never widens its photo */
-.gallery-credit { font-size: .82rem; margin: 0; }
-
-.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
-.photos figure { margin: 0; }
-.photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
-.photos figcaption { margin-top: 6px; font-size: .82rem; color: var(--muted); line-height: 1.4; }
+.gallery-credit { font-size: .82rem; margin: 10px 0 0; }
+.carousel { position: relative; margin: 16px 0 6px; }
+.strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; border-radius: 12px; }
+.strip::-webkit-scrollbar { display: none; }
+.strip:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; }
+.strip figure { position: relative; margin: 0; flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always;
+  aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: #06080c; }
+.strip figure a { display: block; width: 100%; height: 100%; }
+.strip img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.strip figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; font-size: .84rem; line-height: 1.35;
+  color: #e8edf4; background: linear-gradient(180deg, transparent, rgba(6,8,12,.88)); pointer-events: none; }
+.car-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.28); background: rgba(10,13,18,.72); color: #fff; font: 400 1.7rem/1 var(--font);
+  padding: 0 0 4px; cursor: pointer; backdrop-filter: blur(4px); transition: background .15s, border-color .15s, opacity .15s; }
+.car-btn.prev { left: 8px; } .car-btn.next { right: 8px; }
+.car-btn:hover { background: var(--blue-dim); border-color: var(--blue-2); }
+.car-btn:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 2px; }
+.car-btn[aria-disabled="true"] { opacity: .3; cursor: default; pointer-events: none; }
+.car-count { position: absolute; top: 10px; right: 10px; padding: 3px 10px; border-radius: 999px; font: 700 .72rem/1.5 var(--mono);
+  letter-spacing: .06em; color: #fff; background: rgba(10,13,18,.72); pointer-events: none; }
+.car-count:empty { display: none; }
 
 /* Wide screens keep the phone layout: one stacked column, centred and kept readable */
 @media (min-width: 821px) {
