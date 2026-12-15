@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" role="img" aria-label="Analogizer">
-  <!-- STAND-IN mark: replace this file with the official Analogizer "A" (solid blue). -->
-  <path fill="#2f6bff" fill-rule="evenodd" d="M2 38 L18.5 4.5 Q24 -4.5 29.5 4.5 L46 38 L36.5 38 L33.2 31 L14.8 31 L11.5 38 Z M24 13.5 L30 26 L18 26 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1061 638" role="img" aria-label="Analogizer">
+  <!-- Analogizer symbol: rounded-tip "A" with a triangular hollow and a diagonal cut.
+       Same outline as the Analogizer Toolbox core (tools/logo_shape.py in AnalogizerToolbox),
+       with the cut widened a little so it does not close at small sizes. -->
+  <path fill="#00aefc" d="M0 638 L414 53 C446 12 482 0 531 0 C580 0 617 15 650 55 L1061 638 L331.5 638 L458.5 476 L689 476 L530 253 L246 638 Z"/>
 </svg>

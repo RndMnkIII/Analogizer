@@ -11,7 +11,7 @@ assets/js/i18n-es.js       Spanish translations of the page text (English text -
 assets/js/assistant.js     Analogizer Jr., the assistant that answers questions (runs in the browser)
 assets/js/jr.js            the pixel-art mascot: sprite engine, poses and animations (no image files)
 assets/js/site.js          header, footer, tables, filters, news, kit builder
-assets/img/                logo.svg (stand-in, replace it), favicon.svg
+assets/img/                logo.svg and favicon.svg (the Analogizer symbol, same outline as the Toolbox core)
 .nojekyll                  tells GitHub Pages to serve the files as they are
 ```
 
@@ -46,7 +46,7 @@ The header has an **EN | ES** switch. The whole page, the tables, the kit builde
 
 ## Things to check before publishing
 
-- `assets/img/logo.svg` is a stand-in “A”. Replace it with the real Toolbox logo.
+- `assets/img/logo.svg` and `favicon.svg` use the Analogizer symbol with the same outline as the Toolbox core (`tools/logo_shape.py` in AnalogizerToolbox), cut widened a little for small sizes. Colour: `#00aefc`.
 - The font (Space Grotesk, SIL OFL) loads from Google Fonts. To self-host it, download the files into `assets/fonts/` and swap the `<link>` for an `@font-face`.
 - The Mega Drive Justifier entry comes from the author’s notes, not the public wiki. Confirm or remove it.
 - The cores list is a snapshot of the wiki’s “Supported Cores” page; newer cores need adding.
