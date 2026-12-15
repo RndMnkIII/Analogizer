@@ -275,6 +275,28 @@ footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
   * { animation: none !important; scroll-behavior: auto !important; }
 }
 
+/* ---------- photo strip (home) and photo rows (content pages) ---------- */
+.gallery { padding-top: 0; }
+.gallery-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.gallery-head h2 { margin-bottom: .3em; }
+.gallery-nav { display: flex; gap: 8px; margin-bottom: .5em; flex: none; }
+.gallery-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2);
+  color: var(--text); font: 400 1.35rem/1 var(--font); padding: 0 0 3px; cursor: pointer; transition: border-color .15s, background .15s; }
+.gallery-nav button:hover { border-color: var(--blue-2); background: var(--blue-dim); }
+.strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  padding: 4px 2px 14px; margin: 14px 0 0; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.strip:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 2px; border-radius: 8px; }
+.strip figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; display: flex; flex-direction: column; }
+.strip img { display: block; height: 240px; width: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+.strip figure a, .photos figure a { display: block; }
+.strip figcaption { width: 0; min-width: 100%; margin-top: 6px; font-size: .78rem; color: var(--muted); }  /* a caption never widens its photo */
+.gallery-credit { font-size: .82rem; margin: 0; }
+
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
+.photos figure { margin: 0; }
+.photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+.photos figcaption { margin-top: 6px; font-size: .82rem; color: var(--muted); line-height: 1.4; }
+
 /* Wide screens keep the phone layout: one stacked column, centred and kept readable */
 @media (min-width: 821px) {
   .wrap { max-width: 640px; }

@@ -146,6 +146,11 @@
     });
   }
 
+  /* ---------- home page: arrows of the photo strip (swiping works by itself) ---------- */
+  const strip = document.getElementById('photo-strip');
+  if (strip) document.querySelectorAll('[data-strip]').forEach(b => b.addEventListener('click', () =>
+    strip.scrollBy({ left: +b.dataset.strip * Math.max(200, strip.clientWidth * 0.85), behavior: 'smooth' })));
+
   /* ---------- floating assistant everywhere except the start page ---------- */
   if (!embedEl) A.mount({});
 })();
