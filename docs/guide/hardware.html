@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware — Analogizer</title>
+<meta name="description" content="Analogizer hardware: revisions R2 and R3, specifications, video type values and cartridge-port banks.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="hw">
+<header class="topbar" id="site-header"></header>
+
+<main>
+  <div class="page-head"><div class="wrap">
+    <div class="eyebrow">Hardware</div>
+    <h1>Hardware &amp; specifications</h1>
+    <p>What is on the board, how the revisions differ, and how the cartridge port is used. The wiki does not publish the connector pin-out or analog signal levels, so neither does this page.</p>
+  </div></div>
+
+  <div class="wrap">
+    <h2>Specifications</h2>
+    <div class="tablewrap"><table>
+      <tbody>
+        <tr><th scope="row">Video DAC</th><td>ADV7123, 6 bits per colour component</td></tr>
+        <tr><th scope="row">Maximum video clock</th><td>140 MHz</td></tr>
+        <tr><th scope="row">Video connector</th><td>VGA — RGBS, RGsB, YPbPr, Y/C and RGBHV</td></tr>
+        <tr><th scope="row">Controller connector</th><td>USB 3 type A (SNAC7)</td></tr>
+        <tr><th scope="row">Connection to Pocket</th><td>Cartridge expansion port</td></tr>
+        <tr><th scope="row">External power</th><td>5 V via USB-C. Needed by the active Y/C adapter, RGB on SCART and native controllers.</td></tr>
+        <tr><th scope="row">Switches</th><td>SNAC A/B (default A) · SOG (R2 and newer)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Revisions</h2>
+    <div class="grid">
+      <div class="card"><h3>Base version</h3><p>RGBS, Y/C and RGBHV outputs. No SOG.</p></div>
+      <div class="card"><h3>R2 “Improved”</h3><p>Adds the SOG switch, required for RGsB and YPbPr. New case with two tab options: for a Pocket without or with a tempered-glass screen protector.</p></div>
+      <div class="card"><h3>R3</h3><p>Same look outside. The board has better routing of the digital signals to the video DAC — only noticeable when the video signal uses 6 bits per colour channel.</p></div>
+    </div>
+
+    <h2>Video type values</h2>
+    <p class="muted">The 4-bit value stored in the configuration, and its value in the core’s <code>interact</code> JSON.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Value</th><th>Mode</th><th>JSON</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">0x0</td><td>RGBS</td><td class="mono">0x0000</td><td></td></tr>
+        <tr><td class="mono">0x1</td><td>RGsB</td><td class="mono">0x0400</td><td>Needs R2+ with SOG</td></tr>
+        <tr><td class="mono">0x2</td><td>YPbPr</td><td class="mono">0x0800</td><td>Needs R2+ with SOG</td></tr>
+        <tr><td class="mono">0x3</td><td>Y/C NTSC</td><td class="mono">0x0C00</td><td></td></tr>
+        <tr><td class="mono">0x4</td><td>Y/C PAL</td><td class="mono">0x1000</td><td>Not offered in the JSON options</td></tr>
+        <tr><td class="mono">0x5</td><td>Scandoubler RGBHV</td><td class="mono">0x1400</td><td></td></tr>
+        <tr><td class="mono">0x8 – 0xD</td><td>Same six modes, “Pocket OFF”</td><td class="mono">0x2000 – 0x3400</td><td>Switches the Pocket’s own screen off</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Developer resources</h2>
+    <div class="grid">
+      <div class="card"><h3>openFPGA developer docs</h3><p>Analogue’s official SDK documentation for building cores. <a href="https://www.analogue.co/developer/docs">analogue.co/developer/docs</a></p></div>
+      <div class="card"><h3>Analogizer specification</h3><p>SNAC types, video types, port banks and the configuration bus. <a href="https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md">Read it</a></p></div>
+      <div class="card"><h3>Worked example</h3><p>How a core exposes the Analogizer menu: <a href="https://github.com/RndMnkIII/openfpga-SNES-Analogizer">openfpga-SNES-Analogizer</a>.</p></div>
+      <div class="card"><h3>Toolbox “for developers”</h3><p>The Toolbox README has a section for developers. <a href="https://github.com/RndMnkIII/AnalogizerToolbox">GitHub</a></p></div>
+    </div>
+
+    <details style="margin-top:28px">
+      <summary><b>For core developers: cartridge port and configuration bus</b></summary>
+      <h3 style="margin-top:18px">Cartridge port banks</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Signal</th><th>Bits</th><th>GBA signals</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">cart_tran_bank2</td><td>[7:0]</td><td>AD[15:8]</td></tr>
+          <tr><td class="mono">cart_tran_bank3</td><td>[7:0]</td><td>AD[7:0]</td></tr>
+          <tr><td class="mono">cart_tran_bank1</td><td>[7:0]</td><td>A[23:16]</td></tr>
+          <tr><td class="mono">cart_tran_bank0</td><td>[7:4]</td><td>PHI#, WR#, RD#, CS1#/CS# (bits [3:0] not connected)</td></tr>
+          <tr><td class="mono">cart_tran_pin30</td><td>1</td><td>CS2#/RES#</td></tr>
+          <tr><td class="mono">cart_tran_pin31</td><td>1</td><td>IRQ/DRQ</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">Direction is set per bank, not per pin. A comment in the source says the port switches between 3.3 V and 5 V and that the level translators are controlled by a PIC32.</p>
+      <h3>Configuration bus</h3>
+      <p>Bridge address <code>0xA0000000</code>, 14-bit settings word: <code>snac_game_cont_type[4:0]</code>, <code>snac_cont_assignment[9:6]</code>, <code>analogizer_video_type[13:10]</code>.</p>
+      <p>Full text: <a href="https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md">Analogizer_specifications.md</a></p>
+    </details>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/jr.js"></script>
+<script src="assets/js/kb.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
