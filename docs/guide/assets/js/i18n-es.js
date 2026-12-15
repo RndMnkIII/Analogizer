@@ -3,9 +3,9 @@
    as a key (open the page in the browser and run AzI18n.missing() in the console to list them). */
 window.AzI18n && window.AzI18n.add({
   "Analogue Pocket · analog video · native controllers": "Analogue Pocket · vídeo analógico · mandos nativos",
-  "Put your Pocket on a CRT.": "Pon tu Pocket en un CRT.",
+  "Original controllers and light guns, on your CRT. No Dock needed.": "Mandos y pistolas originales, en tu CRT y sin Dock.",
   "Collage: a professional CRT monitor, an Analogue Pocket on a purple stand, a gamepad and the SNAC adapter, next to pixel-art drawings of the yellow Analogizer and the Analogue Pocket.": "Collage: un monitor CRT profesional, una Analogue Pocket en un soporte morado, un mando y el adaptador SNAC, junto a dibujos en pixel art del Analogizer amarillo y de la Analogue Pocket.",
-  "Analogizer plugs into the Pocket’s cartridge slot and outputs analog video — RGBS, RGsB, YPbPr, Y/C or VGA — and lets you connect native controllers through SNAC.": "Analogizer se enchufa en la ranura de cartuchos de la Pocket y da vídeo analógico —RGBS, RGsB, YPbPr, Y/C o VGA— y te permite conectar mandos nativos a través de SNAC.",
+  "Analogizer plugs into the Pocket’s cartridge slot: connect native controllers and light guns through SNAC, and get analog video — RGBS, RGsB, YPbPr, Y/C or VGA.": "Analogizer se enchufa en la ranura de cartuchos de la Pocket: conecta mandos nativos y pistolas de luz mediante SNAC y obtén vídeo analógico —RGBS, RGsB, YPbPr, Y/C o VGA—.",
   "Build my kit": "Monta mi kit",
   "Ask Jr.": "Pregunta a Jr.",
   "Video outputs": "Salidas de vídeo",
