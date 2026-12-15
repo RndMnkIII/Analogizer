@@ -55,7 +55,7 @@ code, kbd { font-family: var(--mono); font-size: .88em; background: var(--panel-
 .topbar .wrap { display: flex; align-items: center; gap: 22px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: .02em; }
 .brand:hover { text-decoration: none; }
-.brand img { width: 30px; height: 26px; }
+.brand img { width: 43px; height: 26px; }
 .tabs { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a {
