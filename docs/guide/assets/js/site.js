@@ -4,10 +4,11 @@
   const AZ = window.AZ, A = window.AzAssistant;
   const page = document.body.dataset.page || '';
   const tr = (o, l) => (o ? (o[l] || o.en || '') : '');
-  const LANG = 'en'; // page prose is English; the assistant answers in the language it is asked in
+  const LANG = window.AZ_LANG === 'es' ? 'es' : 'en';           // set by i18n.js (saved choice or browser language)
+  const T = (en, es) => (LANG === 'es' ? es : en);
 
-  const NAV = [['index.html', 'HOME', 'home'], ['start.html', 'START', 'start'], ['video.html', 'VIDEO', 'video'], ['snac.html', 'SNAC', 'snac'],
-    ['cores.html', 'CORES', 'cores'], ['news.html', 'NEWS', 'news'], ['setup.html', 'SETUP', 'setup'], ['hardware.html', 'HW', 'hw']];
+  const NAV = [['index.html', T('HOME', 'INICIO'), 'home'], ['start.html', T('START', 'EMPEZAR'), 'start'], ['video.html', T('VIDEO', 'VÍDEO'), 'video'], ['snac.html', 'SNAC', 'snac'],
+    ['cores.html', 'CORES', 'cores'], ['news.html', T('NEWS', 'NOVEDADES'), 'news'], ['setup.html', T('SETUP', 'AJUSTES'), 'setup'], ['hardware.html', 'HW', 'hw']];
   const REPO = 'https://github.com/RndMnkIII/Analogizer';
 
   function h(tag, attrs) {
@@ -22,19 +23,23 @@
   if (header) {
     const wrap = h('div', { class: 'wrap' },
       h('a', { class: 'brand', href: 'index.html' }, h('img', { src: 'assets/img/logo.svg', alt: '' }), h('span', { text: 'ANALOGIZER' })),
-      h('nav', { class: 'tabs', 'aria-label': 'Main' }, NAV.map(n => h('a', { href: n[0], text: n[1], class: n[2] === page ? 'on' : '', 'aria-current': n[2] === page ? 'page' : null }))));
+      h('nav', { class: 'tabs', 'aria-label': T('Main', 'Principal') }, NAV.map(n => h('a', { href: n[0], text: n[1], class: n[2] === page ? 'on' : '', 'aria-current': n[2] === page ? 'page' : null }))),
+      h('div', { class: 'lang', role: 'group', 'aria-label': T('Language', 'Idioma') },
+        ['en', 'es'].map(l => h('button', { type: 'button', class: l === LANG ? 'on' : '', lang: l, 'aria-pressed': l === LANG ? 'true' : 'false', text: l.toUpperCase(),
+          title: l === 'en' ? 'English' : 'Español' }))));
     header.append(wrap);
+    [].forEach.call(wrap.querySelectorAll('.lang button'), b => b.addEventListener('click', () => { if (b.lang !== LANG) window.AzI18n.setLang(b.lang); }));
   }
   const footer = document.getElementById('site-footer');
   if (footer) {
-    footer.parentNode.insertBefore(h('div', { class: 'band' }, 'Ready? Press start → ', h('a', { href: 'start.html', text: 'build your kit' })), footer);
+    footer.parentNode.insertBefore(h('div', { class: 'band' }, T('Ready? Press start → ', '¿Listo? Pulsa start → '), h('a', { href: 'start.html', text: T('build your kit', 'monta tu kit') })), footer);
     footer.append(h('div', { class: 'wrap' },
-      h('div', null, h('b', { text: 'Analogizer-FPGA' }), h('br'), 'Analog video and native controllers for the Analogue Pocket.'),
+      h('div', null, h('b', { text: 'Analogizer-FPGA' }), h('br'), T('Analog video and native controllers for the Analogue Pocket.', 'Vídeo analógico y mandos nativos para la Analogue Pocket.')),
       h('ul', null,
-        h('li', null, h('a', { href: 'https://www.analogizer-fpga.com', text: 'Store' })),
+        h('li', null, h('a', { href: 'https://www.analogizer-fpga.com', text: T('Store', 'Tienda') })),
         h('li', null, h('a', { href: REPO, text: 'GitHub' })),
-        h('li', null, h('a', { href: REPO + '/wiki', text: 'Legacy wiki' })),
-        h('li', null, h('a', { href: 'jr.html', text: 'Meet Jr.' })),
+        h('li', null, h('a', { href: REPO + '/wiki', text: T('Legacy wiki', 'Wiki antigua') })),
+        h('li', null, h('a', { href: 'jr.html', text: T('Meet Jr.', 'Conoce a Jr.') })),
         h('li', null, h('a', { href: 'https://github.com/RndMnkIII/AnalogizerToolbox', text: 'Analogizer Toolbox' })),
         h('li', null, h('a', { href: 'https://github.com/RndMnkIII/AnalogizerConfigurator', text: 'Configurator' })))));
   }
@@ -47,9 +52,9 @@
       const d = AZ.displays[id];
       const dl = h('dl', null,
         h('dt', { text: 'Cable' }), h('dd', { text: tr(d.cable, LANG) }),
-        h('dt', { text: 'Menu' }), h('dd', { text: tr(d.setting, LANG) }));
-      if (d.sog) dl.append(h('dt', { text: 'Switch' }), h('dd', { text: 'SOG → ON (Analogizer R2 or newer)' }));
-      if (d.power) dl.append(h('dt', { text: 'Power' }), h('dd', { text: 'Needs the 5 V USB-C supply.' }));
+        h('dt', { text: T('Menu', 'Menú') }), h('dd', { text: tr(d.setting, LANG) }));
+      if (d.sog) dl.append(h('dt', { text: T('Switch', 'Interruptor') }), h('dd', { text: T('SOG → ON (Analogizer R2 or newer)', 'SOG → ON (Analogizer R2 o posterior)') }));
+      if (d.power) dl.append(h('dt', { text: T('Power', 'Alimentación') }), h('dd', { text: T('Needs the 5 V USB-C supply.', 'Necesita la fuente USB-C de 5 V.') }));
       return h('div', { class: 'card mode' }, h('div', { class: 'rank', text: n ? '#' + n : '•' }),
         h('div', null, h('h3', { text: tr(d.label, LANG) }), d.sog ? h('span', { class: 'tag amber', text: 'SOG' }) : null, h('span', { class: 'tag', text: d.mode }), dl));
     };
@@ -104,14 +109,14 @@
   }
 
   /* ---------- data-driven: news & press ---------- */
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONTHS = LANG === 'es' ? ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmtDate(d) {
     const p = (d || '').split('-');
     if (p.length === 3) return +p[2] + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0];
     if (p.length === 2) return MONTHS[+p[1] - 1] + ' ' + p[0];
     return '';
   }
-  const KIND = { press: ['PRESS', 'blue'], core: ['CORE', 'amber'], tool: ['TOOL', ''] };
+  const KIND = { press: [T('PRESS', 'PRENSA'), 'blue'], core: ['CORE', 'amber'], tool: [T('TOOL', 'HERRAMIENTA'), ''] };
   function newsCard(n) {
     const k = KIND[n.kind] || ['', ''];
     return h('a', { class: 'card news', href: n.url, rel: 'noopener' },
@@ -137,7 +142,7 @@
     document.getElementById('b-go').addEventListener('click', () => {
       const st = { display: bDisp.value || null, ctrl: bCtrl.value ? [bCtrl.value] : ['none'], region: bReg.value || null, rev: bRev.value ? +bRev.value : null };
       out.textContent = '';
-      out.append(h('div', { class: 'card' }, A.kitNode(st, 'en')));
+      out.append(h('div', { class: 'card' }, A.kitNode(st, LANG)));
     });
   }
 

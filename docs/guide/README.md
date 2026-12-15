@@ -6,6 +6,8 @@ A static website for Analogizer, ready for GitHub Pages. No build step, no depen
 index.html  start.html  video.html  snac.html  cores.html  news.html  setup.html  hardware.html  jr.html  404.html
 assets/css/site.css        theme (colours from Analogizer Toolbox)
 assets/js/kb.js            knowledge base: the single source for tables, kit builder and the assistant
+assets/js/i18n.js          language engine: EN | ES switch, detection and page translation
+assets/js/i18n-es.js       Spanish translations of the page text (English text -> Spanish)
 assets/js/assistant.js     Analogizer Jr., the assistant that answers questions (runs in the browser)
 assets/js/jr.js            the pixel-art mascot: sprite engine, poses and animations (no image files)
 assets/js/site.js          header, footer, tables, filters, news, kit builder
@@ -32,6 +34,15 @@ To test locally: `python3 -m http.server 8000` in this folder, then open http://
 - **Add a core:** one entry in `cores` (`n` name, `v` version, `c` category, `s` SNAC ids, `u` release link, optional `note`).
 - **Add a news item:** one entry in `news` (`kind`: `press`, `core` or `tool`; `date` as `YYYY-MM-DD`, `YYYY-MM` or empty).
 - **Anything the wiki does not document** should be written as such (“not documented”), as the existing entries do. Analogizer Jr. repeats exactly what is in `kb.js`.
+
+## Languages (English / Spanish)
+
+The header has an **EN | ES** switch. The whole page, the tables, the kit builder and Analogizer Jr. follow it together. The first visit uses the browser language; the choice is then remembered (`localStorage`), and `?lang=es` or `?lang=en` forces one (handy for links).
+
+- **Data-driven text** (cores, controllers, news, FAQ, the assistant) is already `{en, es}` in `kb.js`.
+- **Page text** is written in English in the HTML files. In Spanish mode `i18n.js` looks up each text block in `i18n-es.js` (the English text is the key) and swaps it. A block with no entry simply stays in English, so nothing breaks.
+- **Change or add a translation:** edit or add an entry in `assets/js/i18n-es.js`. The key must be the exact English text as it appears in the page (HTML tags included, whitespace is normalised). To list what is still untranslated, open any page with `?lang=es`, open the browser console and run `AzI18n.missing()` (text that is already Spanish because it comes from `kb.js` also shows up; ignore it).
+- **Text written by `site.js`** (tabs, footer, labels) uses `T('English', 'Español')`.
 
 ## Things to check before publishing
 
