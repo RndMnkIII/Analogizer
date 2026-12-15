@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cores — Analogizer</title>
+<meta name="description" content="Every Analogue Pocket core with Analogizer support, filterable by controller type and by where it is configured.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="cores">
+<header class="topbar" id="site-header"></header>
+
+<main>
+  <div class="page-head"><div class="wrap">
+    <div class="eyebrow">Cores</div>
+    <h1>Cores with Analogizer support</h1>
+    <p>Filter by controller type or by where the core keeps its Analogizer settings: its own Pocket menu, <code>analogizer.bin</code>, or <code>crtcfg.bin</code> for the JT cores.</p>
+  </div></div>
+
+  <div class="wrap">
+    <div class="toolbar">
+      <input id="f-q" type="search" placeholder="Search cores…" aria-label="Search cores">
+      <select id="f-snac" aria-label="Controller"><option value="">Any controller</option></select>
+      <select id="f-cfg" aria-label="Configuration"><option value="">Any configuration</option></select>
+      <span class="muted mono" id="f-count" style="align-self:center"></span>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Core</th><th>Version</th><th>Settings in</th><th>Controllers</th><th>Notes</th></tr></thead>
+      <tbody id="cores-body"></tbody>
+    </table></div>
+    <div class="note"><b>Snapshot</b> This list mirrors the wiki table “Supported Cores and How to Configure Them” and can lag behind new releases. Core names link to their releases where the wiki gives one. Per-core video exceptions: ScummVM is RGBHV only, Alpha Mission has no Y/C.</div>
+    <div class="note blue"><b>New</b> PlayStation 0.6.2 added Analogizer output, real pads and GunCon (5 Dec 2026); MIRLO64 brings native N64 pads. See <a href="news.html">News</a>.</div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/jr.js"></script>
+<script src="assets/js/kb.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

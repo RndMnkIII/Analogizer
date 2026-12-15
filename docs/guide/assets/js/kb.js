@@ -1,0 +1,481 @@
+/* ------------------------------------------------------------------
+   Analogizer knowledge base — single source of truth for the site.
+   Every table on the site AND every answer from the assistant is built
+   from this file. To update the site, edit the data here.
+
+   Source: Analogizer wiki + specification (RndMnkIII/Analogizer),
+   snapshot of Dec 2026. Text fields are { en, es }.
+   ------------------------------------------------------------------ */
+window.AZ = (function () {
+  'use strict';
+
+  const USB3_RULE = {
+    en: 'USB 3 cable: Antonio Villena adapters use a crossed male–male type-A cable; every other adapter uses a straight (not crossed) female–male type-A extension. Recommended length 0.5–1.5 m.',
+    es: 'Cable USB 3: los adaptadores de Antonio Villena usan un cable tipo A macho–macho cruzado; el resto, un alargador tipo A hembra–macho sin cruzar. Longitud recomendada 0,5–1,5 m.'
+  };
+
+  /* ---------- video outputs ---------- */
+  const displays = {
+    scart: {
+      label: { en: 'SCART TV (RGBS)', es: 'TV con SCART (RGBS)' },
+      mode: 'RGBS', rank: 1, sog: false, power: true,
+      cable: {
+        en: 'VGA → SCART cable (recommended). Look for one that takes +5 V from VGA pin 9 to SCART pin 16 and puts a 470 Ω resistor on CSYNC; some add a 3.5 mm audio jack.',
+        es: 'Cable VGA → SCART (recomendado). Busca uno que lleve +5 V del pin 9 del VGA al pin 16 del SCART y una resistencia de 470 Ω en CSYNC; algunos añaden un jack de audio de 3,5 mm.'
+      },
+      setting: { en: 'Analogizer Video Out → RGBS', es: 'Analogizer Video Out → RGBS' },
+      best: { en: 'Best quality on a CRT with SCART.', es: 'Mejor calidad en un CRT con SCART.' }
+    },
+    bnc: {
+      label: { en: 'BNC monitor (PVM/BVM, RGBS)', es: 'Monitor BNC (PVM/BVM, RGBS)' },
+      mode: 'RGBS', rank: 1, sog: false, power: false,
+      cable: { en: 'VGA → BNC cable.', es: 'Cable VGA → BNC.' },
+      setting: { en: 'Analogizer Video Out → RGBS', es: 'Analogizer Video Out → RGBS' },
+      best: { en: 'Professional CRTs, typically PVM class.', es: 'CRT profesionales, normalmente tipo PVM.' }
+    },
+    ypbpr: {
+      label: { en: 'Component TV (YPbPr)', es: 'TV con componente (YPbPr)' },
+      mode: 'YPbPr', rank: 2, sog: true, power: false,
+      cable: {
+        en: 'VGA → component cable (3 RCA at the TV end).',
+        es: 'Cable VGA → componente (3 RCA en el extremo de la TV).'
+      },
+      setting: { en: 'Analogizer Video Out → YPbPr', es: 'Analogizer Video Out → YPbPr' },
+      best: { en: 'Second best on a CRT, after SCART RGB.', es: 'Segunda mejor opción en CRT, tras SCART RGB.' }
+    },
+    rgsb: {
+      label: { en: 'RGsB (sync on green)', es: 'RGsB (sincronismo en verde)' },
+      mode: 'RGsB', rank: 2, sog: true, power: false,
+      cable: {
+        en: 'VGA → SCART or VGA → component, whichever matches your TV’s input.',
+        es: 'VGA → SCART o VGA → componente, según la entrada de tu TV.'
+      },
+      setting: { en: 'Analogizer Video Out → RGsB', es: 'Analogizer Video Out → RGsB' },
+      best: { en: 'Like YPbPr, but carried on RGB channels.', es: 'Como YPbPr, pero sobre canales RGB.' }
+    },
+    svideo: {
+      label: { en: 'S-Video (Y/C)', es: 'S-Video (Y/C)' },
+      mode: 'Y/C', rank: 3, sog: false, power: true,
+      cable: {
+        en: 'Active Y/C adapter (powered from VGA pin 9) + S-Video (MiniDIN4) cable. Only Mike Simone’s active Y/C adapter designs are officially supported.',
+        es: 'Adaptador Y/C activo (alimentado desde el pin 9 del VGA) + cable S-Video (MiniDIN4). Solo los diseños activos de Mike Simone tienen soporte oficial.'
+      },
+      setting: { en: 'Analogizer Video Out → Y/C NTSC', es: 'Analogizer Video Out → Y/C NTSC' },
+      best: { en: 'Third on the quality ladder.', es: 'Tercera en la escala de calidad.' }
+    },
+    composite: {
+      label: { en: 'Composite (CVBS)', es: 'Compuesto (CVBS)' },
+      mode: 'Y/C', rank: 4, sog: false, power: true,
+      cable: {
+        en: 'Active Y/C adapter + RCA composite cable (same Y/C mode as S-Video).',
+        es: 'Adaptador Y/C activo + cable RCA de vídeo compuesto (mismo modo Y/C que S-Video).'
+      },
+      setting: { en: 'Analogizer Video Out → Y/C NTSC', es: 'Analogizer Video Out → Y/C NTSC' },
+      best: { en: 'Lowest quality, widest compatibility.', es: 'La de menor calidad, la más compatible.' }
+    },
+    vga: {
+      label: { en: 'VGA / RGBHV monitor', es: 'Monitor VGA / RGBHV' },
+      mode: 'RGBHV', rank: 5, sog: false, power: false,
+      cable: { en: 'Straight VGA cable to the monitor.', es: 'Cable VGA directo al monitor.' },
+      setting: { en: 'Analogizer Video Out → Scandoubler RGBHV', es: 'Analogizer Video Out → Scandoubler RGBHV' },
+      best: { en: 'SVGA scandoubler output.', es: 'Salida SVGA con scandoubler.' }
+    },
+    jamma: {
+      label: { en: 'Arcade monitor (JAMMA)', es: 'Monitor de arcade (JAMMA)' },
+      mode: 'RGBS', rank: 1, sog: false, power: false,
+      cable: {
+        en: 'VGA cable (double female, or a gender changer) + a VGA → JAMMA adapter.',
+        es: 'Cable VGA (doble hembra, o un cambiador de género) + adaptador VGA → JAMMA.'
+      },
+      setting: { en: 'Analogizer Video Out → RGBS', es: 'Analogizer Video Out → RGBS' },
+      best: { en: 'The author cannot list every compatible arcade device.', es: 'El autor no puede detallar todos los dispositivos de arcade compatibles.' }
+    },
+    hdmi: {
+      label: { en: 'HDMI-only TV', es: 'TV solo con HDMI' },
+      mode: '—', rank: 9, sog: false, power: false,
+      cable: {
+        en: 'Analogizer is analog only. Use an analog → HDMI converter such as OSSC or RetroTINK (both named in the wiki) and pick the cable that matches the converter’s input.',
+        es: 'Analogizer es solo analógico. Usa un conversor analógico → HDMI como OSSC o RetroTINK (ambos citados en la wiki) y elige el cable que corresponda a la entrada del conversor.'
+      },
+      setting: { en: 'Depends on the converter’s input', es: 'Depende de la entrada del conversor' },
+      best: { en: '', es: '' }
+    }
+  };
+
+  /* ---------- SNAC controllers ---------- */
+  const controllers = {
+    snes: {
+      label: { en: 'SNES pad', es: 'Mando de SNES' }, snacType: 'SNES', players: '1–2',
+      adapter: { en: 'SNES SNAC adapter (single, or split for two pads).', es: 'Adaptador SNAC de SNES (individual, o split para dos mandos).' },
+      note: { en: 'The SNAC option “A,B<->X,Y” swaps the face buttons.', es: 'La opción SNAC “A,B<->X,Y” intercambia los botones.' }
+    },
+    nes: {
+      label: { en: 'NES pad', es: 'Mando de NES' }, snacType: 'NES', players: '1–2',
+      adapter: { en: 'NES SNAC adapter (single, or split for two pads).', es: 'Adaptador SNAC de NES (individual, o split para dos mandos).' },
+      note: { en: '', es: '' }
+    },
+    db15: {
+      label: { en: 'DB15 (Neo Geo / arcade stick)', es: 'DB15 (Neo Geo / arcade)' }, snacType: 'DB15 Normal / Fast', players: '1–2',
+      adapter: { en: 'DB15 SNAC adapter, up to 6 action buttons.', es: 'Adaptador SNAC DB15, hasta 6 botones de acción.' },
+      note: { en: '“Fast” uses faster sampling than “Normal”.', es: '“Fast” muestrea más rápido que “Normal”.' }
+    },
+    pce: {
+      label: { en: 'PC Engine / TurboGrafx-16', es: 'PC Engine / TurboGrafx-16' }, snacType: 'PC Engine 2-btn / 6-btn / Multitap', players: '1 (Multitap: up to 4)',
+      adapter: {
+        en: 'PC Engine SNAC adapter plus a PC Engine cable harness that changes the USB 3 wiring. Without the harness, PC Engine pads do not work.',
+        es: 'Adaptador SNAC de PC Engine más un arnés PC Engine que modifica el cableado USB 3. Sin el arnés, los mandos PC Engine no funcionan.'
+      },
+      note: { en: 'Multitap supports 2-button pads only; the interface limits it to 4 players.', es: 'El Multitap solo admite mandos de 2 botones; la interfaz lo limita a 4 jugadores.' }
+    },
+    psx: {
+      label: { en: 'PlayStation (DualShock / DS2)', es: 'PlayStation (DualShock / DS2)' }, snacType: 'PSX', players: '1–2',
+      adapter: { en: 'Any PSX SNAC adapter works.', es: 'Sirve cualquier adaptador SNAC de PSX.' },
+      note: { en: 'Support depends on the core — check its README.', es: 'El soporte depende del core: consulta su README.' }
+    },
+    n64: {
+      label: { en: 'Nintendo 64 pad', es: 'Mando de Nintendo 64' }, snacType: 'N64 (Joybus)', players: 'up to 4',
+      adapter: {
+        en: 'N64 SNAC adapter plus an N64 cable harness between the adapter and the Analogizer.',
+        es: 'Adaptador SNAC de N64 más un arnés de cable N64 entre el adaptador y el Analogizer.'
+      },
+      note: { en: 'Controller Pak, Rumble Pak and Transfer Pak are listed as in development.', es: 'Controller Pak, Rumble Pak y Transfer Pak figuran como en desarrollo.' }
+    },
+    genesis: {
+      label: { en: 'Genesis / Mega Drive pad', es: 'Mando de Genesis / Mega Drive' }, snacType: 'SEGA SNAC', players: '1–2',
+      adapter: {
+        en: 'Supported in the SMS core, configured from its SEGA SNAC menu. The wiki does not name an adapter — check the SMS core README.',
+        es: 'Soportado en el core SMS, desde su menú SEGA SNAC. La wiki no nombra un adaptador: consulta el README del core SMS.'
+      },
+      note: { en: '', es: '' }
+    },
+    ps2kb: {
+      label: { en: 'PS/2 keyboard & mouse', es: 'Teclado y ratón PS/2' }, snacType: 'PS/2', players: '—',
+      adapter: {
+        en: 'Custom PS/2 SNAC adapter, meant to be used with the Blue212 voltage-level converter. Can run alongside a NES/SNES pad or two NeoGeo DB15 pads.',
+        es: 'Adaptador SNAC PS/2 personalizado, pensado para usarse con el conversor de nivel Blue212. Puede convivir con un mando NES/SNES o dos DB15 de NeoGeo.'
+      },
+      note: { en: '', es: '' }
+    },
+    /* light guns — shown in their own section on snac.html (gun: true) */
+    guncon: {
+      gun: true, label: { en: 'GunCon / G-Con45 (Namco)', es: 'GunCon / G-Con45 (Namco)' }, snacType: 'PSX', players: '1',
+      adapter: {
+        en: 'PSX SNAC adapter, plus a sync cable from the Pocket’s link port (RCA) so the core can give the gun the sync signal it needs.',
+        es: 'Adaptador SNAC de PSX, más un cable de sincronismo desde el puerto link de la Pocket (RCA) para que el core pueda darle a la pistola la señal de sincronismo que necesita.'
+      },
+      note: { en: 'PlayStation core.', es: 'Core PlayStation.' }
+    },
+    zapper: {
+      gun: true, label: { en: 'NES Zapper', es: 'Zapper de NES' }, snacType: 'NES', players: '1',
+      adapter: {
+        en: 'NES SNAC adapter with the Zapper in its NES port; the wiki lists it as “NES/Zapper” in the NES core.',
+        es: 'Adaptador SNAC de NES con el Zapper en su puerto NES; la wiki lo lista como “NES/Zapper” en el core NES.'
+      },
+      note: { en: 'NES core.', es: 'Core NES.' }
+    },
+    phaser: {
+      gun: true, label: { en: 'Sega Light Phaser (Master System)', es: 'Sega Light Phaser (Master System)' }, snacType: 'SEGA SNAC', players: '1',
+      adapter: {
+        en: 'Set up from the SMS core’s SEGA SNAC menu. The wiki does not name an adapter — check the SMS core README.',
+        es: 'Se configura desde el menú SEGA SNAC del core SMS. La wiki no nombra un adaptador: consulta el README del core SMS.'
+      },
+      note: { en: 'SMS core.', es: 'Core SMS.' }
+    },
+    justifier: {
+      gun: true, label: { en: 'Konami Justifier (Mega Drive)', es: 'Konami Justifier (Mega Drive)' }, snacType: 'SEGA SNAC', players: '1',
+      adapter: {
+        en: 'Mega Drive / Genesis light-gun support sits next to the Genesis pads in the SMS core (SEGA SNAC menu). Not yet listed in the wiki; check the SMS core README.',
+        es: 'El soporte de pistola para Mega Drive / Genesis va junto a los mandos Genesis en el core SMS (menú SEGA SNAC). Aún no figura en la wiki; consulta el README del core SMS.'
+      },
+      note: { en: 'Per the author. Menacer is not documented.', es: 'Según el autor. El Menacer no está documentado.' }
+    }
+  };
+
+  /* ---------- light guns ---------- */
+  const guns = [
+    { id: 'guncon', label: { en: 'GunCon / G-Con45', es: 'GunCon / G-Con45' }, system: 'PlayStation', core: 'PlayStation', url: 'https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.2',
+      how: {
+        en: 'Native PSX gun through a PSX SNAC adapter. Needs a sync cable from the Pocket’s link port (RCA): a light gun needs the sync signal to work out where it points, and the core puts it on that port.',
+        es: 'Pistola PSX nativa con un adaptador SNAC de PSX. Necesita un cable de sincronismo desde el puerto link de la Pocket (RCA): una pistola de luz necesita la señal de sincronismo para saber dónde apunta, y el core la saca por ese puerto.'
+      } },
+    { id: 'zapper', label: { en: 'NES Zapper', es: 'Zapper de NES' }, system: 'NES', core: 'NES', url: 'https://github.com/RndMnkIII/openfpga-NES-Analogizer',
+      how: { en: 'Listed as “NES/Zapper” in the NES core (1.1.0).', es: 'Figura como “NES/Zapper” en el core NES (1.1.0).' } },
+    { id: 'phaser', label: { en: 'Sega Light Phaser', es: 'Sega Light Phaser' }, system: 'Master System', core: 'SMS', url: 'https://github.com/RndMnkIII/openfpga-SMS/releases/tag/1.5.0',
+      how: { en: 'Part of the SMS core (1.5.0), set up in its SEGA SNAC menu.', es: 'Incluida en el core SMS (1.5.0), se ajusta en su menú SEGA SNAC.' } },
+    { id: 'justifier', label: { en: 'Konami Justifier', es: 'Konami Justifier' }, system: 'Mega Drive / Genesis', core: 'SMS (SEGA SNAC)', url: 'https://github.com/RndMnkIII/openfpga-SMS/releases/tag/1.5.0',
+      how: { en: 'Mega Drive light-gun support, next to the Genesis pads in the SMS core. Reported by the author; the wiki does not list it yet. Sega Menacer and Super Scope are not documented.', es: 'Soporte de pistola de Mega Drive, junto a los mandos Genesis en el core SMS. Indicado por el autor; la wiki aún no lo lista. El Sega Menacer y la Super Scope no están documentados.' } }
+  ];
+
+  /* ---------- news & press ----------
+     date: YYYY-MM-DD, YYYY-MM or '' (unknown). kind: press | core | tool */
+  const news = [
+    { date: '2026-12-14', kind: 'press', src: 'RetroRGB · Bob', title: 'Analogue Dock + DAC Lag Analysis', url: 'https://retrorgb.com/analogue-dock-dac-lag-analysis.html',
+      sum: {
+        en: 'Bob goes through latency tests of the Pocket’s video outputs and points to Analogizer as the zero-lag analog option. He also stresses that it works with light guns and mentions the new Toolbox.',
+        es: 'Bob repasa unas pruebas de latencia de las salidas de vídeo de la Pocket y señala al Analogizer como la opción analógica sin retraso. Destaca también que funciona con pistolas de luz y menciona el nuevo Toolbox.'
+      } },
+    { date: '2026-12-13', kind: 'core', src: 'RndMnkIII', title: 'Analogizer Toolbox 1.0.0', url: 'https://github.com/RndMnkIII/AnalogizerToolbox',
+      sum: {
+        en: 'Configure Analogizer from the Pocket itself — no computer — and test controllers, video output and the G-Con45 light gun. Listed in the openFPGA Library as 1.0.0, 13 Dec 2026.',
+        es: 'Configura el Analogizer desde la propia Pocket, sin ordenador, y prueba mandos, salida de vídeo y la pistola G-Con45. Figura en la openFPGA Library como 1.0.0, 13 dic 2026.'
+      } },
+    { date: '2026-12-05', kind: 'core', src: 'GuardianSoul', title: 'PlayStation core 0.6.2 — Analogizer output, real pads, GunCon', url: 'https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.2',
+      sum: {
+        en: 'First PlayStation release with Analogizer support: CRT video out and native PSX controllers over SNAC, with the G-Con45 on a sync cable.',
+        es: 'Primera versión del core PlayStation con soporte Analogizer: salida de vídeo para CRT y mandos PSX nativos por SNAC, con la G-Con45 mediante cable de sincronismo.'
+      } },
+    { date: '2026-12', kind: 'press', src: 'Cart & Pixel', title: 'Analogue Pocket PlayStation Core 0.6.2 Adds Analogizer CRT Output and Real Controllers', url: 'https://cartandpixel.com/news/analogue-pocket-playstation-core-0-6-2-analogizer/',
+      sum: {
+        en: 'News write-up of the 0.6.2 release: DualShocks with rumble, memory cards, NeGcon, GunCon and Multitap on real hardware, and why the GunCon needs the sync signal on the link port.',
+        es: 'Crónica de la versión 0.6.2: DualShock con vibración, memory cards, NeGcon, GunCon y Multitap reales, y por qué la GunCon necesita la señal de sincronismo en el puerto link.'
+      } },
+    { date: '2026-12-04', kind: 'tool', src: 'RndMnkIII', title: 'GCON45 TEST 1.2', url: 'https://github.com/RndMnkIII/Gcon45test',
+      sum: {
+        en: 'A PlayStation disc that diagnoses the Namco G-Con45 on a real console, an FPGA core or an emulator. Version 1.0 was tried on the PlayStation core with Analogizer, on a CRT.',
+        es: 'Un disco de PlayStation que diagnostica la G-Con45 de Namco en consola real, core FPGA o emulador. La versión 1.0 se probó con el core PlayStation y Analogizer, en un CRT.'
+      } },
+    { date: '2024-06-09', kind: 'press', src: 'RetroRGB · Lu', title: 'Analogue Pocket on a CRT', url: 'https://retrorgb.com/analogue-pocket-on-a-crt.html',
+      sum: { en: 'A walkthrough of playing the Pocket on CRT TVs with Analogizer as the centrepiece.', es: 'Guía para jugar con la Pocket en televisores CRT con el Analogizer como protagonista.' } },
+    { date: '', kind: 'press', src: 'RetroRGB · Marco', title: 'The Analogizer-FPGA DAC for the Analogue Pocket', url: 'https://retrorgb.com/the-anaglogizer-fpga-dac-for-the-analogue-pocket.html',
+      sum: { en: 'An early hands-on introduction to Analogizer, from when only a handful of cores supported it.', es: 'Una de las primeras presentaciones del Analogizer, de cuando solo un puñado de cores lo soportaban.' } }
+  ];
+
+  /* ---------- cores (snapshot of the wiki table) ----------
+     c: 'pocket' = settings in the Pocket menu · 'file' = analogizer.bin · 'jt' = crtcfg.bin
+     s: SNAC controller ids supported                                                        */
+  const D5 = ['db15', 'nes', 'snes', 'pce', 'psx'];
+  const D4 = ['db15', 'nes', 'snes', 'pce'];
+  const cores = [
+    { n: 'PlayStation', v: '0.6.2', c: 'pocket', s: ['psx', 'guncon'], u: 'https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.2', note: { en: 'Native PSX pads; G-Con45 needs a sync cable.', es: 'Mandos PSX nativos; la G-Con45 necesita cable de sincronismo.' } },
+    { n: 'MIRLO64', v: '1.0.1', c: 'pocket', s: ['n64'], u: 'https://github.com/tortugaveloz/MIRLO64/releases', note: { en: 'Native N64 pads with cable harness.', es: 'Mandos N64 nativos con arnés de cable.' } },
+    { n: 'MiraxPocket', v: '0.1', c: 'file', s: ['ps2kb', ...D5, 'n64'], u: 'https://github.com/RndMnkIII/MiraxPocket/releases', note: { en: '', es: '' } },
+    { n: 'MSX2', v: '0.5.5', c: 'file', s: ['ps2kb', ...D5], note: { en: '', es: '' } },
+    { n: 'computer-msx', v: '0.9.1', c: 'file', s: ['ps2kb', ...D5], note: { en: '', es: '' } },
+    { n: 'RallyX', v: '1.5.4', c: 'file', s: D5, note: { en: '', es: '' } },
+    { n: 'SMS', v: '1.5.0', c: 'file', s: ['genesis', 'phaser', 'justifier'], u: 'https://github.com/RndMnkIII/openfpga-SMS/releases/tag/1.5.0', note: { en: 'Includes SMS, Light Phaser and Genesis; set up in the SEGA SNAC menu. Mega Drive light gun per the author (not yet in the wiki).', es: 'Incluye SMS, Light Phaser y Genesis; se ajusta en el menú SEGA SNAC. Pistola de Mega Drive según el autor (aún no está en la wiki).' } },
+    { n: 'ScummVM', v: '1.0.5', c: 'pocket', s: ['psx'], note: { en: 'RGBHV output only.', es: 'Solo salida RGBHV.' } },
+    { n: 'PocketTyrian', v: '0.9.1', c: 'pocket', s: ['snes', 'psx'], note: { en: '', es: '' } },
+    { n: 'PocketDoom', v: '1.0.11', c: 'pocket', s: ['snes', 'psx'], note: { en: '', es: '' } },
+    { n: 'PocketQuake', v: '2.0.0', c: 'pocket', s: ['snes', 'psx'], note: { en: '', es: '' } },
+    { n: 'XaindSleena', v: '0.1.6', c: 'file', s: [...D5, 'n64'], u: 'https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena', note: { en: '', es: '' } },
+    { n: 'JT cores (jtcores)', v: 'check online', c: 'jt', s: D4, note: { en: 'Configured with crtcfg.bin.', es: 'Se configuran con crtcfg.bin.' } },
+    { n: 'irem_m72', v: '0.2.6', c: 'file', s: D5, note: { en: '', es: '' } },
+    { n: 'Tecmo', v: '2.1', c: 'file', s: D5, note: { en: '', es: '' } },
+    { n: 'NES', v: '1.1.0', c: 'file', s: [...D5, 'zapper'], u: 'https://github.com/RndMnkIII/openfpga-NES-Analogizer', note: { en: 'Includes Zapper support.', es: 'Incluye soporte para Zapper.' } },
+    { n: 'Amiga', v: '0.3.2', c: 'file', s: D5, note: { en: '', es: '' } },
+    { n: 'Neo Geo', v: '1.1.3', c: 'file', s: D5, note: { en: '', es: '' } },
+    { n: 'Genesis', v: '1.0.3', c: 'pocket', s: D5, u: 'https://github.com/RndMnkIII/Analogizer_openFPGA-Genesis', note: { en: '', es: '' } },
+    { n: 'PC Engine CD', v: '1.0.3', c: 'pocket', s: D5, note: { en: '', es: '' } },
+    { n: 'PC Engine', v: '1.1.1', c: 'pocket', s: D5, note: { en: '', es: '' } },
+    { n: 'SNES', v: '1.0.2', c: 'pocket', s: D5, note: { en: '', es: '' } },
+    { n: 'Atari Lynx', v: '1.0.1', c: 'pocket', s: D5, note: { en: '', es: '' } },
+    { n: 'GBC', v: '1.0.1', c: 'pocket', s: D5, note: { en: '', es: '' } },
+    { n: 'Slapfight', v: '1.0.1', c: 'pocket', s: D5, note: { en: '', es: '' } },
+    { n: 'Atari System 1', v: '1.0.1', c: 'pocket', s: D4, note: { en: 'No PSX pads.', es: 'Sin mandos PSX.' } },
+    { n: 'Gauntlet', v: '1.0.2', c: 'pocket', s: D4, note: { en: 'No PSX pads.', es: 'Sin mandos PSX.' } },
+    { n: 'irem_m92', v: '1.0.2', c: 'pocket', s: D4, note: { en: 'YPbPr is marked with an asterisk in the wiki, without explanation.', es: 'YPbPr aparece con asterisco en la wiki, sin explicación.' } },
+    { n: 'Alpha Mission', v: '1.1', c: 'pocket', s: D4, note: { en: 'No Y/C output.', es: 'Sin salida Y/C.' } }
+  ];
+
+  const configLabel = {
+    pocket: { en: 'Pocket menu', es: 'Menú de la Pocket' },
+    file: { en: 'analogizer.bin', es: 'analogizer.bin' },
+    jt: { en: 'crtcfg.bin', es: 'crtcfg.bin' }
+  };
+
+  /* ---------- FAQ for the assistant ----------
+     k: keywords/phrases (accent-free, lowercase, ES + EN). a: answer. go: page to open. */
+  const faq = [
+    {
+      id: 'what', k: ['what is analogizer', 'que es analogizer', 'what does analogizer do', 'para que sirve', 'what is it', 'que hace'],
+      q: { en: 'What is Analogizer?', es: '¿Qué es Analogizer?' },
+      a: {
+        en: 'Analogizer is an adapter that plugs into the Analogue Pocket’s cartridge slot and outputs 18-bit analog RGB through a VGA connector (ADV7123 DAC). It also lets you connect native controllers (DB15, NES, SNES, PC Engine and more) through SNAC over a USB 3 type-A connector.',
+        es: 'Analogizer es un adaptador que se inserta en el puerto de cartucho de la Analogue Pocket y saca RGB analógico de 18 bits por un conector VGA (DAC ADV7123). También permite conectar mandos nativos (DB15, NES, SNES, PC Engine y más) mediante SNAC, por un conector USB 3 tipo A.'
+      },
+      go: 'index.html'
+    },
+    {
+      id: 'sog', k: ['sog', 'sync on green', 'sincronismo en verde', 'switch sog', 'interruptor sog', 'rgsb'],
+      q: { en: 'What is SOG and when do I need it?', es: '¿Qué es SOG y cuándo lo necesito?' },
+      a: {
+        en: 'SOG (Sync On Green) is a switch present on Analogizer R2 and later. It must be ON for RGsB and YPbPr output; RGBS, Y/C and VGA do not need it.',
+        es: 'SOG (Sync On Green) es un interruptor presente en Analogizer R2 y posteriores. Debe estar en ON para la salida RGsB y YPbPr; RGBS, Y/C y VGA no lo necesitan.'
+      },
+      go: 'video.html'
+    },
+    {
+      id: 'rev', k: ['r2', 'r3', 'r1', 'revision', 'revisions', 'revisiones', 'which version', 'que version', 'difference between r2', 'diferencia r2'],
+      q: { en: 'What changed between R2 and R3?', es: '¿Qué cambió entre R2 y R3?' },
+      a: {
+        en: 'R2 added the SOG switch (needed for RGsB and YPbPr) and a new case with two tab options. R3 looks the same outside; the board has better routing of the digital signals to the video DAC, which only shows if the video signal uses 6 bits per colour channel. The wiki does not describe R1 beyond “base version: RGBS, Y/C and RGBHV, no SOG”.',
+        es: 'R2 añadió el interruptor SOG (necesario para RGsB y YPbPr) y una carcasa nueva con dos opciones de pestaña. R3 es igual por fuera; la placa mejora el enrutado de las señales digitales hacia el DAC de vídeo, algo que solo se nota si la señal usa 6 bits por canal de color. La wiki no describe el R1 más allá de “versión base: RGBS, Y/C y RGBHV, sin SOG”.'
+      },
+      go: 'hardware.html'
+    },
+    {
+      id: 'power', k: ['power', 'alimentacion', 'usb-c', 'usb c', 'charger', 'cargador', 'powered', 'enchufar', '5v', '5 v'],
+      q: { en: 'How do I power it?', es: '¿Cómo se alimenta?' },
+      a: {
+        en: 'With a 5 V USB-C supply on the side connector — any modern phone charger, or the one that comes with the Pocket. External power is needed for the active Y/C adapter, for RGB on SCART and for native controllers.',
+        es: 'Con una fuente USB-C de 5 V en el conector lateral: vale cualquier cargador de móvil moderno o el que trae la Pocket. La alimentación externa es necesaria para el adaptador Y/C activo, para RGB por SCART y para los mandos nativos.'
+      },
+      go: 'start.html'
+    },
+    {
+      id: 'audio', k: ['audio', 'sound', 'sonido', 'headphone', 'auriculares', 'jack', 'altavoz'],
+      q: { en: 'How do I get sound on the TV?', es: '¿Cómo saco el sonido por la TV?' },
+      a: {
+        en: 'Audio comes from the Pocket’s 3.5 mm headphone jack. Use an audio cable from that jack to your TV; some VGA → SCART cables include the 3.5 mm plug for exactly this.',
+        es: 'El audio sale por el jack de auriculares de 3,5 mm de la Pocket. Usa un cable de audio desde ese jack a la TV; algunos cables VGA → SCART incluyen el conector de 3,5 mm para eso.'
+      },
+      go: 'start.html'
+    },
+    {
+      id: 'scart', k: ['scart cable', 'cable scart', 'euroconector', 'vga to scart', 'vga a scart', 'which cable scart', 'que cable scart'],
+      q: { en: 'Which VGA → SCART cable?', es: '¿Qué cable VGA → SCART?' },
+      a: {
+        en: 'The recommended one takes +5 V from VGA pin 9 to SCART pin 16 and has a 470 Ω resistor on CSYNC. The wiki also suggests reading the RetroRGB article on SCART cables before buying.',
+        es: 'El recomendado lleva +5 V del pin 9 del VGA al pin 16 del SCART y tiene una resistencia de 470 Ω en CSYNC. La wiki también aconseja leer el artículo de RetroRGB sobre cables SCART antes de comprar.'
+      },
+      go: 'video.html'
+    },
+    {
+      id: 'yc', k: ['y/c adapter', 'adaptador y/c', 'chroma', 'phase', 'fase', 'color wrong', 'colores raros', 'mike simone', 'ntsc pal'],
+      q: { en: 'How do S-Video and composite work?', es: '¿Cómo funcionan S-Video y compuesto?' },
+      a: {
+        en: 'Both use the same Y/C mode: choose Analogizer Video Out → Y/C NTSC and use an active Y/C adapter (powered from VGA pin 9). Only Mike Simone’s active adapter designs are officially supported. If colours look off, the Chroma Add and Chroma Multiply sliders (0–31) adjust the phase, though you normally do not need to touch them.',
+        es: 'Ambos usan el mismo modo Y/C: elige Analogizer Video Out → Y/C NTSC y un adaptador Y/C activo (alimentado desde el pin 9 del VGA). Solo los diseños activos de Mike Simone tienen soporte oficial. Si los colores no cuadran, los deslizadores Chroma Add y Chroma Multiply (0–31) ajustan la fase, aunque normalmente no hace falta tocarlos.'
+      },
+      go: 'video.html'
+    },
+    {
+      id: 'quality', k: ['best quality', 'mejor calidad', 'which output', 'que salida', 'recommended output', 'mejor salida', 'quality order', 'orden de calidad'],
+      q: { en: 'Which output looks best on a CRT?', es: '¿Qué salida se ve mejor en un CRT?' },
+      a: {
+        en: 'The recommended order on a CRT is: SCART RGB, then YPbPr, then Y/C S-Video, then Y/C composite, then SVGA.',
+        es: 'El orden recomendado en un CRT es: SCART RGB, después YPbPr, luego Y/C S-Video, luego Y/C compuesto y por último SVGA.'
+      },
+      go: 'video.html'
+    },
+    {
+      id: 'pocketoff', k: ['pocket off', 'screen off', 'apagar pantalla', 'turn off pocket screen', 'pantalla de la pocket'],
+      q: { en: 'Can I switch the Pocket’s own screen off?', es: '¿Puedo apagar la pantalla de la Pocket?' },
+      a: {
+        en: 'Yes: every video type has a “Pocket OFF” variant (for example “RGBS, Pocket OFF”) that turns the Pocket’s screen off while the Analogizer is outputting.',
+        es: 'Sí: cada tipo de vídeo tiene una variante “Pocket OFF” (por ejemplo “RGBS, Pocket OFF”) que apaga la pantalla de la Pocket mientras el Analogizer da salida.'
+      },
+      go: 'video.html'
+    },
+    {
+      id: 'snac', k: ['snac', 'native controller', 'mando nativo', 'mandos nativos', 'which controllers', 'que mandos', 'supported controllers', 'controllers supported', 'ab switch', 'interruptor a/b', 'usb 3 cable', 'cable usb'],
+      q: { en: 'Which controllers work and what cable do I need?', es: '¿Qué mandos funcionan y qué cable necesito?' },
+      a: {
+        en: 'SNAC supports DB15 (Neo Geo / arcade), NES, SNES, PC Engine (2-button, 6-button, Multitap), PSX, N64 and PS/2 keyboard/mouse, depending on the core. Use a SNAC adapter with a USB 3 connector — single or split for two pads — and keep the SNAC A/B switch on A. ' + USB3_RULE.en,
+        es: 'SNAC admite DB15 (Neo Geo / arcade), NES, SNES, PC Engine (2 botones, 6 botones, Multitap), PSX, N64 y teclado/ratón PS/2, según el core. Usa un adaptador SNAC con conector USB 3 (individual o split para dos mandos) y deja el interruptor SNAC A/B en A. ' + USB3_RULE.es
+      },
+      go: 'snac.html'
+    },
+    {
+      id: 'config', k: ['configure', 'configurar', 'configuration', 'configuracion', 'analogizer.bin', 'crtcfg', 'pupdate', 'configurator', 'settings', 'ajustes', 'interact.json', 'menu de la pocket', 'pocket menu'],
+      q: { en: 'How do I configure Analogizer?', es: '¿Cómo configuro Analogizer?' },
+      a: {
+        en: 'Three ways: (1) the core’s own Pocket menu, saved by Analogue’s firmware per core or per game; (2) analogizer.bin in Assets/analogizer/common, shared by all non-JT cores; (3) crtcfg.bin in Assets/jtpatreon/common, shared by all JT cores. The files are generated with Pupdate, the AnalogizerConfigurator app, or the Analogizer Toolbox core on the Pocket itself.',
+        es: 'Tres vías: (1) el menú propio del core en la Pocket, que el firmware de Analogue guarda por core o por juego; (2) analogizer.bin en Assets/analogizer/common, compartido por todos los cores que no son JT; (3) crtcfg.bin en Assets/jtpatreon/common, compartido por los cores JT. Los ficheros se generan con Pupdate, la app AnalogizerConfigurator o el core Analogizer Toolbox en la propia Pocket.'
+      },
+      go: 'setup.html'
+    },
+    {
+      id: 'toolbox', k: ['toolbox', 'analogizer toolbox', 'configure from pocket', 'sin ordenador', 'without a computer', 'gun test', 'test de pistola', 'probar mandos', 'test controllers'],
+      q: { en: 'What is Analogizer Toolbox?', es: '¿Qué es Analogizer Toolbox?' },
+      a: {
+        en: 'Analogizer Toolbox is an openFPGA core that configures Analogizer from the Pocket itself — no computer needed. It writes analogizer.bin and crtcfg.bin, and lets you test controllers, light guns and the video output.',
+        es: 'Analogizer Toolbox es un core openFPGA que configura el Analogizer desde la propia Pocket, sin ordenador. Escribe analogizer.bin y crtcfg.bin, y permite probar mandos, pistolas y la salida de vídeo.'
+      },
+      go: 'setup.html'
+    },
+    {
+      id: 'hdmi', k: ['hdmi', 'modern tv', 'tv moderna', 'lcd', 'oled', 'led tv', 'ossc', 'retrotink', 'upscaler', 'scaler'],
+      q: { en: 'Can I use it with an HDMI TV?', es: '¿Puedo usarlo con una TV HDMI?' },
+      a: {
+        en: 'Not directly — Analogizer outputs analog video only. The wiki points to converters such as OSSC or RetroTINK; pick the cable that matches the converter’s input.',
+        es: 'No directamente: Analogizer solo da vídeo analógico. La wiki cita conversores como OSSC o RetroTINK; elige el cable que corresponda a la entrada del conversor.'
+      },
+      go: 'video.html'
+    },
+    {
+      id: 'case', k: ['case', 'carcasa', 'screen protector', 'protector de pantalla', 'tempered glass', 'cristal templado', 'does not fit', 'no encaja'],
+      q: { en: 'Does it fit with a screen protector?', es: '¿Encaja con protector de pantalla?' },
+      a: {
+        en: 'The R2 case comes in two tab options: one for a Pocket without a tempered-glass screen protector and one for a Pocket with it. Protectors of a different thickness can stop the adapter from seating fully.',
+        es: 'La carcasa R2 tiene dos opciones de pestaña: una para Pocket sin protector de cristal templado y otra para Pocket con él. Los protectores de otro grosor pueden impedir que el adaptador encaje del todo.'
+      },
+      go: 'hardware.html'
+    },
+    {
+      id: 'buy', k: ['buy', 'comprar', 'store', 'tienda', 'where to buy', 'donde comprar', 'price', 'precio'],
+      q: { en: 'Where can I buy it?', es: '¿Dónde lo compro?' },
+      a: {
+        en: 'The online store is analogizer-fpga.com. I cannot see current stock or prices from here, so check the store directly.',
+        es: 'La tienda online es analogizer-fpga.com. Desde aquí no veo existencias ni precios actuales, así que consúltalos directamente en la tienda.'
+      },
+      go: 'index.html'
+    },
+    {
+      id: 'usbpad', k: ['usb gamepad', 'xbox', '8bitdo', 'bluetooth', 'wireless pad', 'mando usb', 'mando inalambrico', 'dualsense', 'switch pro'],
+      q: { en: 'Can I use USB or Bluetooth gamepads?', es: '¿Puedo usar mandos USB o Bluetooth?' },
+      a: {
+        en: 'The wiki only documents native controllers over SNAC. It does not say anything about USB or Bluetooth pads with Analogizer, so I cannot confirm it — ask in the community or check the device-compatibility sheet the author maintains.',
+        es: 'La wiki solo documenta mandos nativos por SNAC. No dice nada de mandos USB o Bluetooth con Analogizer, así que no puedo confirmarlo: pregunta en la comunidad o consulta la hoja de compatibilidad de dispositivos que mantiene el autor.'
+      },
+      go: 'snac.html'
+    },
+    {
+      id: 'vga', k: ['scandoubler', 'rgbhv', 'vga monitor', 'monitor vga', 'svga', 'pc monitor', 'monitor de pc'],
+      q: { en: 'Can I use a VGA monitor?', es: '¿Puedo usar un monitor VGA?' },
+      a: {
+        en: 'Yes: choose Analogizer Video Out → Scandoubler RGBHV and connect a straight VGA cable. It is the last option on the CRT quality ladder, but it works on a PC monitor.',
+        es: 'Sí: elige Analogizer Video Out → Scandoubler RGBHV y conecta un cable VGA directo. Es la última opción de la escala de calidad en CRT, pero funciona en un monitor de PC.'
+      },
+      go: 'video.html'
+    },
+    {
+      id: 'lightguns', k: ['light gun', 'light guns', 'lightgun', 'lightguns', 'pistola de luz', 'pistolas de luz', 'pistola', 'pistolas', 'menacer', 'super scope', 'superscope'],
+      q: { en: 'Which light guns work?', es: '¿Qué pistolas de luz funcionan?' },
+      a: {
+        en: 'Documented: GunCon / G-Con45 in the PlayStation core (it needs a sync cable from the Pocket’s link port), the NES Zapper in the NES core, and the Sega Light Phaser in the SMS core (SEGA SNAC menu). The author also reports Mega Drive light-gun support next to the Genesis pads in the SMS core, but the wiki does not list it yet. The Sega Menacer and the SNES Super Scope are not documented.',
+        es: 'Documentadas: GunCon / G-Con45 en el core PlayStation (necesita un cable de sincronismo desde el puerto link de la Pocket), el Zapper de NES en el core NES y la Sega Light Phaser en el core SMS (menú SEGA SNAC). El autor también indica soporte de pistola de Mega Drive junto a los mandos Genesis en el core SMS, pero la wiki aún no lo lista. El Sega Menacer y la Super Scope de SNES no están documentados.'
+      },
+      go: 'snac.html#guns'
+    },
+    {
+      id: 'guncon', k: ['sync cable', 'cable de sincronismo', 'cable sync', 'cable de sync', 'gcon45 test', 'gcon45test', 'calibrate gun', 'calibrar pistola'],
+      q: { en: 'What does the GunCon sync cable do?', es: '¿Para qué sirve el cable de sincronismo de la GunCon?' },
+      a: {
+        en: 'A light gun works out where it points from the console’s sync signal. The PlayStation core puts that signal on the Pocket’s link port, and the sync cable (link port → RCA) carries it to the gun side. To check the gun, use the G-Con45 test in Analogizer Toolbox or the GCON45 TEST disc.',
+        es: 'Una pistola de luz calcula a dónde apunta a partir de la señal de sincronismo de la consola. El core PlayStation saca esa señal por el puerto link de la Pocket y el cable de sincronismo (puerto link → RCA) la lleva hasta el lado de la pistola. Para comprobarla, usa el test de G-Con45 del Analogizer Toolbox o el disco GCON45 TEST.'
+      },
+      go: 'snac.html#guns'
+    },
+    {
+      id: 'lag', k: ['lag', 'latency', 'latencia', 'input lag', 'delay', 'retraso', 'zero lag', 'sin lag'],
+      q: { en: 'Does Analogizer add lag?', es: '¿Añade lag el Analogizer?' },
+      a: {
+        en: 'RetroRGB’s Bob says in his 14 Dec 2026 lag analysis that Analogizer can output with zero lag on the Pocket. In the tests he discusses, the Dock’s HDMI output adds over two frames, and the Pocket’s own screen adds about one.',
+        es: 'Bob, de RetroRGB, dice en su análisis de lag del 14 dic 2026 que el Analogizer puede dar salida sin retraso en la Pocket. En las pruebas que comenta, la salida HDMI del Dock añade más de dos fotogramas y la pantalla de la propia Pocket, cerca de uno.'
+      },
+      go: 'news.html'
+    },
+    {
+      id: 'news', k: ['news', 'novedades', 'latest', 'what is new', 'whats new', 'what s new', 'anything new', 'que hay de nuevo', 'que hay nuevo', 'lo ultimo', 'retrorgb', 'article', 'articles', 'articulo', 'articulos', 'review', 'reviews', 'press', 'prensa', 'new cores', 'cores nuevos', 'nuevos cores'],
+      q: { en: 'What is new?', es: '¿Qué hay de nuevo?' },
+      a: {
+        en: 'Latest: Bob’s RetroRGB lag analysis (14 Dec 2026), Analogizer Toolbox 1.0.0 (13 Dec), the PlayStation core 0.6.2 with Analogizer output and GunCon support (5 Dec) and the GCON45 TEST disc (1.2, 4 Dec). The News page has the links.',
+        es: 'Lo último: el análisis de lag de Bob en RetroRGB (14 dic 2026), Analogizer Toolbox 1.0.0 (13 dic), el core PlayStation 0.6.2 con salida Analogizer y soporte GunCon (5 dic) y el disco GCON45 TEST (1.2, 4 dic). En la página News están los enlaces.'
+      },
+      go: 'news.html'
+    }
+  ];
+
+  return { USB3_RULE, displays, controllers, guns, news, cores, configLabel, faq };
+})();

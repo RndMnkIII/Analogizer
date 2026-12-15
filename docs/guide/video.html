@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video outputs — Analogizer</title>
+<meta name="description" content="RGBS, RGsB, YPbPr, Y/C, composite and VGA: which Analogizer video output to use, which cable, and where to select it.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="video">
+<header class="topbar" id="site-header"></header>
+
+<main>
+  <div class="page-head"><div class="wrap">
+    <div class="eyebrow">Video</div>
+    <h1>Video outputs</h1>
+    <p>Analogizer drives an ADV7123 DAC (6 bits per colour) through a VGA connector. Which signal comes out is chosen in the core’s menu, and the cable turns the VGA plug into whatever your display takes.</p>
+  </div></div>
+
+  <div class="wrap">
+    <h2>The CRT quality ladder</h2>
+    <p class="muted">Recommended order on a CRT, best first: SCART RGB, YPbPr, Y/C S-Video, Y/C composite, SVGA.</p>
+    <div class="grid" id="ladder"></div>
+
+    <div class="note"><b>SOG</b> RGsB and YPbPr need an Analogizer R2 or newer with the SOG (Sync On Green) switch set to ON. RGBS, Y/C and VGA do not need it.</div>
+
+    <h2>Other inputs</h2>
+    <div class="grid" id="other-outputs"></div>
+
+    <h2>Menu options</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Option</th><th>Output</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>RGBS</td><td>RGB + composite sync</td><td>Default. SCART, BNC, JAMMA.</td></tr>
+        <tr><td>RGsB</td><td>RGB, sync on green</td><td>Needs R2+ with SOG ON.</td></tr>
+        <tr><td>YPbPr</td><td>Component video</td><td>Needs R2+ with SOG ON.</td></tr>
+        <tr><td>Y/C NTSC</td><td>S-Video / composite</td><td>Needs an active Y/C adapter. Chroma Add / Chroma Multiply sliders (0–31) tune the phase; normally untouched.</td></tr>
+        <tr><td>Scandoubler RGBHV</td><td>SVGA</td><td>Straight VGA to a monitor.</td></tr>
+        <tr><td>… , Pocket OFF</td><td>Same as above</td><td>Every type has a “Pocket OFF” variant that turns the Pocket’s own screen off.</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="note blue"><b>Y/C</b> Only Mike Simone’s active Y/C adapter designs are officially supported; untested adapters get no support.</div>
+    <div class="note"><b>HDMI</b> Analogizer is analog only. The wiki points to converters such as OSSC or RetroTINK for HDMI displays.</div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/jr.js"></script>
+<script src="assets/js/kb.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

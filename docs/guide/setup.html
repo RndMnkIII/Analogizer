@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup — Analogizer</title>
+<meta name="description" content="How to configure Analogizer: the core's Pocket menu, analogizer.bin, crtcfg.bin, Pupdate, AnalogizerConfigurator and the Analogizer Toolbox core.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="setup">
+<header class="topbar" id="site-header"></header>
+
+<main>
+  <div class="page-head"><div class="wrap">
+    <div class="eyebrow">Setup</div>
+    <h1>Configuring Analogizer</h1>
+    <p>There are three places the settings can live. Which one applies depends on the core — the <a href="cores.html">Cores</a> page tells you.</p>
+  </div></div>
+
+  <div class="wrap">
+    <h2>Three ways</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="num">A</span> Pocket menu</h3><p>The core’s own menu on the Pocket. Analogue’s firmware stores the values per core or per game — they are <b>not</b> written to <code>analogizer.bin</code>.</p></div>
+      <div class="card"><h3><span class="num">B</span> analogizer.bin</h3><p>One file in <code>Assets/analogizer/common</code> on the SD card, shared by every non-JT core.</p></div>
+      <div class="card"><h3><span class="num">C</span> crtcfg.bin</h3><p>One file in <code>Assets/jtpatreon/common</code>, shared by every JT core.</p></div>
+    </div>
+
+    <h2>Making the files</h2>
+    <div class="grid">
+      <div class="card"><h3>Pupdate</h3><p><b>Pocket Setup → Analogizer Config → Standard Analogizer Config</b> creates <code>analogizer.bin</code>. <b>JT Analogizer Config</b> creates <code>crtcfg.bin</code>.</p></div>
+      <div class="card"><h3>AnalogizerConfigurator</h3><p>Desktop tool for Windows, macOS and Linux that generates the same files. <a href="https://github.com/RndMnkIII/AnalogizerConfigurator">GitHub</a></p></div>
+      <div class="card"><h3>Analogizer Toolbox</h3><p>An openFPGA core that configures Analogizer from the Pocket itself — no computer, no CPU. <a href="https://github.com/RndMnkIII/AnalogizerToolbox">GitHub</a></p></div>
+    </div>
+
+    <h2 id="toolbox">Analogizer Toolbox at a glance</h2>
+    <p>Version 1.0.0 (13 Dec 2026) manages both files and doubles as a test bench for controllers, light guns and the video output. On the Pocket it lives under <b>Utility → Analogizer Toolbox</b>. RetroRGB’s Bob <a href="news.html">mentions it</a> in his latest article.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Tabs</th><th>Controls</th></tr></thead>
+      <tbody><tr>
+        <td><span class="tag amber">VIDEO</span><span class="tag">SNAC</span><span class="tag">MAP</span><span class="tag">REG</span><span class="tag">SETUP</span><span class="tag">PADS</span><span class="tag">CRT</span><span class="tag">JT</span></td>
+        <td>Left / right or L / R switch tab · up / down move the cursor · <kbd>A</kbd> marks an option · <kbd>SELECT</kbd> returns to the summary · <kbd>START</kbd> saves.</td>
+      </tr></tbody>
+    </table></div>
+    <div class="note"><b>Not saved</b> Nothing is written to the SD card until you press START — the Toolbox shows an amber “NOT SAVED: PRESS START” band until then.</div>
+
+    <h3 style="margin-top:28px">G-Con45 test</h3>
+    <p>The screen goes light, because the gun needs light, and shows the raw gun values, the computed position in the 320×240 picture, a red crosshair, blue marks for each shot and the measured extremes. Its Pocket-menu options are: Gun test standard, Gun link sync, Gun VSync NTSC/PAL, Gun calibration X/Y, Gun screen light (64–255, default 204) and a gun reset. The gun also needs the <a href="snac.html#guns">sync cable</a>.</p>
+
+    <h2>Hardware switches to check first</h2>
+    <div class="grid">
+      <div class="card"><h3>SOG switch</h3><p>ON for RGsB and YPbPr (R2 and newer).</p></div>
+      <div class="card"><h3>SNAC A/B switch</h3><p>Leave on A.</p></div>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/jr.js"></script>
+<script src="assets/js/kb.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

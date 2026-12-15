@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controllers (SNAC) — Analogizer</title>
+<meta name="description" content="Native controllers on Analogizer through SNAC: DB15, NES, SNES, PC Engine, PSX, N64 and PS/2 — adapters, harnesses and USB 3 cables.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="snac">
+<header class="topbar" id="site-header"></header>
+
+<main>
+  <div class="page-head"><div class="wrap">
+    <div class="eyebrow">Controllers</div>
+    <h1>Native controllers (SNAC)</h1>
+    <p>SNAC lets you plug original pads into the Analogizer through a USB 3 type-A connector. A SNAC adapter converts the pad’s native connector; support for each pad depends on the core.</p>
+  </div></div>
+
+  <div class="wrap">
+    <h2>Supported controllers</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Controller</th><th>SNAC type</th><th>Players</th><th>Adapter</th><th>Notes</th></tr></thead>
+      <tbody id="snac-body"></tbody>
+    </table></div>
+
+    <h2 id="guns">Light guns</h2>
+    <p class="muted">Light guns work with Analogizer, and RetroRGB’s Bob singles that out in his <a href="https://retrorgb.com/analogue-dock-dac-lag-analysis.html">14 Dec 2026 lag analysis</a> as part of the case for its zero-lag output. Support is per core.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Gun</th><th>System</th><th>Core</th><th>How it works</th></tr></thead>
+      <tbody id="guns-body"></tbody>
+    </table></div>
+    <div class="note"><b>Sync cable</b> The GunCon needs a sync cable from the Pocket’s link port (RCA). Logic levels on the link port are 3.3 V with the Analogizer inserted.</div>
+    <div class="note blue"><b>Test it</b> <a href="setup.html#toolbox">Analogizer Toolbox</a> has a G-Con45 test screen (raw values, crosshair, shot marks). The <a href="https://github.com/RndMnkIII/Gcon45test">GCON45 TEST</a> disc does the same from inside the PlayStation core.</div>
+
+    <h2>Cabling</h2>
+    <div class="grid">
+      <div class="card"><h3>Adapter</h3><p>Use a SNAC adapter with a USB 3 connector — single, or split for two pads. Compact options named in the wiki include the Ultimate SNAC Mini HDMI (two pads; one pad or one Multitap for PC Engine).</p></div>
+      <div class="card"><h3>USB 3 cable</h3><p>Antonio Villena adapters: type-A male–male, <b>crossed</b>. All other adapters: type-A female–male extension, <b>not crossed</b>. Keep it 0.5–1.5 m.</p></div>
+      <div class="card"><h3>A/B switch</h3><p>Keep the SNAC configuration switch on <b>A</b>. Position B is reserved.</p></div>
+      <div class="card"><h3>Power</h3><p>Native controllers need the external 5 V USB-C supply on the Analogizer.</p></div>
+    </div>
+
+    <div class="note"><b>PC Engine</b> Pads need a cable harness that changes the USB 3 wiring between the SNAC adapter and the Analogizer. The wiki provides a diagram and board design, and the harness is available in the store.</div>
+    <div class="note"><b>N64</b> Up to four pads, with an N64 harness between the SNAC adapter and the Analogizer. Controller Pak, Rumble Pak and Transfer Pak are listed as in development.</div>
+    <div class="note blue"><b>PS/2</b> The keyboard and mouse adapter is custom and meant to be used with the Blue212 voltage-level converter.</div>
+    <p class="muted">A user-maintained spreadsheet of tested devices and a compatibility table are linked from the <a href="https://github.com/RndMnkIII/Analogizer/wiki">legacy wiki</a>.</p>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/jr.js"></script>
+<script src="assets/js/kb.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

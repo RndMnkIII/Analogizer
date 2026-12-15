@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analogizer Jr. — character sheet</title>
+<meta name="description" content="Meet Analogizer Jr., the pixel-art cartridge that answers your questions: every pose and when he uses it.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="jr">
+<header class="topbar" id="site-header"></header>
+
+<main>
+  <div class="page-head"><div class="wrap">
+    <div class="eyebrow">Mascot</div>
+    <h1>Analogizer Jr.</h1>
+    <p>A cartridge with a big smile who answers the questions on this site. He reacts to what you ask: each kind of answer has its own pose. Move your mouse around and he follows it; leave him alone for a minute and he falls asleep.</p>
+  </div></div>
+
+  <div class="wrap">
+    <h2>Poses</h2>
+    <div class="sheet" id="sheet"></div>
+    <div class="note blue"><b>Try it</b> Open the assistant (bottom right) and ask for a kit, a light gun, or something he does not know. Click on him in the chat header for a surprise.</div>
+    <div class="note"><b>For developers</b> The sprite is drawn in code on a 40×38 grid (<code>assets/js/jr.js</code>): one recipe per pose, no image files. Add a pose by adding an entry to <code>POSES</code>.</div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/jr.js"></script>
+<script src="assets/js/kb.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  (function () {
+    var lang = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+    var still = /[?&]still\b/.test(location.search);
+    var box = document.getElementById('sheet');
+    window.Jr.ORDER.forEach(function (id) {
+      var p = window.Jr.POSES[id], cell = document.createElement('div'), stage = document.createElement('div'), host = document.createElement('span');
+      cell.className = 'cell'; stage.className = 'stage';
+      stage.appendChild(host); cell.appendChild(stage);
+      cell.insertAdjacentHTML('beforeend', '<span class="mono">' + id + '</span><b>' + p.label[lang] + '</b><p>' + p.use[lang] + '</p>');
+      box.appendChild(cell);
+      var inst = window.Jr.create(host, { pose: id, track: false, blink: !still });
+      if (still) host.classList.add('still');
+    });
+  })();
+</script>
+</body>
+</html>

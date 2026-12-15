@@ -1,0 +1,146 @@
+/* Shared chrome (header, footer), data-driven tables and assistant boot. */
+(function () {
+  'use strict';
+  const AZ = window.AZ, A = window.AzAssistant;
+  const page = document.body.dataset.page || '';
+  const tr = (o, l) => (o ? (o[l] || o.en || '') : '');
+  const LANG = 'en'; // page prose is English; the assistant answers in the language it is asked in
+
+  const NAV = [['index.html', 'HOME', 'home'], ['start.html', 'START', 'start'], ['video.html', 'VIDEO', 'video'], ['snac.html', 'SNAC', 'snac'],
+    ['cores.html', 'CORES', 'cores'], ['news.html', 'NEWS', 'news'], ['setup.html', 'SETUP', 'setup'], ['hardware.html', 'HW', 'hw']];
+  const REPO = 'https://github.com/RndMnkIII/Analogizer';
+
+  function h(tag, attrs) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    for (let i = 2; i < arguments.length; i++) [].concat(arguments[i]).forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c))); });
+    return e;
+  }
+
+  /* ---------- header & footer ---------- */
+  const header = document.getElementById('site-header');
+  if (header) {
+    const wrap = h('div', { class: 'wrap' },
+      h('a', { class: 'brand', href: 'index.html' }, h('img', { src: 'assets/img/logo.svg', alt: '' }), h('span', { text: 'ANALOGIZER' })),
+      h('nav', { class: 'tabs', 'aria-label': 'Main' }, NAV.map(n => h('a', { href: n[0], text: n[1], class: n[2] === page ? 'on' : '', 'aria-current': n[2] === page ? 'page' : null }))));
+    header.append(wrap);
+  }
+  const footer = document.getElementById('site-footer');
+  if (footer) {
+    footer.parentNode.insertBefore(h('div', { class: 'band' }, 'Ready? Press start → ', h('a', { href: 'start.html', text: 'build your kit' })), footer);
+    footer.append(h('div', { class: 'wrap' },
+      h('div', null, h('b', { text: 'Analogizer-FPGA' }), h('br'), 'Analog video and native controllers for the Analogue Pocket.'),
+      h('ul', null,
+        h('li', null, h('a', { href: 'https://www.analogizer-fpga.com', text: 'Store' })),
+        h('li', null, h('a', { href: REPO, text: 'GitHub' })),
+        h('li', null, h('a', { href: REPO + '/wiki', text: 'Legacy wiki' })),
+        h('li', null, h('a', { href: 'jr.html', text: 'Meet Jr.' })),
+        h('li', null, h('a', { href: 'https://github.com/RndMnkIII/AnalogizerToolbox', text: 'Analogizer Toolbox' })),
+        h('li', null, h('a', { href: 'https://github.com/RndMnkIII/AnalogizerConfigurator', text: 'Configurator' })))));
+  }
+
+  /* ---------- data-driven: video page ---------- */
+  const ladderEl = document.getElementById('ladder');
+  if (ladderEl) {
+    const LADDER = ['scart', 'ypbpr', 'svideo', 'composite', 'vga'];
+    const card = (id, n) => {
+      const d = AZ.displays[id];
+      const dl = h('dl', null,
+        h('dt', { text: 'Cable' }), h('dd', { text: tr(d.cable, LANG) }),
+        h('dt', { text: 'Menu' }), h('dd', { text: tr(d.setting, LANG) }));
+      if (d.sog) dl.append(h('dt', { text: 'Switch' }), h('dd', { text: 'SOG → ON (Analogizer R2 or newer)' }));
+      if (d.power) dl.append(h('dt', { text: 'Power' }), h('dd', { text: 'Needs the 5 V USB-C supply.' }));
+      return h('div', { class: 'card mode' }, h('div', { class: 'rank', text: n ? '#' + n : '•' }),
+        h('div', null, h('h3', { text: tr(d.label, LANG) }), d.sog ? h('span', { class: 'tag amber', text: 'SOG' }) : null, h('span', { class: 'tag', text: d.mode }), dl));
+    };
+    LADDER.forEach((id, i) => ladderEl.append(card(id, i + 1)));
+    const other = document.getElementById('other-outputs');
+    ['bnc', 'rgsb', 'jamma', 'hdmi'].forEach(id => other.append(card(id, 0)));
+  }
+
+  /* ---------- data-driven: SNAC table ---------- */
+  const snacBody = document.getElementById('snac-body');
+  if (snacBody) {
+    Object.keys(AZ.controllers).forEach(id => {
+      const c = AZ.controllers[id];
+      if (c.gun) return; // light guns have their own section
+      snacBody.append(h('tr', null, h('td', null, h('b', { text: tr(c.label, LANG) })), h('td', { text: c.snacType }), h('td', { text: c.players }),
+        h('td', { text: tr(c.adapter, LANG) }), h('td', { text: tr(c.note, LANG) })));
+    });
+  }
+
+  /* ---------- data-driven: cores table with filters ---------- */
+  const coresBody = document.getElementById('cores-body');
+  if (coresBody) {
+    const SHORT = { snes: 'SNES', nes: 'NES', db15: 'DB15', pce: 'PCE', psx: 'PSX', n64: 'N64', genesis: 'GEN', ps2kb: 'PS/2', guncon: 'GunCon', zapper: 'Zapper', phaser: 'Phaser', justifier: 'Justifier' };
+    const q = document.getElementById('f-q'), fs = document.getElementById('f-snac'), fc = document.getElementById('f-cfg'), count = document.getElementById('f-count');
+    Object.keys(SHORT).forEach(k => fs.append(h('option', { value: k, text: SHORT[k] + ' — ' + tr(AZ.controllers[k].label, LANG) })));
+    Object.keys(AZ.configLabel).forEach(k => fc.append(h('option', { value: k, text: tr(AZ.configLabel[k], LANG) })));
+    function render() {
+      const text = q.value.trim().toLowerCase();
+      coresBody.textContent = '';
+      let n = 0;
+      AZ.cores.forEach(c => {
+        if (text && (c.n + ' ' + tr(c.note, LANG)).toLowerCase().indexOf(text) < 0) return;
+        if (fs.value && c.s.indexOf(fs.value) < 0) return;
+        if (fc.value && c.c !== fc.value) return;
+        n++;
+        coresBody.append(h('tr', null, h('td', null, c.u ? h('a', { href: c.u, rel: 'noopener' }, h('b', { text: c.n })) : h('b', { text: c.n })), h('td', { class: 'mono', text: c.v }),
+          h('td', { text: tr(AZ.configLabel[c.c], LANG) }),
+          h('td', null, c.s.map(s => h('span', { class: 'tag' + (s === fs.value ? ' amber' : ''), text: SHORT[s] || s }))), h('td', { text: tr(c.note, LANG) })));
+      });
+      count.textContent = n + ' / ' + AZ.cores.length + ' cores';
+    }
+    [q, fs, fc].forEach(el => el.addEventListener('input', render));
+    render();
+  }
+
+  /* ---------- data-driven: light guns ---------- */
+  const gunsBody = document.getElementById('guns-body');
+  if (gunsBody) {
+    AZ.guns.forEach(g => gunsBody.append(h('tr', null,
+      h('td', null, h('b', { text: tr(g.label, LANG) })), h('td', { text: g.system }),
+      h('td', null, h('a', { href: g.url, rel: 'noopener', text: g.core })), h('td', { text: tr(g.how, LANG) }))));
+  }
+
+  /* ---------- data-driven: news & press ---------- */
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fmtDate(d) {
+    const p = (d || '').split('-');
+    if (p.length === 3) return +p[2] + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0];
+    if (p.length === 2) return MONTHS[+p[1] - 1] + ' ' + p[0];
+    return '';
+  }
+  const KIND = { press: ['PRESS', 'blue'], core: ['CORE', 'amber'], tool: ['TOOL', ''] };
+  function newsCard(n) {
+    const k = KIND[n.kind] || ['', ''];
+    return h('a', { class: 'card news', href: n.url, rel: 'noopener' },
+      h('div', { class: 'meta' }, h('span', { class: 'tag ' + k[1], text: k[0] }), h('span', { class: 'muted mono', text: [fmtDate(n.date), n.src].filter(Boolean).join(' · ') })),
+      h('h3', { text: n.title }), h('p', { text: tr(n.sum, LANG) }));
+  }
+  const byDate = (a, b) => (b.date || '0').localeCompare(a.date || '0');
+  const latestEl = document.getElementById('latest');
+  if (latestEl) AZ.news.slice().sort(byDate).slice(0, 3).forEach(n => latestEl.append(newsCard(n)));
+  const pressEl = document.getElementById('press-list');
+  if (pressEl) AZ.news.filter(n => n.kind === 'press').sort(byDate).forEach(n => pressEl.append(newsCard(n)));
+  const coreNewsEl = document.getElementById('core-news');
+  if (coreNewsEl) AZ.news.filter(n => n.kind !== 'press').sort(byDate).forEach(n => coreNewsEl.append(newsCard(n)));
+
+  /* ---------- start page: assistant embed + kit builder ---------- */
+  const embedEl = document.getElementById('ana-embed');
+  if (embedEl) A.mount({ container: embedEl });
+  const bDisp = document.getElementById('b-display');
+  if (bDisp) {
+    const bCtrl = document.getElementById('b-ctrl'), bReg = document.getElementById('b-region'), bRev = document.getElementById('b-rev'), out = document.getElementById('builder-out');
+    Object.keys(AZ.displays).forEach(id => bDisp.append(h('option', { value: id, text: tr(AZ.displays[id].label, LANG) })));
+    Object.keys(AZ.controllers).forEach(id => bCtrl.append(h('option', { value: id, text: tr(AZ.controllers[id].label, LANG) })));
+    document.getElementById('b-go').addEventListener('click', () => {
+      const st = { display: bDisp.value || null, ctrl: bCtrl.value ? [bCtrl.value] : ['none'], region: bReg.value || null, rev: bRev.value ? +bRev.value : null };
+      out.textContent = '';
+      out.append(h('div', { class: 'card' }, A.kitNode(st, 'en')));
+    });
+  }
+
+  /* ---------- floating assistant everywhere except the start page ---------- */
+  if (!embedEl) A.mount({});
+})();
