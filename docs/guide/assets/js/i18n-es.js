@@ -4,6 +4,7 @@
 window.AzI18n && window.AzI18n.add({
   "Analogue Pocket · analog video · native controllers": "Analogue Pocket · vídeo analógico · mandos nativos",
   "Put your Pocket on a CRT.": "Pon tu Pocket en un CRT.",
+  "Pixel art: an Analogue Pocket on its stand with Analogizer in the cartridge slot, a SNES-style pad on a SNAC adapter, a professional CRT monitor showing colour bars, and Analogizer Jr. waving on top.": "Pixel art: una Analogue Pocket en su soporte con Analogizer en la ranura del cartucho, un mando tipo SNES en un adaptador SNAC, un monitor CRT profesional con barras de color y Analogizer Jr. saludando encima.",
   "Analogizer plugs into the Pocket’s cartridge slot and outputs analog video — RGBS, RGsB, YPbPr, Y/C or VGA — and lets you connect native controllers through SNAC.": "Analogizer se enchufa en la ranura de cartuchos de la Pocket y da vídeo analógico —RGBS, RGsB, YPbPr, Y/C o VGA— y te permite conectar mandos nativos a través de SNAC.",
   "Build my kit": "Monta mi kit",
   "Ask Jr.": "Pregunta a Jr.",
