@@ -292,3 +292,11 @@ footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
   .ana-fab .bubble { display: none; }
   .ana-fab .jr { --jr-w: 80px; }
 }
+
+/* ---------- language switch (EN | ES) ---------- */
+.i18n-wait body { opacity: 0; }
+.lang { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
+.lang button { font: 700 .72rem/1 'Space Grotesk', system-ui, sans-serif; letter-spacing: .1em; color: var(--muted); background: transparent; border: 0; padding: 7px 10px; cursor: pointer; }
+.lang button + button { border-left: 1px solid var(--line); }
+.lang button:hover { color: var(--text); }
+.lang button.on { background: var(--amber); color: #1a1200; }

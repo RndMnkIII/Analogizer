@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   const AZ = window.AZ;
-  const PAGE_LANG = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+  const PAGE_LANG = window.AZ_LANG === 'es' ? 'es' : (window.AZ_LANG === 'en' ? 'en' : ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en')); // site language (i18n.js)
   const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const tr = (o, l) => (o ? (o[l] || o.en || '') : '');
   const L = (l, en, es) => (l === 'es' ? es : en);
