@@ -6,9 +6,7 @@
 
 **Original controllers and light guns, on your CRT. No Dock needed.**
 
-Ahora tienes toda la información de Analogizer-FPGA en la [Wiki](https://github.com/RndMnkIII/Analogizer/wiki)
-
-Now you have all the information about Analogizer-FPGA in the [Wiki](https://github.com/RndMnkIII/Analogizer/wiki)
+[New Analogizer Website](https://rndmnkiii.github.io/Analogizer/guide/)
 
 [Tienda Online/Online Store](https://www.analogizer-fpga.com)
 
