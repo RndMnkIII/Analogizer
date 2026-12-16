@@ -80,7 +80,7 @@
   const THANKS = /^(thanks|thank you|thx|ty|gracias|muchas gracias|mil gracias|genial gracias|perfecto gracias|great thanks)\b/;
   const GUNS = ['guncon', 'zapper', 'phaser', 'justifier'];
   /* which pose of the mascot goes with each documented answer */
-  const FAQ_MOOD = { what: 'explain', sog: 'explain', rev: 'idea', power: 'idea', audio: 'explain', scart: 'crt', yc: 'crt', quality: 'crt', pocketoff: 'idea', snac: 'pad', config: 'explain', toolbox: 'point', hdmi: 'crt', case: 'explain', buy: 'happy', usbpad: 'sorry', vga: 'crt', lightguns: 'aim', guncon: 'aim', lag: 'idea', news: 'point' };
+  const FAQ_MOOD = { what: 'explain', sog: 'explain', rev: 'idea', power: 'idea', audio: 'explain', scart: 'crt', yc: 'crt', quality: 'crt', pocketoff: 'idea', snac: 'pad', config: 'explain', toolbox: 'point', hdmi: 'crt', case: 'explain', buy: 'happy', usbpad: 'sorry', snacusb: 'sorry', vga: 'crt', lightguns: 'aim', guncon: 'aim', lag: 'idea', news: 'point' };
   const ES_W = ['que', 'tengo', 'mando', 'mandos', 'necesito', 'necesita', 'para', 'con', 'una', 'mi', 'mis', 'como', 'los', 'las', 'quiero', 'puedo', 'funciona', 'conectar', 'usar',
     'tele', 'televisor', 'cual', 'cuales', 'donde', 'hay', 'tambien', 'americana', 'americano', 'hola', 'gracias', 'sirve', 'pantalla', 'tiene', 'tienes', 'es', 'el', 'la', 'del', 'por', 'sin', 'se', 'soportan'];
   const EN_W = ['the', 'what', 'do', 'does', 'have', 'need', 'my', 'with', 'and', 'to', 'how', 'can', 'which', 'is', 'for', 'use', 'of', 'work', 'works', 'i', 'it', 'are', 'on', 'or', 'you', 'me', 'your', 'support', 'hello'];
