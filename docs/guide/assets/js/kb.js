@@ -250,13 +250,13 @@ window.AZ = (function () {
   const D5 = ['db15', 'nes', 'snes', 'pce', 'psx'];
   const D4 = ['db15', 'nes', 'snes', 'pce'];
   const cores = [
-    { n: 'PlayStation', v: '0.6.2', c: 'pocket', s: ['psx', 'guncon'], u: 'https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.2', note: { en: 'Native PSX pads; G-Con45 needs a sync cable.', es: 'Mandos PSX nativos; la G-Con45 necesita cable de sincronismo.' } },
-    { n: 'MIRLO64', v: '1.0.1', c: 'pocket', s: ['n64'], u: 'https://github.com/tortugaveloz/MIRLO64/releases', note: { en: 'Native N64 pads with cable harness.', es: 'Mandos N64 nativos con arnés de cable.' } },
+    { n: 'PlayStation', v: '0.6.2', c: 'pocket', s: ['psx', 'guncon'], u: 'https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.2', note: { en: 'Native SNAC support: PSX pads and G-Con45 (needs a sync cable).', es: 'Soporte SNAC nativo: mandos PSX y G-Con45 (necesita cable de sincronismo).' } },
+    { n: 'MIRLO64', v: '1.0.1', c: 'pocket', s: ['n64'], u: 'https://github.com/tortugaveloz/MIRLO64/releases', note: { en: 'Native SNAC support for N64 pads, with cable harness.', es: 'Soporte SNAC nativo para mandos N64, con arnés de cable.' } },
     { n: 'MiraxPocket', v: '0.1', c: 'file', s: ['ps2kb', ...D5, 'n64'], u: 'https://github.com/RndMnkIII/MiraxPocket/releases', note: { en: '', es: '' } },
     { n: 'MSX2', v: '0.5.5', c: 'file', s: ['ps2kb', ...D5], note: { en: '', es: '' } },
     { n: 'computer-msx', v: '0.9.1', c: 'file', s: ['ps2kb', ...D5], note: { en: '', es: '' } },
     { n: 'RallyX', v: '1.5.4', c: 'file', s: D5, note: { en: '', es: '' } },
-    { n: 'SMS', v: '1.5.0', c: 'file', s: ['genesis', 'phaser', 'justifier'], u: 'https://github.com/RndMnkIII/openfpga-SMS/releases/tag/1.5.0', note: { en: 'Includes SMS, Light Phaser and Genesis; set up in the SEGA SNAC menu. Mega Drive light gun per the author (not yet in the wiki).', es: 'Incluye SMS, Light Phaser y Genesis; se ajusta en el menú SEGA SNAC. Pistola de Mega Drive según el autor (aún no está en la wiki).' } },
+    { n: 'SMS', v: '1.5.0', c: 'file', s: ['genesis', 'phaser', 'justifier'], u: 'https://github.com/RndMnkIII/openfpga-SMS/releases/tag/1.5.0', note: { en: 'Native SNAC support for SMS pads and the Light Phaser; also includes Genesis. Set up in the SEGA SNAC menu. Mega Drive light gun per the author (not yet in the wiki).', es: 'Soporte SNAC nativo para mandos SMS y la Light Phaser; incluye también Genesis. Se ajusta en el menú SEGA SNAC. Pistola de Mega Drive según el autor (aún no está en la wiki).' } },
     { n: 'ScummVM', v: '1.0.5', c: 'pocket', s: ['psx'], note: { en: 'RGBHV output only.', es: 'Solo salida RGBHV.' } },
     { n: 'PocketTyrian', v: '0.9.1', c: 'pocket', s: ['snes', 'psx'], note: { en: '', es: '' } },
     { n: 'PocketDoom', v: '1.0.11', c: 'pocket', s: ['snes', 'psx'], note: { en: '', es: '' } },
@@ -265,7 +265,7 @@ window.AZ = (function () {
     { n: 'JT cores (jtcores)', v: 'check online', c: 'jt', s: D4, note: { en: 'Configured with crtcfg.bin.', es: 'Se configuran con crtcfg.bin.' } },
     { n: 'irem_m72', v: '0.2.6', c: 'file', s: D5, note: { en: '', es: '' } },
     { n: 'Tecmo', v: '2.1', c: 'file', s: D5, note: { en: '', es: '' } },
-    { n: 'NES', v: '1.1.0', c: 'file', s: [...D5, 'zapper'], u: 'https://github.com/RndMnkIII/openfpga-NES-Analogizer', note: { en: 'Includes Zapper support.', es: 'Incluye soporte para Zapper.' } },
+    { n: 'NES', v: '1.1.0', c: 'file', s: [...D5, 'zapper'], u: 'https://github.com/RndMnkIII/openfpga-NES-Analogizer', note: { en: 'Zapper with native SNAC support.', es: 'Zapper con soporte SNAC nativo.' } },
     { n: 'Amiga', v: '0.3.2', c: 'file', s: D5, note: { en: '', es: '' } },
     { n: 'Neo Geo', v: '1.1.3', c: 'file', s: D5, note: { en: '', es: '' } },
     { n: 'Genesis', v: '1.0.3', c: 'pocket', s: D5, u: 'https://github.com/RndMnkIII/Analogizer_openFPGA-Genesis', note: { en: '', es: '' } },
@@ -424,6 +424,15 @@ window.AZ = (function () {
         es: 'La tienda online es analogizer-fpga.com. Desde aquí no veo existencias ni precios actuales, así que consúltalos directamente en la tienda.'
       },
       go: 'index.html'
+    },
+    {
+      id: 'snackinds', k: ['native support', 'soporte nativo', 'generic support', 'soporte generico', 'kinds of snac', 'tipos de soporte', 'extra buttons', 'botones extra', 'mapping', 'mapeo'],
+      q: { en: 'What kinds of SNAC support are there?', es: '¿Qué tipos de soporte SNAC hay?' },
+      a: {
+        en: 'Two. Generic support tries to map the controls of each SNAC pad type to what a core expects from a controller through Analogue’s openFPGA; not every pad has enough buttons for all the controls, and some (the N64 pads, for example) have extra buttons that can be mapped in different ways depending on the core. Native support is when the core talks to the peripheral directly through the SNAC port, with no conversion in between: the Zapper in the NES core, SMS pads and the Light Phaser in the SMS core, and everything in MIRLO64 and in the PlayStation core.',
+        es: 'Dos. El soporte genérico intenta asignar los controles de cada tipo de mando SNAC a lo que un core espera de un mando a través de openFPGA de Analogue; no todos los mandos tienen botones para todos los controles, y algunos (los de N64, por ejemplo) tienen botones extra que se pueden asignar de distintas maneras según el core. El soporte nativo es cuando el core habla directamente con el periférico por el puerto SNAC, sin conversiones intermedias: el Zapper en el core NES, los mandos SMS y la Light Phaser en el core SMS, y todo en MIRLO64 y en el core PlayStation.'
+      },
+      go: 'snac.html'
     },
     {
       id: 'snacusb', k: ['usb 3 port', 'usb3 port', 'usb port', 'puerto usb', 'usb 3 device', 'usb 3 devices', 'dispositivo usb', 'dispositivos usb', 'dispositivo usb 3', 'usb drive', 'usb stick', 'pendrive', 'plug usb', 'conectar usb', 'is snac usb'],

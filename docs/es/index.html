@@ -169,6 +169,7 @@ a{color:#FFB224}a:hover{color:#FFD07A}
 <h2>Todos los mandos que tengas</h2>
 <p class="lead">Analogizer tiene un puerto SNAC para adaptadores SNAC, el mismo estándar que usa MiSTer. Así juegas cada core con el mando para el que se hizo, y puedes aprovechar los que ya tengas en casa.</p>
 <div class="warn" role="note"><b>Aviso</b> El puerto SNAC no es un puerto USB 3. Se parece a un USB 3 tipo A, pero eléctricamente no tiene nada que ver con USB. No conectes nunca dispositivos USB 3: puedes dañar la Pocket y el propio dispositivo que conectes. Hacerlo es responsabilidad del usuario. Ahí solo van adaptadores SNAC, unidos con el cable USB 3 que necesiten.</div>
+<p class="lead"><b style="color:#E9EDF0">Dos tipos de soporte SNAC.</b> El genérico intenta asignar los controles de cada mando SNAC a lo que un core espera de un mando de Analogue openFPGA: no todos los mandos tienen botones para todos los controles, y algunos, como los de N64, tienen botones extra que se pueden asignar de distintas maneras según el core. El nativo hace que el propio core hable directamente con los periféricos a través del puerto SNAC, sin conversiones intermedias: el Zapper en el core NES, los mandos SMS y la Light Phaser en el core SMS, y todo en MIRLO64 y en el core PlayStation.</p>
 
 <div class="pg">
 <figure class="crop"><img src="../assets/hw_psx_snac.jpg" alt="Adaptador SNAC PSX en caja blanca" loading="lazy"><figcaption class="cap"><b>Adaptador SNAC PSX</b><span>Para DualShock y DualShock 2.</span></figcaption></figure>

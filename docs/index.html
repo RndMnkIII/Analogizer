@@ -169,6 +169,7 @@ a{color:#FFB224}a:hover{color:#FFD07A}
 <h2>Every controller you own</h2>
 <p class="lead">Analogizer has a SNAC port for SNAC adapters, the same standard used by MiSTer. That lets you play each core with the controller it was made for, and it opens the door to pads you may already have at home.</p>
 <div class="warn" role="note"><b>Warning</b> The SNAC port is not a USB 3 port. It looks like a USB 3 type-A port, but electrically it has nothing to do with USB. Never connect USB 3 devices to it: you can damage the Pocket and the device you connect. Doing so is the user’s responsibility. Only SNAC adapters go there, joined with the USB 3 cable they need.</div>
+<p class="lead"><b style="color:#E9EDF0">Two kinds of SNAC support.</b> The generic one tries to map the controls of each SNAC pad to what a core expects from an Analogue openFPGA controller: not every pad has enough buttons for all the controls, and some, like the N64 pads, have extra buttons that can be mapped in different ways depending on the core. The native one lets the core talk directly to the peripherals through the SNAC port, with no conversion in between: the Zapper in the NES core, SMS pads and the Light Phaser in the SMS core, and everything in MIRLO64 and in the PlayStation core.</p>
 
 <div class="pg">
 <figure class="crop"><img src="assets/hw_psx_snac.jpg" alt="PSX SNAC adapter in a white case" loading="lazy"><figcaption class="cap"><b>PSX SNAC adapter</b><span>For DualShock and DualShock 2.</span></figcaption></figure>
