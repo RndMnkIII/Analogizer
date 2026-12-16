@@ -136,7 +136,7 @@ window.AzI18n && window.AzI18n.add({
   "Three ways": "Tres formas",
   "<span class=\"num\">A</span> Pocket menu": "<span class=\"num\">A</span> Menú de la Pocket",
   "The core’s own menu on the Pocket. Analogue’s firmware stores the values per core or per game — they are <b>not</b> written to <code>analogizer.bin</code>.": "El menú propio del core en la Pocket. El firmware de Analogue guarda los valores por core o por juego; <b>no</b> se escriben en <code>analogizer.bin</code>.",
-  "One file in <code>Assets/analogizer/common</code> on the SD card, shared by every non-JT core.": "Un archivo en <code>Assets/analogizer/common</code> de la tarjeta SD, compartido por todos los cores que no son JT.",
+  "One file in <code>Assets/analogizer/common</code> on the SD card, shared by every non-JT core that does not use the Pocket menu for its configuration.": "Un archivo en <code>Assets/analogizer/common</code> de la tarjeta SD, compartido por todos los cores que no son JT y que no utilizan el menú de la Pocket para su configuración.",
   "One file in <code>Assets/jtpatreon/common</code>, shared by every JT core.": "Un archivo en <code>Assets/jtpatreon/common</code>, compartido por todos los cores JT.",
   "Making the files": "Crear los archivos",
   "<b>Pocket Setup → Analogizer Config → Standard Analogizer Config</b> creates <code>analogizer.bin</code>. <b>JT Analogizer Config</b> creates <code>crtcfg.bin</code>.": "<b>Pocket Setup → Analogizer Config → Standard Analogizer Config</b> crea <code>analogizer.bin</code>. <b>JT Analogizer Config</b> crea <code>crtcfg.bin</code>.",
