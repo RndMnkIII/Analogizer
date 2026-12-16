@@ -97,6 +97,13 @@ a.card:hover { border-color: var(--blue-2); transform: translateY(-2px); text-de
 .card h3 { display: flex; align-items: center; gap: 10px; }
 .card .num { font-family: var(--mono); color: var(--amber); font-size: .8rem; }
 .card p { color: #b6c0cf; margin: 0; font-size: .95rem; }
+/* preferred option: highlighted in yellow */
+.card.pref { background: var(--amber); border-color: var(--amber); }
+.card.pref h3 { color: #1a1200; }
+.card.pref p { color: #2b1f00; }
+.card.pref a { color: #1a1200; font-weight: 600; text-decoration: underline; }
+.card.pref code { background: rgba(26, 18, 0, .14); color: #1a1200; }
+.pref-badge { display: inline-block; font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; background: #1a1200; color: var(--amber); border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 26px 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .steps div { padding: 18px; background: var(--panel); border-right: 1px solid var(--line); }
 .steps div:last-child { border-right: 0; }

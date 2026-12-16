@@ -187,8 +187,8 @@
       }
     }
     set.append(li('', b(L(lang, 'Where settings live', 'Dónde se guardan los ajustes')), ' — ' + L(lang,
-      'in the core’s Pocket menu, or in analogizer.bin / crtcfg.bin (made with Pupdate, AnalogizerConfigurator or the Analogizer Toolbox core), depending on the core.',
-      'en el menú del core en la Pocket, o en analogizer.bin / crtcfg.bin (creados con Pupdate, AnalogizerConfigurator o el core Analogizer Toolbox), según el core.')));
+      'in the core’s Pocket menu, or in analogizer.bin / crtcfg.bin (best made with the Analogizer Toolbox core; Pupdate and AnalogizerConfigurator also make them), depending on the core.',
+      'en el menú del core en la Pocket, o en analogizer.bin / crtcfg.bin (lo mejor es crearlos con el core Analogizer Toolbox; Pupdate y AnalogizerConfigurator también los crean), según el core.')));
     root.append(set);
 
     /* heads-up */
