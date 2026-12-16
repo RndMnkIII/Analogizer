@@ -260,6 +260,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
 @media (min-width: 1600px) { .ana-fab .jr { --jr-w: 200px; } }                      /* big monitors: 5x */
 .ana-head .jr { --jr-w: 80px; margin: 0 -4px -8px -8px; }
 .ana-head .jr[data-click]:hover { filter: brightness(1.08); }
+.ana-head .jr.xmas { margin-top: 6px; }                                   /* room for the Santa hat inside the clipped chat panel */
 .ana-embed .ana-head .jr { --jr-w: 80px; }
 
 /* character sheet */
