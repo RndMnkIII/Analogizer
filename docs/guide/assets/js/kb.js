@@ -9,9 +9,13 @@
 window.AZ = (function () {
   'use strict';
 
+  const SNAC_WARN = {
+    en: 'Warning: the SNAC port is not a USB 3 port. It only looks like one; electrically it has nothing to do with USB. Never connect USB 3 devices to it: you can damage the Pocket and the device you connect, and that is the user’s responsibility.',
+    es: 'Aviso: el puerto SNAC no es un puerto USB 3. Solo se le parece; eléctricamente no tiene nada que ver con USB. No conectes nunca dispositivos USB 3: puedes dañar la Pocket y el propio dispositivo, y es responsabilidad del usuario.'
+  };
   const USB3_RULE = {
-    en: 'USB 3 cable: Antonio Villena adapters use a crossed male–male type-A cable; every other adapter uses a straight (not crossed) female–male type-A extension. Recommended length 0.5–1.5 m.',
-    es: 'Cable USB 3: los adaptadores de Antonio Villena usan un cable tipo A macho–macho cruzado; el resto, un alargador tipo A hembra–macho sin cruzar. Longitud recomendada 0,5–1,5 m.'
+    en: 'USB 3 cable (between the SNAC adapter and the SNAC port): Antonio Villena adapters use a crossed male–male type-A cable; every other adapter uses a straight (not crossed) female–male type-A extension. Recommended length 0.5–1.5 m.',
+    es: 'Cable USB 3 (entre el adaptador SNAC y el puerto SNAC): los adaptadores de Antonio Villena usan un cable tipo A macho–macho cruzado; el resto, un alargador tipo A hembra–macho sin cruzar. Longitud recomendada 0,5–1,5 m.'
   };
 
   /* ---------- video outputs ---------- */
@@ -122,8 +126,8 @@ window.AZ = (function () {
     pce: {
       label: { en: 'PC Engine / TurboGrafx-16', es: 'PC Engine / TurboGrafx-16' }, snacType: 'PC Engine 2-btn / 6-btn / Multitap', players: '1 (Multitap: up to 4)',
       adapter: {
-        en: 'PC Engine SNAC adapter plus a PC Engine cable harness that changes the USB 3 wiring. Without the harness, PC Engine pads do not work.',
-        es: 'Adaptador SNAC de PC Engine más un arnés PC Engine que modifica el cableado USB 3. Sin el arnés, los mandos PC Engine no funcionan.'
+        en: 'PC Engine SNAC adapter plus a PC Engine cable harness that changes the wiring between the adapter and the SNAC port. Without the harness, PC Engine pads do not work.',
+        es: 'Adaptador SNAC de PC Engine más un arnés PC Engine que modifica el cableado entre el adaptador y el puerto SNAC. Sin el arnés, los mandos PC Engine no funcionan.'
       },
       note: { en: 'Multitap supports 2-button pads only; the interface limits it to 4 players.', es: 'El Multitap solo admite mandos de 2 botones; la interfaz lo limita a 4 jugadores.' }
     },
@@ -290,8 +294,8 @@ window.AZ = (function () {
       id: 'what', k: ['what is analogizer', 'que es analogizer', 'what does analogizer do', 'para que sirve', 'what is it', 'que hace'],
       q: { en: 'What is Analogizer?', es: '¿Qué es Analogizer?' },
       a: {
-        en: 'Analogizer is an adapter that plugs into the Analogue Pocket’s cartridge slot and outputs 18-bit analog RGB through a VGA connector (ADV7123 DAC). It also lets you connect native controllers (DB15, NES, SNES, PC Engine and more) through SNAC over a USB 3 type-A connector.',
-        es: 'Analogizer es un adaptador que se inserta en el puerto de cartucho de la Analogue Pocket y saca RGB analógico de 18 bits por un conector VGA (DAC ADV7123). También permite conectar mandos nativos (DB15, NES, SNES, PC Engine y más) mediante SNAC, por un conector USB 3 tipo A.'
+        en: 'Analogizer is an adapter that plugs into the Analogue Pocket’s cartridge slot and outputs 18-bit analog RGB through a VGA connector (ADV7123 DAC). It also lets you connect native controllers (DB15, NES, SNES, PC Engine and more) through its SNAC port.',
+        es: 'Analogizer es un adaptador que se inserta en el puerto de cartucho de la Analogue Pocket y saca RGB analógico de 18 bits por un conector VGA (DAC ADV7123). También permite conectar mandos nativos (DB15, NES, SNES, PC Engine y más) mediante su puerto SNAC.'
       },
       go: 'index.html'
     },
@@ -371,8 +375,8 @@ window.AZ = (function () {
       id: 'snac', k: ['snac', 'native controller', 'mando nativo', 'mandos nativos', 'which controllers', 'que mandos', 'supported controllers', 'controllers supported', 'ab switch', 'interruptor a/b', 'usb 3 cable', 'cable usb'],
       q: { en: 'Which controllers work and what cable do I need?', es: '¿Qué mandos funcionan y qué cable necesito?' },
       a: {
-        en: 'SNAC supports DB15 (Neo Geo / arcade), NES, SNES, PC Engine (2-button, 6-button, Multitap), PSX, N64 and PS/2 keyboard/mouse, depending on the core. Use a SNAC adapter with a USB 3 connector — single or split for two pads — and keep the SNAC A/B switch on A. ' + USB3_RULE.en,
-        es: 'SNAC admite DB15 (Neo Geo / arcade), NES, SNES, PC Engine (2 botones, 6 botones, Multitap), PSX, N64 y teclado/ratón PS/2, según el core. Usa un adaptador SNAC con conector USB 3 (individual o split para dos mandos) y deja el interruptor SNAC A/B en A. ' + USB3_RULE.es
+        en: 'SNAC supports DB15 (Neo Geo / arcade), NES, SNES, PC Engine (2-button, 6-button, Multitap), PSX, N64 and PS/2 keyboard/mouse, depending on the core. Use a SNAC adapter on the SNAC port — single or split for two pads — and keep the SNAC A/B switch on A. ' + USB3_RULE.en + ' ' + SNAC_WARN.en,
+        es: 'SNAC admite DB15 (Neo Geo / arcade), NES, SNES, PC Engine (2 botones, 6 botones, Multitap), PSX, N64 y teclado/ratón PS/2, según el core. Usa un adaptador SNAC en el puerto SNAC (individual o split para dos mandos) y deja el interruptor SNAC A/B en A. ' + USB3_RULE.es + ' ' + SNAC_WARN.es
       },
       go: 'snac.html'
     },
@@ -420,6 +424,15 @@ window.AZ = (function () {
         es: 'La tienda online es analogizer-fpga.com. Desde aquí no veo existencias ni precios actuales, así que consúltalos directamente en la tienda.'
       },
       go: 'index.html'
+    },
+    {
+      id: 'snacusb', k: ['usb 3 port', 'usb3 port', 'usb port', 'puerto usb', 'usb 3 device', 'usb 3 devices', 'dispositivo usb', 'dispositivos usb', 'dispositivo usb 3', 'usb drive', 'usb stick', 'pendrive', 'plug usb', 'conectar usb', 'is snac usb'],
+      q: { en: 'Is the SNAC port a USB 3 port?', es: '¿El puerto SNAC es un puerto USB 3?' },
+      a: {
+        en: 'No. It looks like a USB 3 type-A port, but electrically it has nothing to do with USB. Never connect USB 3 devices to it: you can damage the Pocket and the device you connect, and that is the user’s responsibility. Only SNAC adapters go there, joined with the USB 3 cable they need.',
+        es: 'No. Se parece a un USB 3 tipo A, pero eléctricamente no tiene nada que ver con USB. No conectes nunca dispositivos USB 3: puedes dañar la Pocket y el propio dispositivo que conectes, y es responsabilidad del usuario. Ahí solo van adaptadores SNAC, unidos con el cable USB 3 que necesiten.'
+      },
+      go: 'snac.html'
     },
     {
       id: 'usbpad', k: ['usb gamepad', 'xbox', '8bitdo', 'bluetooth', 'wireless pad', 'mando usb', 'mando inalambrico', 'dualsense', 'switch pro'],
@@ -477,5 +490,5 @@ window.AZ = (function () {
     }
   ];
 
-  return { USB3_RULE, displays, controllers, guns, news, cores, configLabel, faq };
+  return { USB3_RULE, SNAC_WARN, displays, controllers, guns, news, cores, configLabel, faq };
 })();
