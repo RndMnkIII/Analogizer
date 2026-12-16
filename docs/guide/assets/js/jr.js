@@ -8,22 +8,37 @@
    Everything renders to inline SVG rectangles: no images, no libraries.
 
    API
-     Jr.create(host, { track, blink, sleep }) -> instance
+     Jr.create(host, { track, blink, sleep, xmas }) -> instance
         .set(pose)            show a pose
         .react(pose, ms)      show a pose, then fall back to idle
         .talk(ms)             animate the mouth for ms milliseconds
         .look(dx, dy)         eyes, -1..1 (when the pose allows it)
         .destroy()
      Jr.POSES                 pose table (with English / Spanish labels)
+     Jr.isXmas()              true from 1 December to 6 January (the Santa-hat look)
+   Christmas look: every pose also exists with a Santa hat, white brows and a white
+   beard. It is chosen by the date of the visitor's browser; add ?xmas=1 (or ?xmas=0)
+   to any page address to force it on (or off) for the rest of the browsing session.
    Original sprite, inspired by the Analogizer cartridge character.
    ------------------------------------------------------------------ */
 (function () {
   'use strict';
   const W = 40, H = 38, OX = 4, OY = 4;      // canvas size and offset of the local grid
+  function xmasNow() {                          // 1 Dec .. 6 Jan, or the ?xmas=1|0 override
+    let o = null;
+    try {
+      const m = /[?&]xmas=([^&#]*)/.exec(location.search);
+      if (m) { o = m[1]; sessionStorage.setItem('jr-xmas', o); } else o = sessionStorage.getItem('jr-xmas');
+    } catch (e) { /* no storage / no location: use the date */ }
+    if (o === '1' || o === 'on') return true;
+    if (o === '0' || o === 'off') return false;
+    const d = new Date(), mo = d.getMonth() + 1;
+    return mo === 12 || (mo === 1 && d.getDate() <= 6);
+  }
   const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const PAL = {
     k: '#0b0905', a: '#ffc10e', o: '#ff9800', y: '#ffe94a', w: '#ffffff', r: '#ff5a5f', R: '#ff3b30',
-    b: '#2f6bff', p: '#ff7eb6', s: '#8fd8ff', g: '#aeb7c9', G: '#5d667a', c: '#38e0e0', m: '#ff55d6', n: '#3bd67f'
+    b: '#2f6bff', p: '#ff7eb6', s: '#8fd8ff', g: '#aeb7c9', G: '#5d667a', c: '#38e0e0', m: '#ff55d6', n: '#3bd67f', H: '#d50000'
   };
 
   /* ---------------- layers of pixels ---------------- */
@@ -240,6 +255,58 @@
     cross: () => '<g class="tw1">' + svgOf(new Layer().pat(31, 5, ['..R..', '..R..', 'RR.RR', '..R..', '..R..'])) + '</g>'
   };
 
+
+  /* ---------------- Christmas look: Santa hat, white brows and beard ---------------- */
+  const XM = (function () {
+    const HAT = { x: 2, y: -9, rows: ["............RRRRRRRRRRRR..........", ".........RRRRRRRRRRRRRRRR.........", ".......RRRRRRRRRRRRHHHHRRR........", "......RRRRRRRRRRHHHHHHHHRR........", "....RRRRRRRRRRRHHHHHHHkkRR...kkk..", "...RRRRRRRRRRHHHHHHHHk..kRRRH.wwk.", "..RRRRRRRRRRRHHHHHHHHk....HHwwwwgk", "..RRRRRRRRRRHHHHHHHHHk.....Hwwwwgk", ".RRRRRRRRRRRHHHHHHHHHHHkk...Hgggk.", ".wwwwwwwwwwwwwwwwwwwwwgggkk..kkk..", "wwwwwwwwwwwwwwwwwwwwwwwwwggk......"] };
+    const BEARD = { x: 7, y: 13, rows: ["ww.................", "..w................", ".w.................", "w.w................", "w.w................", "w.w..............ww", "ww.wwwwwwwwwwwwww.w", ".ww...............w", "..www.............w", "....www..........wg", "......ww........wwg", ".......wwwwwwwwwwg.", "........wwwwwwwg...", "....ww.wwwwwg......", "....wwwwwwwg.......", "......wwwwg........"] };
+    const OVER = [[18, 25, "w"], [19, 25, "w"], [20, 25, "w"], [21, 25, "w"], [22, 25, "g"], [25, 19, "w"], [25, 20, "w"]];                                // beard pixels that cover the mouth's chin lines
+    const TICK = [7, 14, 8, 14, 7, 15];
+    const arcCells = ARC.concat(TICK);
+    const chinDash = [];
+    for (let i = 15; i < 23; i++) chinDash.push(i, 23);
+    for (let i = 18; i < 23; i++) chinDash.push(i, 25);
+    return {
+      hat: () => new Layer().pat(HAT.x, HAT.y, HAT.rows),
+      brows: kind => {                              // same shape as the black brow: 3 white pixels + 2 grey
+        const L = new Layer();
+        [BROW_L[kind](), BROW_R[kind]()].forEach(b => {
+          Object.keys(b.m).map(k => k.split(',').map(Number)).sort((p, q) => p[0] - q[0] || p[1] - q[1])
+            .forEach((c, i) => L.set(c[0], c[1], i < 3 ? 'w' : 'g'));
+        });
+        return L;
+      },
+      beard: arc => {                               // arc: the mouth has the smile arc; otherwise fill its place
+        const L = new Layer().pat(BEARD.x, BEARD.y, BEARD.rows);
+        if (!arc) {                                 // no smile arc: the beard becomes a solid white mass under the eyes
+          for (let i = 0; i < arcCells.length; i += 2) if (!L.has(arcCells[i], arcCells[i + 1])) L.set(arcCells[i], arcCells[i + 1], 'w');
+          for (let i = 0; i < chinDash.length; i += 2) if (!L.has(chinDash[i], chinDash[i + 1])) L.set(chinDash[i], chinDash[i + 1], 'w');
+          for (let y = 20; y <= 28; y++) {          // fill every row between its first and last beard pixel
+            let a = 99, b = -99;
+            for (let x = 5; x <= 27; x++) if (L.has(x, y)) { a = Math.min(a, x); b = Math.max(b, x); }
+            for (let x = a; x <= b; x++) if (!L.has(x, y)) L.set(x, y, 'w');
+          }
+        }
+        return L;
+      },
+      over: () => { const L = new Layer(); OVER.forEach(o => L.set(o[0], o[1], o[2])); return L; }
+    };
+  })();
+  const ARCMOUTH = { smile: true, mid: true, grin: true };
+  // floating effects that would sit on the pompom are moved to the top-left, above the hat's slope
+  const XFX = {
+    q: () => '<g class="fx-bob">' + svgOf(new Layer().pat(-3, -8, ['.www.', 'w...w', '....w', '...w.', '..w..', '.....', '..w..'])) + '</g>',
+    excl: () => '<g class="fx-bob">' + svgOf(new Layer().pat(-1, -8, ['yy', 'yy', 'yy', 'yy', '..', 'yy', 'yy'])) + '</g>',
+    dots: () => ['d1', 'd2', 'd3'].map((c, i) => '<g class="' + c + '">' + svgOf(new Layer().rect(-3 + i * 3, -5, 2, 2, 'w')) + '</g>').join(''),
+    zzz: () => '<g class="z1">' + svgOf(new Layer().pat(-1, -4, ['wwww', '..w.', '.w..', 'wwww'])) + '</g><g class="z2">' + svgOf(new Layer().pat(-3, -9, ['wwwww', '...w.', '..w..', '.w...', 'wwwww'])) + '</g>',
+    hearts: () => '<g class="h1">' + svgOf(new Layer().pat(-2, -7, ['.p.p.', 'ppppp', '.ppp.', '..p..'])) + '</g><g class="h2">' + svgOf(new Layer().pat(-4, -3, ['.p.p.', 'ppppp', '.ppp.', '..p..'])) + '</g>',
+    sparks: () => '<g class="tw1">' + svgOf(spark(0, 0)) + '</g><g class="tw2">' + svgOf(spark(-2, -6)) + '</g><g class="tw3">' + svgOf(spark(-2, 15)) + '</g>',
+    spark1: () => '<g class="tw1">' + svgOf(spark(-2, -6)) + '</g>',
+    spark3: () => '<g class="tw2">' + svgOf(spark(-2, -6)) + '</g>',
+    bulb: () => svgOf(new Layer().pat(-4, -9, ['.yyy.', 'yywyy', 'yyyyy', '.yyy.', '.ggg.', '..G..'])) + '<g class="tw1">' + svgOf(new Layer().pts([2, -7, 2, -9, 1, -8], 'y')) + '</g>'
+  };
+  const fxOfX = f => (XFX[f] || FX[f])();
+
   /* ---------------- poses ---------------- */
   const A = (l, r) => ({ L: l, R: r });
   const POSES = {
@@ -325,10 +392,25 @@
   }
   const BODY = svgOf(body());
 
-  function markup(name, extra) {                  // static SVG (used by the character sheet / tests)
-    const c = compile(name);
+  function mouthSvgX(kind, noDash) { return memo('xm:' + kind + noDash, () => svgOf(MOUTH[kind](noDash)) + (ARCMOUTH[kind] ? svgOf(XM.over()) : '')); }
+  function compileX(name) {
+    return memo('xpose:' + name, () => {
+      const p = POSES[name], c = compile(name), arc = !!ARCMOUTH[p.mouth];
+      return {
+        back: c.back, front: c.front, eyes: c.eyes,
+        hat: memo('xhat', () => svgOf(XM.hat())),
+        brows: memo('xb:' + p.brows + arc, () => svgOf(XM.beard(arc)) + svgOf(XM.brows(p.brows))),
+        mouth: mouthSvgX(p.mouth, p.noDash),
+        fx: (p.fx || []).map(fxOfX).join('')
+      };
+    });
+  }
+
+
+  function markup(name, extra, xmas) {            // static SVG (used by the character sheet / tests)
+    const x = xmas === undefined ? xmasNow() : !!xmas, c = x ? compileX(name) : compile(name);
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"' + (extra || '') + '>' +
-      shadow() + '<g>' + c.back + BODY + c.brows + c.eyes + c.mouth + c.front + '</g>' + '<g>' + c.fx + '</g></svg>';
+      shadow() + '<g>' + c.back + (x ? BODY + c.hat : BODY) + c.brows + c.eyes + c.mouth + c.front + '</g>' + '<g>' + c.fx + '</g></svg>';
   }
 
   /* ---------------- live instance ---------------- */
@@ -343,19 +425,22 @@
 
   function create(host, opts) {
     opts = opts || {};
+    const xmas = opts.xmas === undefined ? xmasNow() : !!opts.xmas;
+    const mouthOf = xmas ? mouthSvgX : mouthSvg;
     const track = opts.track !== false && !REDUCED, doBlink = opts.blink !== false && !REDUCED, canSleep = !!opts.sleep && !REDUCED;
     host.classList.add('jr');
+    if (xmas) host.classList.add('xmas');
     host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' +
-      '<g class="jr-shadow">' + shadow() + '</g><g class="jr-all"><g class="jr-back"></g><g class="jr-body">' + BODY + '</g><g class="jr-brows"></g>' +
+      '<g class="jr-shadow">' + shadow() + '</g><g class="jr-all"><g class="jr-back"></g><g class="jr-body">' + (xmas ? BODY + memo('xhat', () => svgOf(XM.hat())) : BODY) + '</g><g class="jr-brows"></g>' +
       '<g class="jr-eyes"><g class="jr-eyes-in"></g></g><g class="jr-mouth"></g><g class="jr-front"></g></g><g class="jr-fx"></g></svg>';
     const q = s => host.querySelector(s);
     const g = { back: q('.jr-back'), brows: q('.jr-brows'), eyes: q('.jr-eyes-in'), mouth: q('.jr-mouth'), front: q('.jr-front'), fx: q('.jr-fx') };
-    const inst = { host, name: 'idle', base: 'idle', def: null, dx: 0, dy: 0 };
+    const inst = { host, name: 'idle', base: 'idle', def: null, dx: 0, dy: 0, xmas };
     let timers = { blink: 0, talk: 0, back: 0, sleep: 0 }, sleeping = false, lastTouch = Date.now(), prevBeforeSleep = 'idle';
 
     inst.set = function (name) {
       const p = POSES[name] || POSES.idle; if (!POSES[name]) name = 'idle';
-      const c = compile(name);
+      const c = xmas ? compileX(name) : compile(name);
       inst.name = name; inst.def = p;
       host.setAttribute('data-pose', name); host.setAttribute('data-motion', p.motion || 'bob');
       g.back.innerHTML = c.back; g.brows.innerHTML = c.brows; g.eyes.innerHTML = c.eyes; g.mouth.innerHTML = c.mouth; g.front.innerHTML = c.front; g.fx.innerHTML = c.fx;
@@ -382,11 +467,11 @@
       const p = inst.def, frames = TALK[p.mouth] || [p.mouth]; let i = 0;
       const end = Date.now() + ms;
       timers.talk = setInterval(() => {
-        if (Date.now() > end) { clearInterval(timers.talk); g.mouth.innerHTML = mouthSvg(inst.def.mouth, inst.def.noDash); return; }
-        i = (i + 1) % frames.length; g.mouth.innerHTML = mouthSvg(frames[i], inst.def.noDash);
+        if (Date.now() > end) { clearInterval(timers.talk); g.mouth.innerHTML = mouthOf(inst.def.mouth, inst.def.noDash); return; }
+        i = (i + 1) % frames.length; g.mouth.innerHTML = mouthOf(frames[i], inst.def.noDash);
       }, 120);
     };
-    inst.stopTalk = function () { clearInterval(timers.talk); g.mouth.innerHTML = mouthSvg(inst.def.mouth, inst.def.noDash); };
+    inst.stopTalk = function () { clearInterval(timers.talk); g.mouth.innerHTML = mouthOf(inst.def.mouth, inst.def.noDash); };
     inst.react = function (name, ms) {
       clearTimeout(timers.back); wake(true); inst.set(name);
       if (ms) timers.back = setTimeout(() => inst.set(inst.base), ms);
@@ -426,5 +511,5 @@
     return inst;
   }
 
-  window.Jr = { create, markup, POSES, ORDER, PAL, W, H };
+  window.Jr = { create, markup, POSES, ORDER, PAL, W, H, isXmas: xmasNow };
 })();
