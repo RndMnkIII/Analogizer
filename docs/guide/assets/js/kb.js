@@ -213,6 +213,36 @@ window.AZ = (function () {
   /* ---------- news & press ----------
      date: YYYY-MM-DD, YYYY-MM or '' (unknown). kind: press | core | tool */
   const news = [
+    { date: '2026-12-20', kind: 'core', src: 'RndMnkIII', title: 'Xain’d Sleena 0.2.1 — 480i/480p for YPbPr TVs', url: 'https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena',
+      sum: {
+        en: 'New option that outputs standard NTSC 480i or 480p (59.94 Hz) over RGBS, RGsB or YPbPr, so component TVs and HDTVs lock to the picture much more often. Not tested on real hardware yet.',
+        es: 'Nueva opción que saca 480i o 480p NTSC estándar (59,94 Hz) por RGBS, RGsB o YPbPr, para que los televisores de componentes y las HDTV enganchen la imagen con mucha más frecuencia. Aún sin probar en hardware real.'
+      } },
+    { date: '2026-12-20', kind: 'core', src: 'RndMnkIII', title: 'World Rally 2 1.0.0 (Analogizer build)', url: 'https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.0-analogizer.1',
+      sum: {
+        en: 'Analogizer support for World Rally 2, as a separate core that installs next to the original. Every video output, and DB15, NES, SNES, PC Engine, PlayStation and N64 pads for one or two players. Not tried on hardware yet.',
+        es: 'Soporte Analogizer para World Rally 2, como core independiente que se instala junto al original. Todas las salidas de vídeo y mandos DB15, NES, SNES, PC Engine, PlayStation y N64 para uno o dos jugadores. Aún sin probar en hardware.'
+      } },
+    { date: '2026-12-20', kind: 'core', src: 'RndMnkIII', title: 'World Rally 1.0.1 (Analogizer build)', url: 'https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.1-analogizer.1',
+      sum: {
+        en: 'Analogizer support for World Rally, with the same video outputs and SNAC pads as World Rally 2; the gear button works with a SNAC pad. Separate core, installs next to the original. Not tried on hardware yet.',
+        es: 'Soporte Analogizer para World Rally, con las mismas salidas de vídeo y mandos SNAC que World Rally 2; el botón de marcha funciona con un mando SNAC. Core independiente, se instala junto al original. Aún sin probar en hardware.'
+      } },
+    { date: '2026-12-19', kind: 'core', src: 'RndMnkIII', title: 'SpaceFish (Taito F3) 1.2.1 — Analogizer build', url: 'https://github.com/RndMnkIII/SpaceFish/releases/tag/v1.2.1-analogizer.3',
+      sum: {
+        en: 'Analogizer support for the Taito F3 core: RGBS and RGsB video, and DB15, NES, SNES and PlayStation pads for one or two players. Separate core (SpaceFish_Analogizer). The core’s debug overlay was removed to make it fit. Not tried on hardware yet.',
+        es: 'Soporte Analogizer para el core Taito F3: vídeo RGBS y RGsB, y mandos DB15, NES, SNES y PlayStation para uno o dos jugadores. Core independiente (SpaceFish_Analogizer). Se quitó el overlay de depuración del core para que cupiera. Aún sin probar en hardware.'
+      } },
+    { date: '2026-12-19', kind: 'tool', src: 'RndMnkIII', title: 'Analogizer Toolbox 1.0.6', url: 'https://github.com/RndMnkIII/AnalogizerToolbox/releases/tag/v1.0.6',
+      sum: {
+        en: 'Since 1.0.0: Analogizer Jr., the help assistant (hold SELECT on any option), a sprite test for the CRT that works in RGBS, RGsB, YPbPr, Y/C and scandoubler, and a warning window when a video mode moves the SOG switch.',
+        es: 'Desde la 1.0.0: Analogizer Jr., el asistente de ayuda (mantén SELECT sobre cualquier opción), una prueba de sprites para el CRT que funciona en RGBS, RGsB, YPbPr, Y/C y scandoubler, y una ventana de aviso cuando un modo de vídeo cambia el interruptor SOG.'
+      } },
+    { date: '2026-12-16', kind: 'core', src: 'RndMnkIII', title: 'Sega X Board 0.1.2 (Analogizer build)', url: 'https://github.com/RndMnkIII/openFPGA-SegaXBoard/releases/tag/v0.1.2-analogizer.1',
+      sum: {
+        en: 'Analogizer support for the EmDav Sega X Board collection (After Burner, Line of Fire, Thunder Blade and more): every video output, DB15, NES, SNES, PC Engine, PlayStation and N64 pads with analog sticks, and one or two GunCon guns in Line of Fire.',
+        es: 'Soporte Analogizer para la colección Sega X Board de EmDav (After Burner, Line of Fire, Thunder Blade y más): todas las salidas de vídeo, mandos DB15, NES, SNES, PC Engine, PlayStation y N64 con sticks analógicos, y una o dos pistolas GunCon en Line of Fire.'
+      } },
     { date: '2026-12-14', kind: 'press', src: 'RetroRGB · Bob', title: 'Analogue Dock + DAC Lag Analysis', url: 'https://retrorgb.com/analogue-dock-dac-lag-analysis.html',
       sum: {
         en: 'Bob goes through latency tests of the Pocket’s video outputs and points to Analogizer as the zero-lag analog option. He also stresses that it works with light guns and mentions the new Toolbox.',
@@ -261,7 +291,11 @@ window.AZ = (function () {
     { n: 'PocketTyrian', v: '0.9.1', c: 'pocket', s: ['snes', 'psx'], note: { en: '', es: '' } },
     { n: 'PocketDoom', v: '1.0.11', c: 'pocket', s: ['snes', 'psx'], note: { en: '', es: '' } },
     { n: 'PocketQuake', v: '2.0.0', c: 'pocket', s: ['snes', 'psx'], note: { en: '', es: '' } },
-    { n: 'XaindSleena', v: '0.1.6', c: 'file', s: [...D5, 'n64'], u: 'https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena', note: { en: '', es: '' } },
+    { n: 'XaindSleena', v: '0.2.1', c: 'file', s: ['ps2kb', ...D5, 'n64'], u: 'https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena', note: { en: 'RGBS, RGsB, YPbPr, Y/C and scandoubler. 0.2.1 adds 480i/480p NTSC for YPbPr TVs. PS/2 keyboard types 0x0C–0x0F. N64 not tested with real pads in this core yet.', es: 'RGBS, RGsB, YPbPr, Y/C y scandoubler. La 0.2.1 añade 480i/480p NTSC para televisores YPbPr. Tipos de teclado PS/2 0x0C–0x0F. N64 aún sin probar con mandos reales en este core.' } },
+    { n: 'Sega X Board', v: '0.1.2-analogizer.1', c: 'file', s: [...D5, 'n64', 'guncon'], u: 'https://github.com/RndMnkIII/openFPGA-SegaXBoard/releases/tag/v0.1.2-analogizer.1', note: { en: 'RGBS, RGsB, YPbPr, Y/C and scandoubler. PlayStation analog and N64 sticks work as analog axes. One or two GunCon in Line of Fire (PSX adapter plus link-port sync cable, 15 kHz CRT). Line of Fire is the only two-player game.', es: 'RGBS, RGsB, YPbPr, Y/C y scandoubler. Los sticks analógicos de PlayStation y N64 funcionan como ejes analógicos. Una o dos GunCon en Line of Fire (adaptador PSX más cable de sincronismo en el puerto link, CRT a 15 kHz). Line of Fire es el único juego de dos jugadores.' } },
+    { n: 'SpaceFish (Taito F3)', v: '1.2.1-analogizer.3', c: 'file', s: ['db15', 'nes', 'snes', 'psx'], u: 'https://github.com/RndMnkIII/SpaceFish/releases/tag/v1.2.1-analogizer.3', note: { en: 'Video: RGBS and RGsB only (15 kHz); Y/C, YPbPr and scandoubler are not in this build. One or two SNAC pads. PlayStation pads are read digitally (no analog sticks); no PC Engine, N64 or GunCon. Vertical games are not rotated on the analog output.', es: 'Vídeo: solo RGBS y RGsB (15 kHz); Y/C, YPbPr y scandoubler no están en esta versión. Uno o dos mandos SNAC. Los mandos PlayStation se leen en digital (sin sticks analógicos); sin PC Engine, N64 ni GunCon. Los juegos verticales no se giran en la salida analógica.' } },
+    { n: 'World Rally', v: '1.0.1-analogizer.1', c: 'file', s: [...D5, 'n64'], u: 'https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.1-analogizer.1', note: { en: 'RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); PlayStation and N64 sticks steer as a D-pad. Not tried on hardware yet.', es: 'RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); los sticks de PlayStation y N64 giran como una cruceta. Aún sin probar en hardware.' } },
+    { n: 'World Rally 2', v: '1.0.0-analogizer.1', c: 'file', s: [...D5, 'n64'], u: 'https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.0-analogizer.1', note: { en: 'RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); no gear button (joystick mode). The arcade’s second monitor is not output. Not tried on hardware yet.', es: 'RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); sin botón de marcha (modo joystick). No se saca el segundo monitor del arcade. Aún sin probar en hardware.' } },
     { n: 'JT cores (jtcores)', v: 'check online', c: 'jt', s: D4, note: { en: 'Configured with crtcfg.bin.', es: 'Se configuran con crtcfg.bin.' } },
     { n: 'irem_m72', v: '0.2.6', c: 'file', s: D5, note: { en: '', es: '' } },
     { n: 'Tecmo', v: '2.1', c: 'file', s: D5, note: { en: '', es: '' } },
@@ -492,8 +526,8 @@ window.AZ = (function () {
       id: 'news', k: ['news', 'novedades', 'latest', 'what is new', 'whats new', 'what s new', 'anything new', 'que hay de nuevo', 'que hay nuevo', 'lo ultimo', 'retrorgb', 'article', 'articles', 'articulo', 'articulos', 'review', 'reviews', 'press', 'prensa', 'new cores', 'cores nuevos', 'nuevos cores'],
       q: { en: 'What is new?', es: '¿Qué hay de nuevo?' },
       a: {
-        en: 'Latest: Bob’s RetroRGB lag analysis (14 Dec 2026), Analogizer Toolbox 1.0.0 (13 Dec), the PlayStation core 0.6.2 with Analogizer output and GunCon support (5 Dec) and the GCON45 TEST disc (1.2, 4 Dec). The News page has the links.',
-        es: 'Lo último: el análisis de lag de Bob en RetroRGB (14 dic 2026), Analogizer Toolbox 1.0.0 (13 dic), el core PlayStation 0.6.2 con salida Analogizer y soporte GunCon (5 dic) y el disco GCON45 TEST (1.2, 4 dic). En la página News están los enlaces.'
+        en: 'Latest: Xain’d Sleena 0.2.1, World Rally and World Rally 2 (20 Dec 2026), SpaceFish for Taito F3 and Analogizer Toolbox 1.0.6 (19 Dec), Sega X Board (16 Dec), Bob’s RetroRGB lag analysis (14 Dec), the PlayStation core 0.6.2 with GunCon support (5 Dec) and the GCON45 TEST disc (1.2, 4 Dec). The News page has the links.',
+        es: 'Lo último: Xain’d Sleena 0.2.1, World Rally y World Rally 2 (20 dic 2026), SpaceFish para Taito F3 y Analogizer Toolbox 1.0.6 (19 dic), Sega X Board (16 dic), el análisis de lag de Bob en RetroRGB (14 dic), el core PlayStation 0.6.2 con soporte GunCon (5 dic) y el disco GCON45 TEST (1.2, 4 dic). En la página News están los enlaces.'
       },
       go: 'news.html'
     }

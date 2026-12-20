@@ -201,7 +201,7 @@
     if (cids.indexOf('justifier') >= 0) heads.push(['unv', L(lang, 'Mega Drive light-gun support is reported by the author but is not in the public wiki yet, and the Sega Menacer is not documented — check the SMS core README.', 'El soporte de pistola de Mega Drive lo indica el autor pero aún no está en la wiki pública, y el Sega Menacer no está documentado: consulta el README del core SMS.')]);
     if (cids.indexOf('psx') >= 0) heads.push(['', L(lang, 'PSX pad support depends on the core — check its README.', 'El soporte de mandos PSX depende del core: consulta su README.')]);
     if (cids.indexOf('pce') >= 0) heads.push(['warn', L(lang, 'PC Engine pads do not work without the PC Engine cable harness.', 'Los mandos PC Engine no funcionan sin el arnés de cable PC Engine.')]);
-    if (cids.indexOf('n64') >= 0) heads.push(['', L(lang, 'N64 needs the N64 cable harness; the wiki lists MIRLO64, MiraxPocket and XaindSleena as the cores with N64 support.', 'N64 necesita el arnés de cable N64; la wiki lista MIRLO64, MiraxPocket y XaindSleena como los cores con soporte N64.')]);
+    if (cids.indexOf('n64') >= 0) heads.push(['', L(lang, 'N64 needs the N64 cable harness; the cores with N64 support are MIRLO64, MiraxPocket, XaindSleena, Sega X Board, World Rally and World Rally 2.', 'N64 necesita el arnés de cable N64; los cores con soporte N64 son MIRLO64, MiraxPocket, XaindSleena, Sega X Board, World Rally y World Rally 2.')]);
     if (heads.length) {
       root.append(h('h5', { text: L(lang, 'Heads-up', 'Ojo con esto') }));
       const ul = h('ul');
