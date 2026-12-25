@@ -1,0 +1,16 @@
+# Example 2: 8/16-bit console: CRT (RGBS, YPbPr, Y/C) and monitor (scandoubler).
+[core]
+name = "console"
+sys_clock_hz = 53_693_181
+
+[game]
+width = 256
+height = 224
+pixel_clock_hz = 5_369_318
+refresh_hz = 59.92
+
+[video]
+modes = ["rgbs", "rgsb", "ypbpr", "yc", "scandoubler"]
+
+[snac]
+devices = ["db15", "nes", "snes", "pce", "pce_multitap", "sms", "psx", "psx_multitap", "n64"]

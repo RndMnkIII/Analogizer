@@ -340,3 +340,9 @@ footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
 .lang button + button { border-left: 1px solid var(--line); }
 .lang button:hover { color: var(--text); }
 .lang button.on { background: var(--amber); color: #1a1200; }
+
+/* ---------- language-specific figures ---------- */
+.flow { margin: 16px 0; }
+.flow img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.only-es, html[lang="es"] .only-en { display: none; }
+html[lang="es"] .only-es { display: block; }

@@ -9,9 +9,9 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261220a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261225b">
 <script src="assets/js/i18n.js?v=20261220a"></script>
-<script src="assets/js/i18n-es.js?v=20261220a"></script>
+<script src="assets/js/i18n-es.js?v=20261225b"></script>
 </head>
 <body data-page="hw">
 <header class="topbar" id="site-header"></header>
@@ -63,8 +63,8 @@
     <h2>Developer resources</h2>
     <div class="grid">
       <div class="card"><h3>openFPGA developer docs</h3><p>Analogue’s official SDK documentation for building cores. <a href="https://www.analogue.co/developer/docs">analogue.co/developer/docs</a></p></div>
-      <div class="card"><h3>Analogizer specification</h3><p>SNAC types, video types, port banks and the configuration bus. <a href="https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md">Read it</a></p></div>
-      <div class="card"><h3>Worked example</h3><p>How a core exposes the Analogizer menu: <a href="https://github.com/RndMnkIII/openfpga-SNES-Analogizer">openfpga-SNES-Analogizer</a>.</p></div>
+      <div class="card"><h3>Analogizer specification</h3><p>Hardware, video outputs, SNAC adapters and the framework summary. <a href="https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md">Read it</a></p></div>
+      <div class="card"><h3>Analogizer framework</h3><p>Modular SystemVerilog framework, configured with one file. Simulated, not yet tested on hardware. <a href="https://github.com/RndMnkIII/Analogizer/tree/main/framework">GitHub</a></p></div>
       <div class="card"><h3>Toolbox “for developers”</h3><p>The Toolbox README has a section for developers. <a href="https://github.com/RndMnkIII/AnalogizerToolbox">GitHub</a></p></div>
     </div>
 
@@ -84,7 +84,7 @@
       </table></div>
       <p class="muted">Direction is set per bank, not per pin. A comment in the source says the port switches between 3.3 V and 5 V and that the level translators are controlled by a PIC32.</p>
       <h3>Configuration bus</h3>
-      <p>Bridge address <code>0xA0000000</code>, 14-bit settings word: <code>snac_game_cont_type[4:0]</code>, <code>snac_cont_assignment[9:6]</code>, <code>analogizer_video_type[13:10]</code>.</p>
+      <p>The framework reads <code>analogizer.bin</code> at bridge address <code>0xF7000000</code>: <code>SNAC[4:0]</code>, <code>enable[5]</code>, <code>assignment[9:6]</code>, <code>video[13:10]</code>, <code>blank[14]</code>.</p>
       <p>Full text: <a href="https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md">Analogizer_specifications.md</a></p>
     </details>
   </div>

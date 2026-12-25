@@ -2,6 +2,7 @@
    To fix a translation, edit the value. To translate a new block, add its exact English text
    as a key (open the page in the browser and run AzI18n.missing() in the console to list them). */
 window.AzI18n && window.AzI18n.add({
+  "From the Toolbox to the core": "De la Toolbox al core",
   "Analogue Pocket · analog video · native controllers": "Analogue Pocket · vídeo analógico · mandos nativos",
   "Original controllers and light guns, on your CRT. No Dock needed.": "Mandos y pistolas originales, en tu CRT y sin Dock.",
   "Collage: a professional CRT monitor, an Analogue Pocket on a purple stand, a gamepad and the SNAC adapter, next to pixel-art drawings of the yellow Analogizer and the Analogue Pocket.": "Collage: un monitor CRT profesional, una Analogue Pocket en un soporte morado, un mando y el adaptador SNAC, junto a dibujos en pixel art del Analogizer amarillo y de la Analogue Pocket.",
@@ -213,9 +214,9 @@ window.AzI18n && window.AzI18n.add({
   "openFPGA developer docs": "Documentación para desarrolladores de openFPGA",
   "Analogue’s official SDK documentation for building cores. <a href=\"https://www.analogue.co/developer/docs\">analogue.co/developer/docs</a>": "Documentación oficial del SDK de Analogue para crear cores. <a href=\"https://www.analogue.co/developer/docs\">analogue.co/developer/docs</a>",
   "Analogizer specification": "Especificación de Analogizer",
-  "SNAC types, video types, port banks and the configuration bus. <a href=\"https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md\">Read it</a>": "Tipos SNAC, tipos de vídeo, bancos del puerto y el bus de configuración. <a href=\"https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md\">Léela</a>",
-  "Worked example": "Ejemplo práctico",
-  "How a core exposes the Analogizer menu: <a href=\"https://github.com/RndMnkIII/openfpga-SNES-Analogizer\">openfpga-SNES-Analogizer</a>.": "Cómo un core expone el menú de Analogizer: <a href=\"https://github.com/RndMnkIII/openfpga-SNES-Analogizer\">openfpga-SNES-Analogizer</a>.",
+  "Hardware, video outputs, SNAC adapters and the framework summary. <a href=\"https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md\">Read it</a>": "Hardware, salidas de vídeo, adaptadores SNAC y resumen del framework. <a href=\"https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md\">Leerla</a>",
+  "Analogizer framework": "Framework de Analogizer",
+  "Modular SystemVerilog framework, configured with one file. Simulated, not yet tested on hardware. <a href=\"https://github.com/RndMnkIII/Analogizer/tree/main/framework\">GitHub</a>": "Framework modular en SystemVerilog, configurado con un solo fichero. Simulado, aún sin probar en hardware. <a href=\"https://github.com/RndMnkIII/Analogizer/tree/main/framework\">GitHub</a>",
   "Toolbox “for developers”": "El Toolbox «para desarrolladores»",
   "The Toolbox README has a section for developers. <a href=\"https://github.com/RndMnkIII/AnalogizerToolbox\">GitHub</a>": "El README del Toolbox tiene una sección para desarrolladores. <a href=\"https://github.com/RndMnkIII/AnalogizerToolbox\">GitHub</a>",
   "For core developers: cartridge port and configuration bus": "Para desarrolladores de cores: puerto de cartuchos y bus de configuración",
@@ -225,7 +226,7 @@ window.AzI18n && window.AzI18n.add({
   "PHI#, WR#, RD#, CS1#/CS# (bits [3:0] not connected)": "PHI#, WR#, RD#, CS1#/CS# (bits [3:0] sin conectar)",
   "Direction is set per bank, not per pin. A comment in the source says the port switches between 3.3 V and 5 V and that the level translators are controlled by a PIC32.": "La dirección se fija por banco, no por pin. Un comentario del código fuente dice que el puerto conmuta entre 3,3 V y 5 V y que los traductores de nivel los controla un PIC32.",
   "Configuration bus": "Bus de configuración",
-  "Bridge address <code>0xA0000000</code>, 14-bit settings word: <code>snac_game_cont_type[4:0]</code>, <code>snac_cont_assignment[9:6]</code>, <code>analogizer_video_type[13:10]</code>.": "Dirección del bridge <code>0xA0000000</code>, palabra de ajustes de 14 bits: <code>snac_game_cont_type[4:0]</code>, <code>snac_cont_assignment[9:6]</code>, <code>analogizer_video_type[13:10]</code>.",
+  "The framework reads <code>analogizer.bin</code> at bridge address <code>0xF7000000</code>: <code>SNAC[4:0]</code>, <code>enable[5]</code>, <code>assignment[9:6]</code>, <code>video[13:10]</code>, <code>blank[14]</code>.": "El framework lee <code>analogizer.bin</code> en la dirección <code>0xF7000000</code> del bridge: <code>SNAC[4:0]</code>, <code>activado[5]</code>, <code>asignación[9:6]</code>, <code>vídeo[13:10]</code>, <code>apagado[14]</code>.",
   "Full text: <a href=\"https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md\">Analogizer_specifications.md</a>": "Texto completo: <a href=\"https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md\">Analogizer_specifications.md</a>",
   "Hardware — Analogizer": "Hardware — Analogizer",
   "Analogizer hardware: revisions R2 and R3, specifications, video type values and cartridge-port banks.": "Hardware de Analogizer: revisiones R2 y R3, especificaciones, valores de tipo de vídeo y bancos del puerto de cartuchos.",

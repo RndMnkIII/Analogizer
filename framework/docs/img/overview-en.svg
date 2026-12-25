@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img">
+<title>Framework, cartridge port and adapter</title>
+<rect width="1200" height="600" fill="#0a0d12"/>
+<text x="30" y="46" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="27" fill="#e8edf4" font-weight="700" text-anchor="start">Framework, cartridge port and adapter</text>
+<text x="30" y="73" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#8d99ab" font-weight="400" text-anchor="start">Amber: video. Green: controllers. The generated module drives the whole port.</text>
+<rect x="30" y="230" width="150" height="180" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="105.0" y="298.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">Your game</text>
+<text x="105.0" y="317.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">RGB, HS, VS</text>
+<text x="105.0" y="334.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">blanking, ce_pix</text>
+<text x="105.0" y="351.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">players</text>
+<rect x="230" y="100" width="380" height="470" rx="9" fill="#121820" stroke="#2f6bff" stroke-width="1.5"/>
+<text x="420" y="126" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="15" fill="#2f6bff" font-weight="700" text-anchor="middle">framework  ·  analogizer_top</text>
+<rect x="255" y="145" width="330" height="62" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="420.0" y="172.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">analogizer_config</text>
+<text x="420.0" y="191.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">analogizer.bin + core menu</text>
+<rect x="255" y="240" width="330" height="130" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="420.0" y="274.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">Video</text>
+<text x="420.0" y="293.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">mode_select · timing</text>
+<text x="420.0" y="310.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">framebuffer (PSRAM): 480i, 480p, VGA, rotation</text>
+<text x="420.0" y="327.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">video_out: RGBS, RGsB, YPbPr, Y/C,</text>
+<text x="420.0" y="344.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">scandoubler</text>
+<rect x="255" y="420" width="330" height="110" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="420.0" y="462.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">SNAC  ·  analogizer_snac</text>
+<text x="420.0" y="481.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">DB15, NES, SNES, PC Engine, SMS,</text>
+<text x="420.0" y="498.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">PSX, N64, PS/2, GunCon</text>
+<rect x="670" y="100" width="200" height="470" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="770" y="126" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">Cartridge port</text>
+<rect x="685" y="220" width="170" height="40" rx="6" fill="#0a0d12" stroke="#ffb300" stroke-width="1.5"/>
+<text x="697" y="238" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffb300" font-weight="700" text-anchor="start">bank3</text>
+<text x="697" y="253" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">R[5:0] HS VS</text>
+<rect x="685" y="270" width="170" height="40" rx="6" fill="#0a0d12" stroke="#ffb300" stroke-width="1.5"/>
+<text x="697" y="288" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffb300" font-weight="700" text-anchor="start">bank2</text>
+<text x="697" y="303" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">B0 BLANK G[5:0]</text>
+<rect x="685" y="410" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="428" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">bank0</text>
+<text x="697" y="443" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">[7:4]  in / out</text>
+<rect x="685" y="460" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="478" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">pin30</text>
+<text x="697" y="493" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">in / out</text>
+<rect x="685" y="510" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="528" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">pin31</text>
+<text x="697" y="543" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">in / out</text>
+<rect x="685" y="318" width="170" height="82" rx="6" fill="#0a0d12" stroke="#e8edf4" stroke-width="1.5"/>
+<text x="697" y="333" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf4" font-weight="700" text-anchor="start">bank1</text>
+<text x="847" y="333" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="end">shared</text>
+<rect x="690" y="339" width="160" height="26" rx="4" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="697" y="357" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" fill="#ffb300" font-weight="700" text-anchor="start">CLK B[5:1]</text>
+<text x="843" y="356" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#ffb300" font-weight="400" text-anchor="end">6 bits</text>
+<rect x="690" y="369" width="160" height="26" rx="4" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="387" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" fill="#3ddc97" font-weight="700" text-anchor="start">OUT1 OUT2</text>
+<text x="843" y="386" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#3ddc97" font-weight="400" text-anchor="end">2 bits</text>
+<rect x="912" y="100" width="270" height="470" rx="12" fill="none" stroke="#e8edf4" stroke-width="1.5"/>
+<text x="1047" y="130" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="18" fill="#e8edf4" font-weight="700" text-anchor="middle">Analogizer</text>
+<rect x="930" y="230" width="235" height="150" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="1047.5" y="292.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">Video DAC</text>
+<text x="1047.5" y="311.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">VGA: CRT / monitor</text>
+<text x="1047.5" y="328.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">Y/C with external adapter</text>
+<rect x="930" y="420" width="235" height="130" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="1047.5" y="472.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">SNAC port</text>
+<text x="1047.5" y="491.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">A/B switch</text>
+<text x="1047.5" y="508.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">pads, light guns, keyboard</text>
+<path d="M180 300 L255 300" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M255 300 L245.0 306.0 L245.0 294.0z" fill="#ffb300"/>
+<path d="M255 465 L105 465 L105 410" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M105 410 L111.0 420.0 L99.0 420.0z" fill="#3ddc97"/>
+<path d="M420 207 L420 240" stroke="#2f6bff" stroke-width="2.5" fill="none"/>
+<path d="M420 240 L414.0 230.0 L426.0 230.0z" fill="#2f6bff"/>
+<path d="M585 176 L610 176 L610 400 L560 400 L560 420" stroke="#2f6bff" stroke-width="2.5" fill="none"/>
+<path d="M560 420 L554.0 410.0 L566.0 410.0z" fill="#2f6bff"/>
+<path d="M585 260 L685 240" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M685 240 L676.2 248.0 L673.8 236.0z" fill="#ffb300"/>
+<path d="M855 240 L930 260" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M930 260 L918.4 263.3333333333333 L921.6 251.33333333333331z" fill="#ffb300"/>
+<path d="M585 290 L685 290" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M685 290 L675.0 296.0 L675.0 284.0z" fill="#ffb300"/>
+<path d="M855 290 L930 290" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M930 290 L920.0 296.0 L920.0 284.0z" fill="#ffb300"/>
+<path d="M585 340 L690 352" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M690 352 L679.3142857142857 356.85714285714283 L680.6857142857143 344.85714285714283z" fill="#ffb300"/>
+<path d="M850 352 L930 352" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M930 352 L920.0 358.0 L920.0 346.0z" fill="#ffb300"/>
+<path d="M585 475 L685 430" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M685 430 L677.7 440.5 L672.3 428.5z" fill="#3ddc97"/>
+<path d="M585 475 L592.3 464.5 L597.7 476.5z" fill="#3ddc97"/>
+<path d="M855 430 L930 485" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 485 L915.6 483.6666666666667 L924.4 471.6666666666667z" fill="#3ddc97"/>
+<path d="M855 430 L869.4 431.3333333333333 L860.6 443.3333333333333z" fill="#3ddc97"/>
+<path d="M585 475 L685 480" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M685 480 L674.7 485.5 L675.3 473.5z" fill="#3ddc97"/>
+<path d="M585 475 L595.3 469.5 L594.7 481.5z" fill="#3ddc97"/>
+<path d="M855 480 L930 485" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 485 L919.6 490.3333333333333 L920.4 478.3333333333333z" fill="#3ddc97"/>
+<path d="M855 480 L865.4 474.6666666666667 L864.6 486.6666666666667z" fill="#3ddc97"/>
+<path d="M585 475 L685 530" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M685 530 L671.7 530.5 L678.3 518.5z" fill="#3ddc97"/>
+<path d="M585 475 L598.3 474.5 L591.7 486.5z" fill="#3ddc97"/>
+<path d="M855 530 L930 485" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 485 L923.6 497.0 L916.4 485.0z" fill="#3ddc97"/>
+<path d="M855 530 L861.4 518.0 L868.6 530.0z" fill="#3ddc97"/>
+<path d="M585 430 L640 430 L640 382 L690 382" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M690 382 L680.0 388.0 L680.0 376.0z" fill="#3ddc97"/>
+<path d="M850 382 L893 382 L893 440 L930 440" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 440 L920.0 446.0 L920.0 434.0z" fill="#3ddc97"/>
+</svg>
