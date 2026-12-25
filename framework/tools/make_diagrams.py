@@ -66,26 +66,38 @@ def overview(L):
     s.box(670, 100, 200, 470)
     s.txt(770, 126, L("Puerto de cartuchos", "Cartridge port"), 14, TEXT, True, anchor="middle")
     for y, name, what, col in ((240, "bank3", "R[5:0] HS VS", AMBER), (290, "bank2", "B0 BLANK G[5:0]", AMBER),
-                               (340, "bank1", "CLK B[5:1] + OUT1/2", AMBER), (420, "bank0", "[7:4]  in / out", GREEN),
-                               (470, "pin30", "in / out", GREEN), (520, "pin31", "in / out", GREEN)):
+                               (430, "bank0", "[7:4]  in / out", GREEN), (480, "pin30", "in / out", GREEN),
+                               (530, "pin31", "in / out", GREEN)):
         s.box(685, y - 20, 170, 40, col, BG, 6)
         s.txt(697, y - 2, name, 13, col, True, True)
         s.txt(697, y + 13, what, 10.5, MUTED)
-    s.card(930, 230, 240, 150, L("DAC de vídeo", "Video DAC"),
-           [L("en el adaptador Analogizer", "on the Analogizer adapter"), "VGA: CRT / monitor", L("Y/C con adaptador externo", "Y/C with external adapter")], AMBER)
-    s.card(930, 420, 240, 120, L("Puerto SNAC", "SNAC port"), [L("interruptor A/B", "A/B switch"), L("mandos, pistolas, teclado", "pads, light guns, keyboard")], GREEN)
+    # bank1 compartido: 6 bits de video y 2 de SNAC
+    s.box(685, 318, 170, 82, TEXT, BG, 6)
+    s.txt(697, 333, "bank1", 13, TEXT, True, True)
+    s.txt(847, 333, L("compartido", "shared"), 10.5, MUTED, anchor="end")
+    for y, col, what, bits in ((339, AMBER, "CLK B[5:1]", L("6 bits", "6 bits")), (369, GREEN, "OUT1 OUT2", "2 bits")):
+        s.box(690, y, 160, 26, col, PANEL, 4)
+        s.txt(697, y + 18, what, 11.5, col, True, True)
+        s.txt(843, y + 17, bits, 10.5, col, anchor="end")
+    # el adaptador agrupa el DAC y el puerto SNAC
+    s.box(912, 100, 270, 470, TEXT, "none", 12)
+    s.txt(1047, 130, "Analogizer", 18, TEXT, True, anchor="middle")
+    s.card(930, 230, 235, 150, L("DAC de vídeo", "Video DAC"),
+           ["VGA: CRT / monitor", L("Y/C con adaptador externo", "Y/C with external adapter")], AMBER)
+    s.card(930, 420, 235, 130, L("Puerto SNAC", "SNAC port"),
+           [L("interruptor A/B", "A/B switch"), L("mandos, pistolas, teclado", "pads, light guns, keyboard")], GREEN)
     s.path([(180, 300), (255, 300)], AMBER)
     s.path([(255, 465), (105, 465), (105, 410)], GREEN)
     s.path([(420, 207), (420, 240)], BLUE)
     s.path([(585, 176), (610, 176), (610, 400), (560, 400), (560, 420)], BLUE)
-    for y in (240, 290, 340):
-        s.path([(585, y if y > 240 else 260), (685, y)], AMBER)
-        s.path([(855, y), (930, y if 250 < y < 370 else 260)], AMBER)
-    for y in (420, 470, 520):
+    for y, src, dst in ((240, 260, 260), (290, 290, 290), (352, 340, 352)):
+        s.path([(585, src), (685 if y != 352 else 690, y)], AMBER)
+        s.path([(855 if y != 352 else 850, y), (930, dst)], AMBER)
+    for y in (430, 480, 530):
         s.path([(585, 475), (685, y)], GREEN, True)
-        s.path([(855, y), (930, 480)], GREEN, True)
-    s.path([(855, 355), (900, 355), (900, 440), (930, 440)], GREEN)
-    s.txt(906, 408, "OUT1/2", 10.5, GREEN)
+        s.path([(855, y), (930, 485)], GREEN, True)
+    s.path([(585, 430), (640, 430), (640, 382), (690, 382)], GREEN)
+    s.path([(850, 382), (893, 382), (893, 440), (930, 440)], GREEN)
     return s
 
 

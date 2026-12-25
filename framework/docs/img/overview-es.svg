@@ -31,27 +31,34 @@
 <rect x="685" y="270" width="170" height="40" rx="6" fill="#0a0d12" stroke="#ffb300" stroke-width="1.5"/>
 <text x="697" y="288" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffb300" font-weight="700" text-anchor="start">bank2</text>
 <text x="697" y="303" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">B0 BLANK G[5:0]</text>
-<rect x="685" y="320" width="170" height="40" rx="6" fill="#0a0d12" stroke="#ffb300" stroke-width="1.5"/>
-<text x="697" y="338" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffb300" font-weight="700" text-anchor="start">bank1</text>
-<text x="697" y="353" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">CLK B[5:1] + OUT1/2</text>
-<rect x="685" y="400" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
-<text x="697" y="418" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">bank0</text>
-<text x="697" y="433" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">[7:4]  in / out</text>
-<rect x="685" y="450" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
-<text x="697" y="468" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">pin30</text>
-<text x="697" y="483" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">in / out</text>
-<rect x="685" y="500" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
-<text x="697" y="518" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">pin31</text>
-<text x="697" y="533" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">in / out</text>
-<rect x="930" y="230" width="240" height="150" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
-<text x="1050.0" y="283.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">DAC de vídeo</text>
-<text x="1050.0" y="302.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">en el adaptador Analogizer</text>
-<text x="1050.0" y="319.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">VGA: CRT / monitor</text>
-<text x="1050.0" y="336.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">Y/C con adaptador externo</text>
-<rect x="930" y="420" width="240" height="120" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
-<text x="1050.0" y="467.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">Puerto SNAC</text>
-<text x="1050.0" y="486.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">interruptor A/B</text>
-<text x="1050.0" y="503.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">mandos, pistolas, teclado</text>
+<rect x="685" y="410" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="428" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">bank0</text>
+<text x="697" y="443" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">[7:4]  in / out</text>
+<rect x="685" y="460" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="478" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">pin30</text>
+<text x="697" y="493" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">in / out</text>
+<rect x="685" y="510" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="528" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">pin31</text>
+<text x="697" y="543" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">in / out</text>
+<rect x="685" y="318" width="170" height="82" rx="6" fill="#0a0d12" stroke="#e8edf4" stroke-width="1.5"/>
+<text x="697" y="333" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e8edf4" font-weight="700" text-anchor="start">bank1</text>
+<text x="847" y="333" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="end">compartido</text>
+<rect x="690" y="339" width="160" height="26" rx="4" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="697" y="357" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" fill="#ffb300" font-weight="700" text-anchor="start">CLK B[5:1]</text>
+<text x="843" y="356" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#ffb300" font-weight="400" text-anchor="end">6 bits</text>
+<rect x="690" y="369" width="160" height="26" rx="4" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="387" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" fill="#3ddc97" font-weight="700" text-anchor="start">OUT1 OUT2</text>
+<text x="843" y="386" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#3ddc97" font-weight="400" text-anchor="end">2 bits</text>
+<rect x="912" y="100" width="270" height="470" rx="12" fill="none" stroke="#e8edf4" stroke-width="1.5"/>
+<text x="1047" y="130" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="18" fill="#e8edf4" font-weight="700" text-anchor="middle">Analogizer</text>
+<rect x="930" y="230" width="235" height="150" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="1047.5" y="292.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">DAC de vídeo</text>
+<text x="1047.5" y="311.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">VGA: CRT / monitor</text>
+<text x="1047.5" y="328.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">Y/C con adaptador externo</text>
+<rect x="930" y="420" width="235" height="130" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="1047.5" y="472.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">Puerto SNAC</text>
+<text x="1047.5" y="491.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">interruptor A/B</text>
+<text x="1047.5" y="508.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">mandos, pistolas, teclado</text>
 <path d="M180 300 L255 300" stroke="#ffb300" stroke-width="2.5" fill="none"/>
 <path d="M255 300 L245.0 306.0 L245.0 294.0z" fill="#ffb300"/>
 <path d="M255 465 L105 465 L105 410" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
@@ -68,29 +75,30 @@
 <path d="M685 290 L675.0 296.0 L675.0 284.0z" fill="#ffb300"/>
 <path d="M855 290 L930 290" stroke="#ffb300" stroke-width="2.5" fill="none"/>
 <path d="M930 290 L920.0 296.0 L920.0 284.0z" fill="#ffb300"/>
-<path d="M585 340 L685 340" stroke="#ffb300" stroke-width="2.5" fill="none"/>
-<path d="M685 340 L675.0 346.0 L675.0 334.0z" fill="#ffb300"/>
-<path d="M855 340 L930 340" stroke="#ffb300" stroke-width="2.5" fill="none"/>
-<path d="M930 340 L920.0 346.0 L920.0 334.0z" fill="#ffb300"/>
-<path d="M585 475 L685 420" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
-<path d="M685 420 L678.3 431.5 L671.7 419.5z" fill="#3ddc97"/>
-<path d="M585 475 L591.7 463.5 L598.3 475.5z" fill="#3ddc97"/>
-<path d="M855 420 L930 480" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
-<path d="M930 480 L915.2 478.0 L924.8 466.0z" fill="#3ddc97"/>
-<path d="M855 420 L869.8 422.0 L860.2 434.0z" fill="#3ddc97"/>
-<path d="M585 475 L685 470" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
-<path d="M685 470 L675.3 476.5 L674.7 464.5z" fill="#3ddc97"/>
-<path d="M585 475 L594.7 468.5 L595.3 480.5z" fill="#3ddc97"/>
-<path d="M855 470 L930 480" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
-<path d="M930 480 L919.2 484.6666666666667 L920.8 472.6666666666667z" fill="#3ddc97"/>
-<path d="M855 470 L865.8 465.3333333333333 L864.2 477.3333333333333z" fill="#3ddc97"/>
-<path d="M585 475 L685 520" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
-<path d="M685 520 L672.3 521.5 L677.7 509.5z" fill="#3ddc97"/>
-<path d="M585 475 L597.7 473.5 L592.3 485.5z" fill="#3ddc97"/>
-<path d="M855 520 L930 480" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
-<path d="M930 480 L923.2 491.3333333333333 L916.8 479.3333333333333z" fill="#3ddc97"/>
-<path d="M855 520 L861.8 508.66666666666663 L868.2 520.6666666666666z" fill="#3ddc97"/>
-<path d="M855 355 L900 355 L900 440 L930 440" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M585 340 L690 352" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M690 352 L679.3142857142857 356.85714285714283 L680.6857142857143 344.85714285714283z" fill="#ffb300"/>
+<path d="M850 352 L930 352" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M930 352 L920.0 358.0 L920.0 346.0z" fill="#ffb300"/>
+<path d="M585 475 L685 430" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M685 430 L677.7 440.5 L672.3 428.5z" fill="#3ddc97"/>
+<path d="M585 475 L592.3 464.5 L597.7 476.5z" fill="#3ddc97"/>
+<path d="M855 430 L930 485" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 485 L915.6 483.6666666666667 L924.4 471.6666666666667z" fill="#3ddc97"/>
+<path d="M855 430 L869.4 431.3333333333333 L860.6 443.3333333333333z" fill="#3ddc97"/>
+<path d="M585 475 L685 480" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M685 480 L674.7 485.5 L675.3 473.5z" fill="#3ddc97"/>
+<path d="M585 475 L595.3 469.5 L594.7 481.5z" fill="#3ddc97"/>
+<path d="M855 480 L930 485" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 485 L919.6 490.3333333333333 L920.4 478.3333333333333z" fill="#3ddc97"/>
+<path d="M855 480 L865.4 474.6666666666667 L864.6 486.6666666666667z" fill="#3ddc97"/>
+<path d="M585 475 L685 530" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M685 530 L671.7 530.5 L678.3 518.5z" fill="#3ddc97"/>
+<path d="M585 475 L598.3 474.5 L591.7 486.5z" fill="#3ddc97"/>
+<path d="M855 530 L930 485" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 485 L923.6 497.0 L916.4 485.0z" fill="#3ddc97"/>
+<path d="M855 530 L861.4 518.0 L868.6 530.0z" fill="#3ddc97"/>
+<path d="M585 430 L640 430 L640 382 L690 382" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M690 382 L680.0 388.0 L680.0 376.0z" fill="#3ddc97"/>
+<path d="M850 382 L893 382 L893 440 L930 440" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
 <path d="M930 440 L920.0 446.0 L920.0 434.0z" fill="#3ddc97"/>
-<text x="906" y="408" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#3ddc97" font-weight="400" text-anchor="start">OUT1/2</text>
 </svg>
