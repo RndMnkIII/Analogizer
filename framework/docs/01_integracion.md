@@ -41,8 +41,9 @@ Si tu core ya usa una PSRAM, deja en `modes` solo los caminos nativos (`rgbs`, `
      200-203; cambia los que te choquen).
    - `data.json`: añade a `"data_slots"` el objeto de `data_slot.json`.
    - `core.json`: `"cartridge_adapter": 0` (con `-1` el puerto queda sin alimentación).
-   - Opcional: añade `"analogizer"` a `platform_ids` para compartir `Assets/analogizer/common/analogizer.bin`
-     entre cores, como en el core de Ikari Warriors.
+   - `core.json`: añade `"analogizer"` como **segundo** elemento de `platform_ids`, por ejemplo
+     `["mi_plataforma", "analogizer"]`. El slot lo necesita para leer `Assets/analogizer/common/analogizer.bin`,
+     el fichero que escribe [Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox) y que comparten los cores.
 
 ## Puertos del módulo generado
 

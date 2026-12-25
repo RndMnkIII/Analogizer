@@ -83,6 +83,10 @@ Puerto de cartuchos: en `core.json` hay que poner `"cartridge_adapter": 0`. El m
 | B[0], BLANKn, G[5:0] | `cart_tran_bank2` |
 | SNAC OUT2, OUT1, reloj de vídeo, B[5:1] | `cart_tran_bank1` |
 
+![Puerto de cartuchos con Analogizer](../framework/docs/img/cartridge-port-es.svg)
+
+![SNAC](../framework/docs/img/snac-lines-es.svg)
+
 La dirección se cambia por banco entero, no por patilla.
 
 Los ajustes se leen de `analogizer.bin` (4 bytes, little endian) en la dirección `0xF7000000` del bridge:
@@ -96,5 +100,9 @@ Los ajustes se leen de `analogizer.bin` (4 bytes, little endian) en la direcció
 | 14 | Apagar la pantalla de la Pocket |
 | 15 | OSD del core en Analogizer (el framework no lo dibuja) |
 | 18:16 | Región (el framework no la usa) |
+
+El fichero se crea desde la Pocket con [Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox):
+
+![Analogizer Toolbox escribe analogizer.bin y el core lo lee al arrancar](../framework/docs/img/toolbox-flow-es.svg)
 
 Los cores publicados antes de este framework conservan sus propios menús y ajustes.

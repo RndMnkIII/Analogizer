@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img">
+<title>SNAC: qué línea usa cada familia de mandos</title>
+<rect width="1200" height="620" fill="#0a0d12"/>
+<text x="30" y="46" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="27" fill="#e8edf4" font-weight="700" text-anchor="start">SNAC: qué línea usa cada familia de mandos</text>
+<text x="30" y="73" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#8d99ab" font-weight="400" text-anchor="start">→ sale de la Pocket · ← entra en la Pocket · ↔ bidireccional (colector abierto)</text>
+<rect x="190" y="95" width="158" height="58" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="269" y="119" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="middle">DB15 · NES · SNES</text>
+<text x="269" y="140" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">interruptor A</text>
+<rect x="355" y="95" width="158" height="58" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="434" y="119" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="middle">PC Engine</text>
+<text x="434" y="140" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">interruptor A</text>
+<rect x="520" y="95" width="158" height="58" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="599" y="119" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="middle">PSX · GunCon</text>
+<text x="599" y="140" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#ffb300" font-weight="700" text-anchor="middle">interruptor B</text>
+<rect x="685" y="95" width="158" height="58" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="764" y="119" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="middle">N64</text>
+<text x="764" y="140" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">interruptor A</text>
+<rect x="850" y="95" width="158" height="58" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="929" y="119" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="middle">Master System</text>
+<text x="929" y="140" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">interruptor A</text>
+<rect x="1015" y="95" width="158" height="58" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="1094" y="119" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="middle">PS/2 tecl.+ratón</text>
+<text x="1094" y="140" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">interruptor A</text>
+<text x="30" y="189" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="start">bank1[6] OUT1</text>
+<rect x="190" y="163" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="269" y="189" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#ffb300" font-weight="700" text-anchor="middle">→ CLK</text>
+<rect x="355" y="163" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="434" y="189" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#ffb300" font-weight="700" text-anchor="middle">→ CLR</text>
+<rect x="520" y="163" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="599" y="189" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#ffb300" font-weight="700" text-anchor="middle">→ ATT1</text>
+<rect x="685" y="163" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="850" y="163" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="929" y="189" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← Arriba</text>
+<rect x="1015" y="163" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<text x="30" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="start">bank1[7] OUT2</text>
+<rect x="190" y="210" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="269" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#ffb300" font-weight="700" text-anchor="middle">→ LAT</text>
+<rect x="355" y="210" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="434" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#ffb300" font-weight="700" text-anchor="middle">→ SEL</text>
+<rect x="520" y="210" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="599" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#ffb300" font-weight="700" text-anchor="middle">→ ATT2</text>
+<rect x="685" y="210" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="850" y="210" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="929" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← Abajo</text>
+<rect x="1015" y="210" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<text x="30" y="283" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="start">pin30</text>
+<rect x="190" y="257" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="269" y="283" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#ffb300" font-weight="700" text-anchor="middle">→ CLK2</text>
+<rect x="355" y="257" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="520" y="257" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="599" y="283" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#ffb300" font-weight="700" text-anchor="middle">→ CLK</text>
+<rect x="685" y="257" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="764" y="283" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#3ddc97" font-weight="700" text-anchor="middle">↔ P1</text>
+<rect x="850" y="257" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="929" y="283" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← Izq.</text>
+<rect x="1015" y="257" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="1094" y="283" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← KCLK</text>
+<text x="30" y="330" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="start">pin31</text>
+<rect x="190" y="304" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="269" y="330" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← DAT1/D3 ¹</text>
+<rect x="355" y="304" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="434" y="330" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← D1</text>
+<rect x="520" y="304" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="599" y="330" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#ffb300" font-weight="700" text-anchor="middle">→ CMD</text>
+<rect x="685" y="304" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="764" y="330" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#3ddc97" font-weight="700" text-anchor="middle">↔ P2</text>
+<rect x="850" y="304" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="929" y="330" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← TL</text>
+<rect x="1015" y="304" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="1094" y="330" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#3ddc97" font-weight="700" text-anchor="middle">↔ MCLK</text>
+<text x="30" y="377" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="start">bank0[4]</text>
+<rect x="190" y="351" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="269" y="377" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← DAT1</text>
+<rect x="355" y="351" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="434" y="377" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← D2</text>
+<rect x="520" y="351" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="685" y="351" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="764" y="377" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#3ddc97" font-weight="700" text-anchor="middle">↔ P3</text>
+<rect x="850" y="351" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="1015" y="351" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<text x="30" y="424" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="start">bank0[5]</text>
+<rect x="190" y="398" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="269" y="424" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← DAT2</text>
+<rect x="355" y="398" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="434" y="424" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← D3</text>
+<rect x="520" y="398" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="685" y="398" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="850" y="398" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="929" y="424" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← TR</text>
+<rect x="1015" y="398" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="1094" y="424" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#3ddc97" font-weight="700" text-anchor="middle">↔ MDAT</text>
+<text x="30" y="471" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="start">bank0[6]</text>
+<rect x="190" y="445" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="355" y="445" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="520" y="445" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="599" y="471" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← ACK</text>
+<rect x="685" y="445" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<rect x="850" y="445" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="929" y="471" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← Der.</text>
+<rect x="1015" y="445" width="158" height="40" rx="6" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
+<text x="30" y="518" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="start">bank0[7]</text>
+<rect x="190" y="492" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="269" y="518" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← D4 ²</text>
+<rect x="355" y="492" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="434" y="518" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← D0</text>
+<rect x="520" y="492" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="599" y="518" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← DAT</text>
+<rect x="685" y="492" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="764" y="518" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#3ddc97" font-weight="700" text-anchor="middle">↔ P4</text>
+<rect x="850" y="492" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="929" y="518" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← TH</text>
+<rect x="1015" y="492" width="158" height="40" rx="6" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="1094" y="518" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" fill="#2f6bff" font-weight="700" text-anchor="middle">← KDAT</text>
+<text x="30" y="564" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" fill="#8d99ab" font-weight="400" text-anchor="start">¹ DAT1 alternativo en DB15; D3 de la Zapper en NES.   ² D4 de la Zapper.   N64: una línea por mando (P1-P4).</text>
+<text x="30" y="586" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" fill="#8d99ab" font-weight="400" text-anchor="start">PS/2 con un mando NES/SNES/DB15: CLK y LAT por OUT1/OUT2, dato por bank0[4], sin CLK2.</text>
+<text x="30" y="608" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12.5" fill="#ffb300" font-weight="400" text-anchor="start">Desconecta los mandos antes de cambiar de tipo SNAC.</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img">
+<title>Pocket cartridge port with Analogizer</title>
+<rect width="1200" height="620" fill="#0a0d12"/>
+<text x="30" y="46" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="27" fill="#e8edf4" font-weight="700" text-anchor="start">Pocket cartridge port with Analogizer</text>
+<text x="30" y="73" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#8d99ab" font-weight="400" text-anchor="start">Direction is set per whole bank; pin30 and pin31 are individual.</text>
+<text x="300" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">[7]</text>
+<text x="390" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">[6]</text>
+<text x="480" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">[5]</text>
+<text x="570" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">[4]</text>
+<text x="660" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">[3]</text>
+<text x="750" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">[2]</text>
+<text x="840" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">[1]</text>
+<text x="930" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">[0]</text>
+<text x="30" y="149" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf4" font-weight="700" text-anchor="start">cart_tran_bank3</text>
+<text x="30" y="168" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="start">output</text>
+<rect x="259" y="125" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="300" y="158" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">R5</text>
+<rect x="349" y="125" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="390" y="158" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">R4</text>
+<rect x="439" y="125" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="480" y="158" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">R3</text>
+<rect x="529" y="125" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="570" y="158" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">R2</text>
+<rect x="619" y="125" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="660" y="158" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">R1</text>
+<rect x="709" y="125" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="750" y="158" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">R0</text>
+<rect x="799" y="125" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="840" y="158" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">HS</text>
+<rect x="889" y="125" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="930" y="158" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">VS</text>
+<text x="30" y="227" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf4" font-weight="700" text-anchor="start">cart_tran_bank2</text>
+<text x="30" y="246" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="start">output</text>
+<rect x="259" y="203" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="300" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">B0</text>
+<rect x="349" y="203" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="390" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">BLANKn</text>
+<rect x="439" y="203" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="480" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">G5</text>
+<rect x="529" y="203" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="570" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">G4</text>
+<rect x="619" y="203" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="660" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">G3</text>
+<rect x="709" y="203" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="750" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">G2</text>
+<rect x="799" y="203" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="840" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">G1</text>
+<rect x="889" y="203" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="930" y="236" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">G0</text>
+<text x="30" y="305" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf4" font-weight="700" text-anchor="start">cart_tran_bank1</text>
+<text x="30" y="324" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="start">output *</text>
+<rect x="259" y="281" width="82" height="54" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="300" y="314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">OUT2</text>
+<rect x="349" y="281" width="82" height="54" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="390" y="314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">OUT1</text>
+<rect x="439" y="281" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="480" y="314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">CLK</text>
+<rect x="529" y="281" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="570" y="314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">B5</text>
+<rect x="619" y="281" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="660" y="314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">B4</text>
+<rect x="709" y="281" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="750" y="314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">B3</text>
+<rect x="799" y="281" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="840" y="314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">B2</text>
+<rect x="889" y="281" width="82" height="54" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="930" y="314" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">B1</text>
+<text x="30" y="383" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf4" font-weight="700" text-anchor="start">cart_tran_bank0</text>
+<text x="30" y="402" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="start">input / output</text>
+<rect x="259" y="359" width="82" height="54" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="300" y="392" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">IO7</text>
+<rect x="349" y="359" width="82" height="54" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="390" y="392" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">IO6</text>
+<rect x="439" y="359" width="82" height="54" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="480" y="392" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">IO5</text>
+<rect x="529" y="359" width="82" height="54" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="570" y="392" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">IO4</text>
+<text x="30" y="466" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf4" font-weight="700" text-anchor="start">cart_tran_pin30</text>
+<rect x="259" y="437" width="172" height="46" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="345" y="466" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#3ddc97" font-weight="700" text-anchor="middle">input / output</text>
+<text x="30" y="532" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e8edf4" font-weight="700" text-anchor="start">cart_tran_pin31</text>
+<rect x="259" y="503" width="172" height="46" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="345" y="532" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#3ddc97" font-weight="700" text-anchor="middle">input / output</text>
+<rect x="480" y="437" width="690" height="112" rx="9" fill="#121820" stroke="#ff6b6b" stroke-width="1.5"/>
+<text x="500" y="464" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ff6b6b" font-weight="700" text-anchor="start">* bank1 is shared</text>
+<text x="500" y="489" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">It carries video (clock and blue) and two SNAC lines in one bank.</text>
+<text x="500" y="510" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">With Master System, Up and Down come in on OUT1/OUT2: the bank is released</text>
+<text x="500" y="531" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">as input for a few cycles in each horizontal blanking (simulated only).</text>
+<text x="30" y="594" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#ffb300" font-weight="400" text-anchor="start">Amber: video · Green: SNAC · core.json: &quot;cartridge_adapter&quot;: 0</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img">
+<title>Framework, puerto de cartuchos y adaptador</title>
+<rect width="1200" height="600" fill="#0a0d12"/>
+<text x="30" y="46" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="27" fill="#e8edf4" font-weight="700" text-anchor="start">Framework, puerto de cartuchos y adaptador</text>
+<text x="30" y="73" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#8d99ab" font-weight="400" text-anchor="start">Ámbar: vídeo. Verde: mandos. El módulo generado gobierna todo el puerto.</text>
+<rect x="30" y="230" width="150" height="180" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="105.0" y="298.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">Tu juego</text>
+<text x="105.0" y="317.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">RGB, HS, VS</text>
+<text x="105.0" y="334.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">blanking, ce_pix</text>
+<text x="105.0" y="351.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">jugadores</text>
+<rect x="230" y="100" width="380" height="470" rx="9" fill="#121820" stroke="#2f6bff" stroke-width="1.5"/>
+<text x="420" y="126" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="15" fill="#2f6bff" font-weight="700" text-anchor="middle">framework  ·  anlg_top</text>
+<rect x="255" y="145" width="330" height="62" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="420.0" y="172.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">anlg_config</text>
+<text x="420.0" y="191.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">analogizer.bin + menú del core</text>
+<rect x="255" y="240" width="330" height="130" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="420.0" y="274.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">Vídeo</text>
+<text x="420.0" y="293.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">mode_select · timing</text>
+<text x="420.0" y="310.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">framebuffer (PSRAM): 480i, 480p, VGA, giro</text>
+<text x="420.0" y="327.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">video_out: RGBS, RGsB, YPbPr, Y/C,</text>
+<text x="420.0" y="344.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">scandoubler</text>
+<rect x="255" y="420" width="330" height="110" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="420.0" y="462.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">SNAC  ·  anlg_snac</text>
+<text x="420.0" y="481.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">DB15, NES, SNES, PC Engine, SMS,</text>
+<text x="420.0" y="498.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">PSX, N64, PS/2, GunCon</text>
+<rect x="670" y="100" width="200" height="470" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="770" y="126" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">Puerto de cartuchos</text>
+<rect x="685" y="220" width="170" height="40" rx="6" fill="#0a0d12" stroke="#ffb300" stroke-width="1.5"/>
+<text x="697" y="238" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffb300" font-weight="700" text-anchor="start">bank3</text>
+<text x="697" y="253" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">R[5:0] HS VS</text>
+<rect x="685" y="270" width="170" height="40" rx="6" fill="#0a0d12" stroke="#ffb300" stroke-width="1.5"/>
+<text x="697" y="288" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffb300" font-weight="700" text-anchor="start">bank2</text>
+<text x="697" y="303" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">B0 BLANK G[5:0]</text>
+<rect x="685" y="320" width="170" height="40" rx="6" fill="#0a0d12" stroke="#ffb300" stroke-width="1.5"/>
+<text x="697" y="338" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffb300" font-weight="700" text-anchor="start">bank1</text>
+<text x="697" y="353" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">CLK B[5:1] + OUT1/2</text>
+<rect x="685" y="400" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="418" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">bank0</text>
+<text x="697" y="433" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">[7:4]  in / out</text>
+<rect x="685" y="450" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="468" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">pin30</text>
+<text x="697" y="483" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">in / out</text>
+<rect x="685" y="500" width="170" height="40" rx="6" fill="#0a0d12" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="697" y="518" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="start">pin31</text>
+<text x="697" y="533" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="start">in / out</text>
+<rect x="930" y="230" width="240" height="150" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="1050.0" y="283.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">DAC de vídeo</text>
+<text x="1050.0" y="302.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">en el adaptador Analogizer</text>
+<text x="1050.0" y="319.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">VGA: CRT / monitor</text>
+<text x="1050.0" y="336.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">Y/C con adaptador externo</text>
+<rect x="930" y="420" width="240" height="120" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="1050.0" y="467.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">Puerto SNAC</text>
+<text x="1050.0" y="486.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">interruptor A/B</text>
+<text x="1050.0" y="503.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">mandos, pistolas, teclado</text>
+<path d="M180 300 L255 300" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M255 300 L245.0 306.0 L245.0 294.0z" fill="#ffb300"/>
+<path d="M255 465 L105 465 L105 410" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M105 410 L111.0 420.0 L99.0 420.0z" fill="#3ddc97"/>
+<path d="M420 207 L420 240" stroke="#2f6bff" stroke-width="2.5" fill="none"/>
+<path d="M420 240 L414.0 230.0 L426.0 230.0z" fill="#2f6bff"/>
+<path d="M585 176 L610 176 L610 400 L560 400 L560 420" stroke="#2f6bff" stroke-width="2.5" fill="none"/>
+<path d="M560 420 L554.0 410.0 L566.0 410.0z" fill="#2f6bff"/>
+<path d="M585 260 L685 240" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M685 240 L676.2 248.0 L673.8 236.0z" fill="#ffb300"/>
+<path d="M855 240 L930 260" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M930 260 L918.4 263.3333333333333 L921.6 251.33333333333331z" fill="#ffb300"/>
+<path d="M585 290 L685 290" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M685 290 L675.0 296.0 L675.0 284.0z" fill="#ffb300"/>
+<path d="M855 290 L930 290" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M930 290 L920.0 296.0 L920.0 284.0z" fill="#ffb300"/>
+<path d="M585 340 L685 340" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M685 340 L675.0 346.0 L675.0 334.0z" fill="#ffb300"/>
+<path d="M855 340 L930 340" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M930 340 L920.0 346.0 L920.0 334.0z" fill="#ffb300"/>
+<path d="M585 475 L685 420" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M685 420 L678.3 431.5 L671.7 419.5z" fill="#3ddc97"/>
+<path d="M585 475 L591.7 463.5 L598.3 475.5z" fill="#3ddc97"/>
+<path d="M855 420 L930 480" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 480 L915.2 478.0 L924.8 466.0z" fill="#3ddc97"/>
+<path d="M855 420 L869.8 422.0 L860.2 434.0z" fill="#3ddc97"/>
+<path d="M585 475 L685 470" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M685 470 L675.3 476.5 L674.7 464.5z" fill="#3ddc97"/>
+<path d="M585 475 L594.7 468.5 L595.3 480.5z" fill="#3ddc97"/>
+<path d="M855 470 L930 480" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 480 L919.2 484.6666666666667 L920.8 472.6666666666667z" fill="#3ddc97"/>
+<path d="M855 470 L865.8 465.3333333333333 L864.2 477.3333333333333z" fill="#3ddc97"/>
+<path d="M585 475 L685 520" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M685 520 L672.3 521.5 L677.7 509.5z" fill="#3ddc97"/>
+<path d="M585 475 L597.7 473.5 L592.3 485.5z" fill="#3ddc97"/>
+<path d="M855 520 L930 480" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 480 L923.2 491.3333333333333 L916.8 479.3333333333333z" fill="#3ddc97"/>
+<path d="M855 520 L861.8 508.66666666666663 L868.2 520.6666666666666z" fill="#3ddc97"/>
+<path d="M855 355 L900 355 L900 440 L930 440" stroke="#3ddc97" stroke-width="2.5" fill="none"/>
+<path d="M930 440 L920.0 446.0 L920.0 434.0z" fill="#3ddc97"/>
+<text x="906" y="408" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#3ddc97" font-weight="400" text-anchor="start">OUT1/2</text>
+</svg>

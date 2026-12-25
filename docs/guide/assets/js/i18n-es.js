@@ -2,6 +2,7 @@
    To fix a translation, edit the value. To translate a new block, add its exact English text
    as a key (open the page in the browser and run AzI18n.missing() in the console to list them). */
 window.AzI18n && window.AzI18n.add({
+  "From the Toolbox to the core": "De la Toolbox al core",
   "Analogue Pocket · analog video · native controllers": "Analogue Pocket · vídeo analógico · mandos nativos",
   "Original controllers and light guns, on your CRT. No Dock needed.": "Mandos y pistolas originales, en tu CRT y sin Dock.",
   "Collage: a professional CRT monitor, an Analogue Pocket on a purple stand, a gamepad and the SNAC adapter, next to pixel-art drawings of the yellow Analogizer and the Analogue Pocket.": "Collage: un monitor CRT profesional, una Analogue Pocket en un soporte morado, un mando y el adaptador SNAC, junto a dibujos en pixel art del Analogizer amarillo y de la Analogue Pocket.",

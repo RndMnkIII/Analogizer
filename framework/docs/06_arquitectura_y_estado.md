@@ -21,6 +21,8 @@ Dominios de reloj: `clk_74a` (bridge, mandos), `clk` (juego, PSRAM, SNAC), `clk_
 Pines del DAC: `bank3 = {R[5:0], HS, VS}`, `bank2 = {B[0], BLANK_n, G[5:0]}`,
 `bank1 = {SNAC OUT2, OUT1, reloj, B[5:1]}`.
 
+![Señales del puerto de cartuchos](img/cartridge-port-es.svg)
+
 ## Verificación
 
 ```sh

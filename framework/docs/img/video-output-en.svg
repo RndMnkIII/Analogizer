@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img">
+<title>From the core to the screen: video output</title>
+<rect width="1200" height="620" fill="#0a0d12"/>
+<text x="30" y="46" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="27" fill="#e8edf4" font-weight="700" text-anchor="start">From the core to the screen: video output</text>
+<text x="30" y="73" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#8d99ab" font-weight="400" text-anchor="start">The output type comes from analogizer.bin; format and rotation from the core menu.</text>
+<rect x="30" y="250" width="140" height="100" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="100.0" y="287.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">Your core</text>
+<text x="100.0" y="306.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">RGB + sync</text>
+<text x="100.0" y="323.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">240p</text>
+<rect x="215" y="250" width="160" height="100" rx="9" fill="#121820" stroke="#2f6bff" stroke-width="1.5"/>
+<text x="295.0" y="296.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#2f6bff" font-weight="700" text-anchor="middle">mode_select</text>
+<text x="295.0" y="315.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">picks the path</text>
+<rect x="425" y="110" width="260" height="90" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="555.0" y="142.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">Native</text>
+<text x="555.0" y="161.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">240p, 15 kHz</text>
+<text x="555.0" y="178.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">RGBS · RGsB · YPbPr · Y/C</text>
+<rect x="425" y="255" width="260" height="90" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="555.0" y="287.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">Scandoubler</text>
+<text x="555.0" y="306.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">31 kHz, scanlines, HQ2x</text>
+<text x="555.0" y="323.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">no rotation</text>
+<rect x="425" y="400" width="260" height="120" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="555.0" y="438.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">Frame buffer (PSRAM)</text>
+<text x="555.0" y="457.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">480i (RGBS, RGsB, YPbPr, Y/C)</text>
+<text x="555.0" y="474.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">480p (YPbPr) · VGA 640x480</text>
+<text x="555.0" y="491.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">rotate 90° CW / CCW</text>
+<rect x="740" y="250" width="150" height="100" rx="9" fill="#121820" stroke="#2f6bff" stroke-width="1.5"/>
+<text x="815.0" y="287.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#2f6bff" font-weight="700" text-anchor="middle">video_out</text>
+<text x="815.0" y="306.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">encodes</text>
+<text x="815.0" y="323.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">6 bits per channel</text>
+<rect x="935" y="250" width="110" height="100" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
+<text x="990.0" y="287.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">DAC</text>
+<text x="990.0" y="306.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">bank3</text>
+<text x="990.0" y="323.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">bank2 + bank1</text>
+<rect x="1070" y="105" width="110" height="62" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="1125.0" y="141.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">RGBS</text>
+<text x="1125" y="184" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="middle">SCART / RGB CRT</text>
+<path d="M1045 300 L1055 300 L1055 136 L1070 136" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M1070 136 L1060.0 142.0 L1060.0 130.0z" fill="#ffb300"/>
+<rect x="1070" y="207" width="110" height="62" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="1125.0" y="243.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">RGsB · YPbPr</text>
+<text x="1125" y="286" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="middle">SOG switch ON</text>
+<path d="M1045 300 L1055 300 L1055 238 L1070 238" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M1070 238 L1060.0 244.0 L1060.0 232.0z" fill="#ffb300"/>
+<rect x="1070" y="309" width="110" height="62" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="1125.0" y="345.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">Y/C</text>
+<text x="1125" y="388" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="middle">active Y/C adapter</text>
+<path d="M1045 300 L1055 300 L1055 340 L1070 340" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M1070 340 L1060.0 346.0 L1060.0 334.0z" fill="#ffb300"/>
+<rect x="1070" y="411" width="110" height="62" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
+<text x="1125.0" y="447.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">SVGA</text>
+<text x="1125" y="490" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#8d99ab" font-weight="400" text-anchor="middle">VGA monitor, 31 kHz</text>
+<path d="M1045 300 L1055 300 L1055 442 L1070 442" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M1070 442 L1060.0 448.0 L1060.0 436.0z" fill="#ffb300"/>
+<path d="M170 300 L215 300" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M215 300 L205.0 306.0 L205.0 294.0z" fill="#ffb300"/>
+<path d="M375 300 L400 300 L400 155 L425 155" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M425 155 L415.0 161.0 L415.0 149.0z" fill="#ffb300"/>
+<path d="M685 155 L712 155 L712 300 L740 300" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M740 300 L730.0 306.0 L730.0 294.0z" fill="#ffb300"/>
+<path d="M375 300 L400 300 L400 300 L425 300" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M425 300 L415.0 306.0 L415.0 294.0z" fill="#ffb300"/>
+<path d="M685 300 L712 300 L712 300 L740 300" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M740 300 L730.0 306.0 L730.0 294.0z" fill="#ffb300"/>
+<path d="M375 300 L400 300 L400 460 L425 460" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M425 460 L415.0 466.0 L415.0 454.0z" fill="#ffb300"/>
+<path d="M685 460 L712 460 L712 300 L740 300" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M740 300 L730.0 306.0 L730.0 294.0z" fill="#ffb300"/>
+<path d="M890 300 L935 300" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+<path d="M935 300 L925.0 306.0 L925.0 294.0z" fill="#ffb300"/>
+<rect x="425" y="545" width="260" height="55" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
+<text x="555.0" y="568.5" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">HD profile (separate bitstream)</text>
+<text x="555.0" y="587.5" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">800x600 · 1024x768 · 720p</text>
+<path d="M555 520 L555 545" stroke="#8d99ab" stroke-width="2.5" fill="none"/>
+<path d="M555 545 L549.0 535.0 L561.0 535.0z" fill="#8d99ab"/>
+</svg>

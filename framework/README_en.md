@@ -2,6 +2,23 @@
 
 [Español](README.md)
 
+## At a glance
+
+![Framework, cartridge port and Analogizer adapter](docs/img/overview-en.svg)
+
+![Video output paths from the core to the screen](docs/img/video-output-en.svg)
+
+![Pocket cartridge port signals with Analogizer](docs/img/cartridge-port-en.svg)
+
+![Cartridge port line used by each SNAC controller family](docs/img/snac-lines-en.svg)
+
+## Configuration with Analogizer Toolbox
+
+[Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox) is the Pocket core where the user picks the video output and the SNAC controller.
+It saves `analogizer.bin`, and cores built with this framework read it at start-up.
+
+![Analogizer Toolbox writes analogizer.bin and the core reads it at start-up](docs/img/toolbox-flow-en.svg)
+
 Describe your game in a TOML file and the script generates the SystemVerilog module, the `.qip`, the `core_top`
 fragment and the APF JSON entries. It needs Python 3.11 or later.
 

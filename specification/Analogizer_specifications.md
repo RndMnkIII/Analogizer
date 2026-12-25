@@ -78,6 +78,10 @@ Cartridge port: set `"cartridge_adapter": 0` in `core.json`. The generated modul
 | B[0], BLANKn, G[5:0] | `cart_tran_bank2` |
 | SNAC OUT2, OUT1, video clock, B[5:1] | `cart_tran_bank1` |
 
+![Cartridge port with Analogizer](../framework/docs/img/cartridge-port-en.svg)
+
+![SNAC](../framework/docs/img/snac-lines-en.svg)
+
 Direction is set per bank, not per pin.
 
 Settings are read from `analogizer.bin` (4 bytes, little endian) at bridge address `0xF7000000`:
@@ -91,5 +95,9 @@ Settings are read from `analogizer.bin` (4 bytes, little endian) at bridge addre
 | 14 | Blank the Pocket screen |
 | 15 | Core OSD on Analogizer (not drawn by the framework) |
 | 18:16 | Region (not used by the framework) |
+
+The file is created on the Pocket with [Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox):
+
+![Analogizer Toolbox writes analogizer.bin and the core reads it at start-up](../framework/docs/img/toolbox-flow-en.svg)
 
 Cores published before this framework keep their own menus and settings.

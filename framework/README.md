@@ -2,6 +2,20 @@
 
 [English](README_en.md)
 
+## De un vistazo
+
+![Framework, puerto de cartuchos y adaptador Analogizer](docs/img/overview-es.svg)
+
+Más diagramas: [salida de vídeo](docs/img/video-output-es.svg) · [puerto de cartuchos](docs/img/cartridge-port-es.svg) ·
+[líneas SNAC](docs/img/snac-lines-es.svg)
+
+## Configuración con Analogizer Toolbox
+
+[Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox) es el core de la Pocket con el que el usuario elige salida de vídeo y mando SNAC.
+Guarda `analogizer.bin`, y los cores hechos con este framework lo leen al arrancar.
+
+![Analogizer Toolbox escribe analogizer.bin y el core lo lee al arrancar](docs/img/toolbox-flow-es.svg)
+
 Parte de la implementación del core Ikari Warriors para Pocket. Describes tu juego en un fichero TOML y el
 script genera el módulo SystemVerilog, el `.qip`, el fragmento de `core_top` y los JSON de APF.
 

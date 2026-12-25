@@ -1,5 +1,7 @@
 # Señales de vídeo: lo necesario para entender las opciones
 
+![Caminos de la salida de vídeo](img/video-output-es.svg)
+
 ## Color y sincronismo
 
 Un CRT dibuja línea a línea, de izquierda a derecha y de arriba abajo. Necesita saber dónde empieza cada

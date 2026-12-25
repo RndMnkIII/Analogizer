@@ -62,6 +62,10 @@ Solo se sintetiza lo que pides: quitar mandos y modos ahorra lógica y memoria.
 
 ## analogizer.bin
 
+La forma recomendada de crearlo es [Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox), desde la propia Pocket.
+
+![Analogizer Toolbox escribe analogizer.bin y el core lo lee al arrancar](img/toolbox-flow-es.svg)
+
 4 bytes en little endian en `0xF7000000` (slot 10). Es el formato del Analogizer Configurator y de
 Analogizer Toolbox.
 
@@ -80,6 +84,11 @@ Se puede crear sin el Configurator:
 ```sh
 python3 tools/make_analogizer_bin.py --video yc-ntsc --snac snes --assign 2 -o analogizer.bin
 ```
+
+Con `honor_enable = false` (valor por defecto) el bit 5 no se mira. Si en la Toolbox se desactiva Analogizer,
+el fichero queda a cero y el core sale en RGBS sin mando SNAC.
+
+La Toolbox ofrece también la opción JVS, que el framework no soporta.
 
 ## Menú del core
 

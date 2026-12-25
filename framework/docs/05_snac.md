@@ -1,5 +1,7 @@
 # Mandos SNAC
 
+![Línea del puerto que usa cada familia de mandos](img/snac-lines-es.svg)
+
 **Desconecta los mandos antes de cambiar de tipo SNAC** y coloca el interruptor A/B antes de enchufar.
 
 | Código | Mando | Jugadores | A/B | `devices` |
