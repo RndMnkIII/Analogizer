@@ -10,4 +10,15 @@
 
 [Tienda Online/Online Store](https://www.analogizer-fpga.com)
 
+------
 
+## Para desarrolladores de cores / For core developers
+
+**Framework modular de Analogizer** para openFPGA: mandos SNAC y vídeo analógico (con giro), configurado con un fichero TOML.
+Simulado con Verilator; todavía **no compilado en Quartus ni probado en hardware**.
+
+**Modular Analogizer framework** for openFPGA: SNAC controllers and analog video (with rotation), configured with a TOML file.
+Simulated with Verilator; **not yet built in Quartus or tested on hardware**.
+
+- [Documentación (ES)](framework/README.md) · [Overview (EN)](framework/README_en.md)
+- Licencia / License: [GPL-3.0-or-later](framework/LICENSE) (`framework/`). Ver / see [docs](framework/docs/07_licencias_y_fuentes.md).

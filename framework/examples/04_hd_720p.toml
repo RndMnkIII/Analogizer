@@ -1,0 +1,19 @@
+# Ejemplo 4: perfil HD (bitstream aparte). Necesita un segundo reloj de PLL.
+[core]
+name = "hd720"
+sys_clock_hz = 53_600_000
+video_clock_hz = 74_250_000
+
+[game]
+width = 320
+height = 224
+pixel_clock_hz = 6_700_000
+refresh_hz = 59.94
+
+[video]
+modes = []
+hd = "720p"             # o "800x600" (40 MHz) / "1024x768" (65 MHz)
+rotation = true
+
+[snac]
+devices = ["db15", "snes", "psx"]

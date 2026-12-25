@@ -1,0 +1,16 @@
+# Ejemplo 1: lo minimo. RGBS/RGsB a 240p y mandos DB15/NES/SNES.
+[core]
+name = "minimo"
+sys_clock_hz = 48_000_000
+
+[game]
+width = 256
+height = 224
+pixel_clock_hz = 6_000_000
+refresh_hz = 59.94
+
+[video]
+modes = ["rgbs", "rgsb"]
+
+[snac]
+devices = ["db15", "nes", "snes"]

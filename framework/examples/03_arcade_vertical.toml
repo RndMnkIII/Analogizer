@@ -1,0 +1,19 @@
+# Ejemplo 3: arcade con monitor vertical (tipo Ikari Warriors): giro y 480i/480p/VGA.
+[core]
+name = "arcade_vertical"
+sys_clock_hz = 52_263_896
+
+[game]
+width = 288
+height = 216
+pixel_clock_hz = 6_532_987
+refresh_hz = 59.94
+aspect = "4:3"          # aspecto del raster tal cual sale de la placa
+
+[video]
+modes = ["rgbs", "rgsb", "ypbpr", "yc", "scandoubler", "480i", "480p", "vga"]
+rotation = true
+
+[snac]
+devices = ["db15", "nes", "snes", "psx", "guncon", "n64", "ps2"]
+n64_players = 2
