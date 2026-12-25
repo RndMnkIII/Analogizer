@@ -72,7 +72,7 @@
 <text x="1000" y="304" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">APF copies the file to the core</text>
 <path d="M1000 316 v10 m-5 -5 l5 6 5 -6" stroke="#3ddc97" stroke-width="2" fill="none"/>
 <rect x="848" y="332" width="304" height="50" rx="8" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>
-<text x="1000" y="353" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="middle">anlg_config</text>
+<text x="1000" y="353" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3ddc97" font-weight="700" text-anchor="middle">analogizer_config</text>
 <text x="1000" y="372" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">splits the fields</text>
 <path d="M1000 384 v10 m-5 -5 l5 6 5 -6" stroke="#3ddc97" stroke-width="2" fill="none"/>
 <rect x="848" y="400" width="304" height="50" rx="8" fill="#0a0d12" stroke="#243040" stroke-width="1.5"/>

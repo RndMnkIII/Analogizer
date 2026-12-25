@@ -5,12 +5,12 @@
 ## Structure
 
 ```
-rtl/anlg_top.sv               ties everything together (EN_* parameters)
+rtl/analogizer_top.sv               ties everything together (EN_* parameters)
 rtl/config/                   analogizer.bin over the bridge
-rtl/video/anlg_mode_select    picks native / scandoubler / frame buffer
-rtl/video/anlg_framebuffer    dual PSRAM, rotation, 4 cached rows in M10K
-rtl/video/anlg_timing         output raster locked to the game
-rtl/video/anlg_video_out      RGBS, RGsB, YPbPr, Y/C, scandoubler and DAC
+rtl/video/analogizer_mode_select    picks native / scandoubler / frame buffer
+rtl/video/analogizer_framebuffer    dual PSRAM, rotation, 4 cached rows in M10K
+rtl/video/analogizer_timing         output raster locked to the game
+rtl/video/analogizer_video_out      RGBS, RGsB, YPbPr, Y/C, scandoubler and DAC
 rtl/snac/                     controller hub, SMS and PSX multitap
 rtl/vendor/                   third-party modules and modules from earlier cores
 tools/                        generator, analogizer.bin maker and diagram scripts

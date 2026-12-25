@@ -16,7 +16,7 @@ module tb;
     reg  in30 = 1, in31 = 1;
     reg  de = 0;
 
-    anlg_snac #(.CLK_HZ(50_000_000), .EN_SNES(1'b1), .EN_SMS(1'b1), .EN_PSX_MTAP(1'b1)) dut (
+    analogizer_snac #(.CLK_HZ(50_000_000), .EN_SNES(1'b1), .EN_SMS(1'b1), .EN_PSX_MTAP(1'b1)) dut (
         .clk(clk), .rst(rst), .ena(ena), .cont_type(type_),
         .p1_key(p1), .p2_key(p2), .p3_key(p3), .p4_key(p4), .p5_key(p5),
         .p1_joy(j1), .p2_joy(j2), .p3_joy(j3), .p4_joy(j4), .has_sticks(sticks), .stick_is_n64(n64s),

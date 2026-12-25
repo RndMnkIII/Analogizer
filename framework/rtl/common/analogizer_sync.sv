@@ -4,7 +4,7 @@
 // registers (the .sdc false paths point at stage_1).
 `default_nettype none
 (* altera_attribute = "-name AUTO_SHIFT_REGISTER_RECOGNITION OFF" *)
-module anlg_sync #(parameter integer WIDTH = 1) (
+module analogizer_sync #(parameter integer WIDTH = 1) (
     input  wire             clk,
     input  wire [WIDTH-1:0] i,
     output reg  [WIDTH-1:0] o

@@ -1,4 +1,4 @@
-// Measures the sync anlg_timing generates in 480i (serration, half lines,
+// Measures the sync analogizer_timing generates in 480i (serration, half lines,
 // frequencies) and in 480p, with the table of example 03.
 `timescale 1ns/1ps
 module tb;
@@ -13,7 +13,7 @@ module tb;
     wire [12:0] hs_w, eq_w, broad_w;
     wire [11:0] de_x, de_w, img_x, img_w;
     wire [17:0] step_x, step_y;
-    anlg_modes m (.mode(mode), .rot(1'b1), .il(il), .vesa(vesa), .ticks(ticks), .div(div), .hs_w(hs_w),
+    analogizer_modes m (.mode(mode), .rot(1'b1), .il(il), .vesa(vesa), .ticks(ticks), .div(div), .hs_w(hs_w),
         .eq_w(eq_w), .broad_w(broad_w), .vs_first(vs_first), .vs_n(vs_n), .hs_pos(hs_pos), .vs_pos(vs_pos),
         .de_x(de_x), .de_w(de_w), .v_first0(v_first0), .v_first1(v_first1), .v_n(v_n), .img_x(img_x),
         .img_w(img_w), .img_y(img_y), .img_h(img_h), .step_x(step_x), .step_y(step_y));
@@ -27,7 +27,7 @@ module tb;
         fc <= fc == FLEN - 1 ? 0 : fc + 1;
     end
 
-    anlg_timing t (.clk(clk), .frame_start(frame_start), .il(il), .vesa(vesa), .ticks(ticks), .div(div),
+    analogizer_timing t (.clk(clk), .frame_start(frame_start), .il(il), .vesa(vesa), .ticks(ticks), .div(div),
         .hs_w(hs_w), .eq_w(eq_w), .broad_w(broad_w), .vs_first(vs_first), .vs_n(vs_n), .hs_pos(hs_pos),
         .vs_pos(vs_pos), .de_x(de_x), .de_w(de_w), .v_first0(v_first0), .v_first1(v_first1), .v_n(v_n),
         .field(field), .line_start(), .al(), .v_active(), .v_pre(), .de(), .px(), .px_end(), .hs(), .vs(), .cs(cs));

@@ -45,7 +45,7 @@ module tb;
     wire [12:0] hs_w, eq_w, broad_w;
     wire [11:0] de_x, de_w, img_x, img_w;
     wire [17:0] step_x, step_y;
-    anlg_modes m (.mode(mode), .rot(rot != 0), .il(il), .vesa(vesa), .ticks(ticks), .div(div), .hs_w(hs_w),
+    analogizer_modes m (.mode(mode), .rot(rot != 0), .il(il), .vesa(vesa), .ticks(ticks), .div(div), .hs_w(hs_w),
         .eq_w(eq_w), .broad_w(broad_w), .vs_first(vs_first), .vs_n(vs_n), .hs_pos(hs_pos), .vs_pos(vs_pos),
         .de_x(de_x), .de_w(de_w), .v_first0(v_first0), .v_first1(v_first1), .v_n(v_n), .img_x(img_x),
         .img_w(img_w), .img_y(img_y), .img_h(img_h), .step_x(step_x), .step_y(step_y));
@@ -55,7 +55,7 @@ module tb;
     wire [21:16] a0, a1;
     wire [15:0] dq0, dq1;
     wire adv0, ce0, oe0, we0, adv1, ce1, oe1, we1;
-    anlg_framebuffer #(.SRC_W(SRC_W), .SRC_H(SRC_H), .PSRAM_LAT(LAT)) dut (
+    analogizer_framebuffer #(.SRC_W(SRC_W), .SRC_H(SRC_H), .PSRAM_LAT(LAT)) dut (
         .clk(clk), .clk_vo(clk_vo), .enable(1'b1), .mode(mode), .rot(rot), .ce_pix(ce_pix), .rgb(rgb),
         .hb(hb), .vb(vb), .il(il), .vesa(vesa), .ticks(ticks), .div(div), .hs_w(hs_w), .eq_w(eq_w),
         .broad_w(broad_w), .vs_first(vs_first), .vs_n(vs_n), .hs_pos(hs_pos), .vs_pos(vs_pos), .de_x(de_x),

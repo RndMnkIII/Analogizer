@@ -21,7 +21,7 @@ file and the script generates the SystemVerilog module, the `.qip`, the `core_to
 It needs Python 3.11 or later.
 
 ```sh
-python3 tools/anlg_gen.py examples/03_vertical_arcade.toml -o gen/my_core
+python3 tools/analogizer_gen.py examples/03_vertical_arcade.toml -o gen/my_core
 ```
 
 **Status:** simulated with Verilator; **not yet built in Quartus or tested on hardware**.

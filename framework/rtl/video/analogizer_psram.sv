@@ -3,7 +3,7 @@
 // From ikari_psram (@RndMnkIII), with the latency as a parameter:
 // LAT = ceil(75 ns * f_clk). Each access takes LAT + 3 cycles.
 `default_nettype none
-module anlg_psram #(parameter integer LAT = 4) (
+module analogizer_psram #(parameter integer LAT = 4) (
     input  wire         clk,
     input  wire         start,
     input  wire         write,

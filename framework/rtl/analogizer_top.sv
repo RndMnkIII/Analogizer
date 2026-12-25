@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Modular Analogizer for openFPGA (Analogue Pocket): single layer between the core
-// and the cartridge port. Do not instantiate it by hand: tools/anlg_gen.py generates
+// and the cartridge port. Do not instantiate it by hand: tools/analogizer_gen.py generates
 // the 'analogizer' module with the parameters and the core_top fragment.
 //
 // Domains: clk_74a (bridge and Pocket controllers), clk (core/game, PSRAM and
@@ -13,7 +13,7 @@
 //   +0C controller assignment (0 = the file's, 1..4 = modes 0..3)
 //   +10 SNAC type (0 = the file's; any other value overrides it)
 `default_nettype none
-module anlg_top #(
+module analogizer_top #(
     parameter integer CLK_HZ = 50_000_000,
     parameter [7:0] CONFIG_ADDR = 8'hF7,
     parameter HONOR_ENABLE = 1'b0,
@@ -112,7 +112,7 @@ module anlg_top #(
     wire       cfg_blank;
     wire       cfg_hit;
     wire [31:0] cfg_q;
-    anlg_config #(.CONFIG_ADDR(CONFIG_ADDR), .HONOR_ENABLE(HONOR_ENABLE)) u_cfg (
+    analogizer_config #(.CONFIG_ADDR(CONFIG_ADDR), .HONOR_ENABLE(HONOR_ENABLE)) u_cfg (
         .clk_74a(clk_74a), .bridge_endian_little(bridge_endian_little), .bridge_addr(bridge_addr),
         .bridge_rd(bridge_rd), .bridge_wr(bridge_wr), .bridge_wr_data(bridge_wr_data),
         .bridge_rd_hit(cfg_hit), .bridge_rd_data(cfg_q),
@@ -158,14 +158,14 @@ module anlg_top #(
     wire [1:0] fmt_s, rot_s;
     wire [2:0] assign_s;
     wire [4:0] snac_s;
-    anlg_sync #(.WIDTH(12)) u_ms (.clk(clk), .i({m_fmt, m_rot, m_assign, m_snac}), .o({fmt_s, rot_s, assign_s, snac_s}));
+    analogizer_sync #(.WIDTH(12)) u_ms (.clk(clk), .i({m_fmt, m_rot, m_assign, m_snac}), .o({fmt_s, rot_s, assign_s, snac_s}));
     wire [4:0] snac_type = snac_s != 5'd0 ? snac_s : cfg_snac;
     wire [3:0] assignment = assign_s != 3'd0 ? {1'b0, assign_s} - 4'd1 : cfg_assign;
 
     // ================================================================ reset
     wire rn_s, lk_s;
-    anlg_sync u_rs (.clk(clk), .i(reset_n), .o(rn_s));
-    anlg_sync u_ls (.clk(clk), .i(pll_locked), .o(lk_s));
+    analogizer_sync u_rs (.clk(clk), .i(reset_n), .o(rn_s));
+    analogizer_sync u_ls (.clk(clk), .i(pll_locked), .o(lk_s));
     reg rst = 1'b1;
     always @(posedge clk) rst <= ~rn_s | ~lk_s;
     wire io_off = rst | ~cfg_ena;             // cartridge port released
@@ -175,7 +175,7 @@ module anlg_top #(
 
     // ================================================================ video
     wire [1:0] path, mode, rot;
-    anlg_mode_select #(.EN_NATIVE(EN_NATIVE), .EN_DOUBLER(EN_DOUBLER), .EN_FB(EN_FB),
+    analogizer_mode_select #(.EN_NATIVE(EN_NATIVE), .EN_DOUBLER(EN_DOUBLER), .EN_FB(EN_FB),
                        .EN_ROTATE(EN_ROTATE), .EN_MODES(EN_MODES)) u_sel (
         .video_type(vtype), .fmt_menu(fmt_s), .rot_menu(rot_s), .path(path), .mode(mode), .rot(rot)
     );
@@ -189,14 +189,14 @@ module anlg_top #(
         wire [12:0] hs_w, eq_w, broad_w;
         wire [11:0] de_x, de_w, img_x, img_w;
         wire [17:0] step_x, step_y;
-        anlg_modes u_modes (
+        analogizer_modes u_modes (
             .mode(mode), .rot(rot != 2'd0), .il(il), .vesa(vesa), .ticks(ticks), .div(div),
             .hs_w(hs_w), .eq_w(eq_w), .broad_w(broad_w), .vs_first(vs_first), .vs_n(vs_n),
             .hs_pos(hs_pos), .vs_pos(vs_pos), .de_x(de_x), .de_w(de_w),
             .v_first0(v_first0), .v_first1(v_first1), .v_n(v_n),
             .img_x(img_x), .img_w(img_w), .img_y(img_y), .img_h(img_h), .step_x(step_x), .step_y(step_y)
         );
-        anlg_framebuffer #(.SRC_W(SRC_W), .SRC_H(SRC_H), .PSRAM_LAT(PSRAM_LAT)) u_fb (
+        analogizer_framebuffer #(.SRC_W(SRC_W), .SRC_H(SRC_H), .PSRAM_LAT(PSRAM_LAT)) u_fb (
             .clk(clk), .clk_vo(clk_vo), .enable(path == 2'd2 && !rst), .mode(mode), .rot(rot),
             .ce_pix(ce_pix), .rgb({r, g, b}), .hb(hblank), .vb(vblank),
             .il(il), .vesa(vesa), .ticks(ticks), .div(div), .hs_w(hs_w), .eq_w(eq_w), .broad_w(broad_w),
@@ -217,17 +217,17 @@ module anlg_top #(
         assign cram1_a = 6'd0; assign cram1_dq = {16{1'bz}};
         assign {cram1_adv_n, cram1_ce_n, cram1_oe_n, cram1_we_n} = 4'hF;
     end endgenerate
-    anlg_sync u_fbs (.clk(clk), .i(fb_on), .o(fb_active));
+    analogizer_sync u_fbs (.clk(clk), .i(fb_on), .o(fb_active));
 
     wire [3:0] vtype_vo;
     wire [1:0] path_vo;
-    anlg_sync #(.WIDTH(6)) u_vs (.clk(clk_vo), .i({vtype, path}), .o({vtype_vo, path_vo}));
+    analogizer_sync #(.WIDTH(6)) u_vs (.clk(clk_vo), .i({vtype, path}), .o({vtype_vo, path_vo}));
     // native until the frame buffer holds a complete frame
     wire [1:0] path_eff = (path_vo == 2'd2 && !fb_on) ? (EN_DOUBLER && vtype_vo >= 4'd5 ? 2'd1 : 2'd0) : path_vo;
 
     wire [5:0] dac_r, dac_g, dac_b;
     wire       dac_hs, dac_vs, dac_blank_n, dac_de;
-    anlg_video_out #(
+    analogizer_video_out #(
         .LINE_LENGTH(LINE_LENGTH), .EN_NATIVE(EN_NATIVE), .EN_DOUBLER(EN_DOUBLER),
         .EN_YPBPR(EN_YPBPR), .EN_YC(EN_YC), .NTSC_PHASE_INC(NTSC_PHASE_INC),
         .PAL_PHASE_INC(PAL_PHASE_INC), .COLORBURST_RANGE(COLORBURST_RANGE)
@@ -250,7 +250,7 @@ module anlg_top #(
     wire [7:4]  bk0_out;
     wire [7:6]  bk1_out;
 
-    anlg_snac #(
+    analogizer_snac #(
         .CLK_HZ(CLK_HZ), .EN_DB15(EN_DB15), .EN_NES(EN_NES), .EN_SNES(EN_SNES), .EN_PCE(EN_PCE),
         .EN_PCE_MTAP(EN_PCE_MTAP), .EN_SMS(EN_SMS), .EN_PSX(EN_PSX), .EN_PSX_MTAP(EN_PSX_MTAP),
         .EN_GUNCON(EN_GUNCON), .EN_N64(EN_N64), .EN_PS2(EN_PS2), .N64_PADS(N64_PADS),
@@ -295,9 +295,9 @@ module anlg_top #(
     wire [31:0] j1s, j2s, j3s, j4s;
     wire [3:0]  as_s;
     wire        en_s, st_s, n64_s;
-    anlg_sync #(.WIDTH(80)) u_k (.clk(clk_74a), .i({k1, k2, k3, k4, k5}), .o({k1s, k2s, k3s, k4s, k5s}));
-    anlg_sync #(.WIDTH(128)) u_j (.clk(clk_74a), .i({j1, j2, j3, j4}), .o({j1s, j2s, j3s, j4s}));
-    anlg_sync #(.WIDTH(7)) u_c (.clk(clk_74a), .i({assignment, cfg_ena && snac_type != 5'd0 && snac_type != 5'h0F,
+    analogizer_sync #(.WIDTH(80)) u_k (.clk(clk_74a), .i({k1, k2, k3, k4, k5}), .o({k1s, k2s, k3s, k4s, k5s}));
+    analogizer_sync #(.WIDTH(128)) u_j (.clk(clk_74a), .i({j1, j2, j3, j4}), .o({j1s, j2s, j3s, j4s}));
+    analogizer_sync #(.WIDTH(7)) u_c (.clk(clk_74a), .i({assignment, cfg_ena && snac_type != 5'd0 && snac_type != 5'h0F,
                                                    has_sticks, is_n64}), .o({as_s, en_s, st_s, n64_s}));
 
     // the N64 stick only travels about +-80: x1.625 with saturation

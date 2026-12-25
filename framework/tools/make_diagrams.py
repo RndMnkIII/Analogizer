@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Framework diagrams (SVG, EN and ES): overview, video, cartridge port and SNAC.
 
-Pin assignment taken from rtl/anlg_top.sv, rtl/snac/anlg_snac.sv and rtl/snac/snac_sms.sv.
+Pin assignment taken from rtl/analogizer_top.sv, rtl/snac/analogizer_snac.sv and rtl/snac/snac_sms.sv.
 """
 from html import escape
 from pathlib import Path
@@ -57,12 +57,12 @@ def overview(L):
               "Amber: video. Green: controllers. The generated module drives the whole port."))
     s.card(30, 230, 150, 180, L("Tu juego", "Your game"), ["RGB, HS, VS", "blanking, ce_pix", L("jugadores", "players")])
     s.box(230, 100, 380, 470, BLUE)
-    s.txt(420, 126, "framework  ·  anlg_top", 15, BLUE, True, anchor="middle")
-    s.card(255, 145, 330, 62, "anlg_config", [L("analogizer.bin + menú del core", "analogizer.bin + core menu")])
+    s.txt(420, 126, "framework  ·  analogizer_top", 15, BLUE, True, anchor="middle")
+    s.card(255, 145, 330, 62, "analogizer_config", [L("analogizer.bin + menú del core", "analogizer.bin + core menu")])
     s.card(255, 240, 330, 130, L("Vídeo", "Video"),
            ["mode_select · timing", L("framebuffer (PSRAM): 480i, 480p, VGA, giro", "framebuffer (PSRAM): 480i, 480p, VGA, rotation"),
             "video_out: RGBS, RGsB, YPbPr, Y/C,", "scandoubler"], AMBER)
-    s.card(255, 420, 330, 110, "SNAC  ·  anlg_snac", ["DB15, NES, SNES, PC Engine, SMS,", "PSX, N64, PS/2, GunCon"], GREEN)
+    s.card(255, 420, 330, 110, "SNAC  ·  analogizer_snac", ["DB15, NES, SNES, PC Engine, SMS,", "PSX, N64, PS/2, GunCon"], GREEN)
     s.box(670, 100, 200, 470)
     s.txt(770, 126, L("Puerto de cartuchos", "Cartridge port"), 14, TEXT, True, anchor="middle")
     for y, name, what, col in ((240, "bank3", "R[5:0] HS VS", AMBER), (290, "bank2", "B0 BLANK G[5:0]", AMBER),

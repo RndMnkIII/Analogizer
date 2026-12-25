@@ -72,7 +72,7 @@ el juego en un fichero TOML y un script genera el módulo SystemVerilog, el `.qi
 entradas JSON de APF:
 
 ```sh
-python3 framework/tools/anlg_gen.py mi_core.toml -o framework/gen/mi_core
+python3 framework/tools/analogizer_gen.py mi_core.toml -o framework/gen/mi_core
 ```
 
 Puerto de cartuchos: en `core.json` hay que poner `"cartridge_adapter": 0`. El módulo generado gobierna todo el puerto.

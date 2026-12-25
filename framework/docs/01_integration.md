@@ -24,7 +24,7 @@ If your core already uses a PSRAM, keep only the native paths in `modes` (`rgbs`
 2. Copy an example from `examples/` and adjust it (see [02_configuration.md](02_configuration.md)).
 3. Generate:
    ```sh
-   python3 tools/anlg_gen.py my_core.toml -o gen/my_core
+   python3 tools/analogizer_gen.py my_core.toml -o gen/my_core
    ```
 4. In the `.qsf`:
    ```tcl
@@ -35,8 +35,8 @@ If your core already uses a PSRAM, keep only the native paths in `modes` (`rgbs`
 5. Paste `gen/my_core/core_top_hook.sv` into `core_top.sv` and follow its notes:
    - Remove from `core_top` the template assignments to `cart_tran_*`, `cart_pin30_pwroff_reset` and,
      if there is a frame buffer, to `cram0_*` / `cram1_*`.
-   - Add `32'hF7xxxxxx: bridge_rd_data <= anlg_rd_data;` to the bridge read multiplexer.
-   - Replace `contN_key/joy` with `anlg_pN_key/joy`.
+   - Add `32'hF7xxxxxx: bridge_rd_data <= analogizer_rd_data;` to the bridge read multiplexer.
+   - Replace `contN_key/joy` with `analogizer_pN_key/joy`.
    - Change the `core_*` names to your game's signals.
 6. APF:
    - `interact.json`: add the items of `interact_variables.json` to `"variables"` (it uses ids

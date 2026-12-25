@@ -5,7 +5,7 @@
 ## The script
 
 ```sh
-python3 tools/anlg_gen.py <config.toml> -o <folder>     # Python 3.11 or later, no dependencies
+python3 tools/analogizer_gen.py <config.toml> -o <folder>     # Python 3.11 or later, no dependencies
 ```
 
 It generates `analogizer.sv` (wrapper with your parameters), `analogizer_modes.sv` (timing table, if there is a

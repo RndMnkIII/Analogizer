@@ -5,7 +5,7 @@
 ## El script
 
 ```sh
-python3 tools/anlg_gen.py <config.toml> -o <carpeta>     # Python 3.11 o posterior, sin dependencias
+python3 tools/analogizer_gen.py <config.toml> -o <carpeta>     # Python 3.11 o posterior, sin dependencias
 ```
 
 Genera `analogizer.sv` (envoltorio con tus parámetros), `analogizer_modes.sv` (tabla de tiempos, si hay

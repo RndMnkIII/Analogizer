@@ -10,7 +10,7 @@
 //   clk      system clock: writing, PSRAM reading
 //   clk_vo   output clock (DAC): raster and line buffer reading
 `default_nettype none
-module anlg_framebuffer #(
+module analogizer_framebuffer #(
     parameter integer SRC_W = 320,
     parameter integer SRC_H = 240,
     parameter integer PSRAM_LAT = 4
@@ -103,9 +103,9 @@ module anlg_framebuffer #(
     // =========================================== raster (clk_vo)
     wire ftgl_vo, ready_vo;
     wire [1:0] rot_vo;
-    anlg_sync #(.WIDTH(1)) s_f (.clk(clk_vo), .i(frame_tgl), .o(ftgl_vo));
-    anlg_sync #(.WIDTH(1)) s_r (.clk(clk_vo), .i(ready), .o(ready_vo));
-    anlg_sync #(.WIDTH(2)) s_o (.clk(clk_vo), .i(rot_q), .o(rot_vo));
+    analogizer_sync #(.WIDTH(1)) s_f (.clk(clk_vo), .i(frame_tgl), .o(ftgl_vo));
+    analogizer_sync #(.WIDTH(1)) s_r (.clk(clk_vo), .i(ready), .o(ready_vo));
+    analogizer_sync #(.WIDTH(2)) s_o (.clk(clk_vo), .i(rot_q), .o(rot_vo));
     reg ftgl_q = 1'b0;
     always @(posedge clk_vo) ftgl_q <= ftgl_vo;
     wire frame_start = ftgl_vo ^ ftgl_q;
@@ -113,7 +113,7 @@ module anlg_framebuffer #(
     wire field, line_start, v_active, v_pre, de, px_end, hs, vs, cs;
     wire [10:0] al;
     wire [11:0] px;
-    anlg_timing u_t (
+    analogizer_timing u_t (
         .clk(clk_vo), .frame_start(frame_start),
         .il(il), .vesa(vesa), .ticks(ticks), .div(div), .hs_w(hs_w), .eq_w(eq_w), .broad_w(broad_w),
         .vs_first(vs_first), .vs_n(vs_n), .hs_pos(hs_pos), .vs_pos(vs_pos),
@@ -164,8 +164,8 @@ module anlg_framebuffer #(
     // =========================================== row reading (clk)
     wire go_s, gf_s;
     wire [9:0] ng_s;
-    anlg_sync #(.WIDTH(2)) s_g (.clk(clk), .i({go_tgl, go_field}), .o({go_s, gf_s}));
-    anlg_sync #(.WIDTH(10)) s_n (.clk(clk), .i(n_gray), .o(ng_s));
+    analogizer_sync #(.WIDTH(2)) s_g (.clk(clk), .i({go_tgl, go_field}), .o({go_s, gf_s}));
+    analogizer_sync #(.WIDTH(10)) s_n (.clk(clk), .i(n_gray), .o(ng_s));
     function automatic [9:0] ungray(input [9:0] v);
         integer k;
         begin
@@ -242,12 +242,12 @@ module anlg_framebuffer #(
     end
 
     // =========================================== PSRAM
-    anlg_psram #(.LAT(PSRAM_LAT)) ram0 (
+    analogizer_psram #(.LAT(PSRAM_LAT)) ram0 (
         .clk(clk), .start(wbank ? rd_start : wr_start), .write(~wbank),
         .addr(wbank ? {frow, rd_col} : wr_addr), .wdata(wr_data), .done(done0), .rdata(q0),
         .a(cram0_a), .dq(cram0_dq), .adv_n(cram0_adv_n), .ce_n(cram0_ce_n), .oe_n(cram0_oe_n), .we_n(cram0_we_n)
     );
-    anlg_psram #(.LAT(PSRAM_LAT)) ram1 (
+    analogizer_psram #(.LAT(PSRAM_LAT)) ram1 (
         .clk(clk), .start(wbank ? wr_start : rd_start), .write(wbank),
         .addr(wbank ? wr_addr : {frow, rd_col}), .wdata(wr_data), .done(done1), .rdata(q1),
         .a(cram1_a), .dq(cram1_dq), .adv_n(cram1_adv_n), .ce_n(cram1_ce_n), .oe_n(cram1_oe_n), .we_n(cram1_we_n)

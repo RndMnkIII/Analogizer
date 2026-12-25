@@ -13,7 +13,7 @@
 //   Specific to this framework (the official Configurator does not know them):
 //   16 SMS (switch A)   17 PSX multitap   18 PSX multitap analog
 `default_nettype none
-module anlg_snac #(
+module analogizer_snac #(
     parameter integer CLK_HZ = 50_000_000,
     parameter EN_DB15 = 1'b0, EN_NES = 1'b0, EN_SNES = 1'b0,
     parameter EN_PCE = 1'b0, EN_PCE_MTAP = 1'b0, EN_SMS = 1'b0,
@@ -209,7 +209,7 @@ module anlg_snac #(
     wire [15:0] sms_key;
     generate if (EN_SMS) begin : g_sms
         wire sms_ena_vo;
-        anlg_sync u_se (.clk(clk_vo), .i(sel_sms), .o(sms_ena_vo));
+        analogizer_sync u_se (.clk(clk_vo), .i(sel_sms), .o(sms_ena_vo));
         snac_sms #(.GUARD(8), .SETTLE(8)) u_sms (
             .clk(clk_vo), .ena(sms_ena_vo), .de(dac_de), .bk1_in(bk1_in),
             .pin30_in(pin30_in), .pin31_in(pin31_in), .bk0_in(bk0_in[7:5]),
@@ -219,7 +219,7 @@ module anlg_snac #(
         assign sms_release_bk1 = 1'b0; assign sms_key = 16'd0; assign sms_th = 1'b0;
     end endgenerate
     wire [15:0] sms_key_s;
-    anlg_sync #(.WIDTH(16)) u_sk (.clk(clk), .i(sms_key), .o(sms_key_s));
+    analogizer_sync #(.WIDTH(16)) u_sk (.clk(clk), .i(sms_key), .o(sms_key_s));
 
     // ------------------------------------------------------------ N64
     wire        n_p30, n_p31, n_bk0;

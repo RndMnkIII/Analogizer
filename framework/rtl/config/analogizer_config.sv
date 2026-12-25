@@ -6,7 +6,7 @@
 // With HONOR_ENABLE = 0 (as in the Ikari core) the output is always on and
 // without a file you get RGBS with no SNAC controller.
 `default_nettype none
-module anlg_config #(
+module analogizer_config #(
     parameter [7:0] CONFIG_ADDR  = 8'hF7,
     parameter       HONOR_ENABLE = 1'b0
 )(
@@ -39,7 +39,7 @@ module anlg_config #(
     end
 
     wire [31:0] s;
-    anlg_sync #(.WIDTH(32)) u_s (.clk(clk), .i(cfg), .o(s));
+    analogizer_sync #(.WIDTH(32)) u_s (.clk(clk), .i(cfg), .o(s));
 
     assign ena          = HONOR_ENABLE ? s[5] : 1'b1;
     assign snac_type    = s[4:0];

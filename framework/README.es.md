@@ -20,7 +20,7 @@ Parte de la implementación del core Ikari Warriors para Pocket. Describes tu ju
 script genera el módulo SystemVerilog, el `.qip`, el fragmento de `core_top` y los JSON de APF.
 
 ```sh
-python3 tools/anlg_gen.py examples/03_vertical_arcade.toml -o gen/mi_core
+python3 tools/analogizer_gen.py examples/03_vertical_arcade.toml -o gen/mi_core
 ```
 
 **Estado:** simulado con Verilator; **no compilado en Quartus ni probado en hardware**.

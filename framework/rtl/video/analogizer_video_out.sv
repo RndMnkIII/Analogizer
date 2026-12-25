@@ -7,7 +7,7 @@
 // Pin assignment (Analogizer):  Y/G -> G, Pr/C -> R, Pb -> B.
 // RGsB and YPbPr output sync on the DAC SYNC pin: SOG switch ON.
 `default_nettype none
-module anlg_video_out #(
+module analogizer_video_out #(
     parameter integer LINE_LENGTH = 320,
     parameter EN_NATIVE = 1'b1,
     parameter EN_DOUBLER = 1'b1,

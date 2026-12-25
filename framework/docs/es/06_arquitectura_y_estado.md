@@ -5,12 +5,12 @@
 ## Estructura
 
 ```
-rtl/anlg_top.sv               une todo (parámetros EN_*)
+rtl/analogizer_top.sv               une todo (parámetros EN_*)
 rtl/config/                   analogizer.bin por el bridge
-rtl/video/anlg_mode_select    elige nativo / scandoubler / frame buffer
-rtl/video/anlg_framebuffer    PSRAM doble, giro, 4 filas de caché en M10K
-rtl/video/anlg_timing         raster de salida enganchado al juego
-rtl/video/anlg_video_out      RGBS, RGsB, YPbPr, Y/C, scandoubler y DAC
+rtl/video/analogizer_mode_select    elige nativo / scandoubler / frame buffer
+rtl/video/analogizer_framebuffer    PSRAM doble, giro, 4 filas de caché en M10K
+rtl/video/analogizer_timing         raster de salida enganchado al juego
+rtl/video/analogizer_video_out      RGBS, RGsB, YPbPr, Y/C, scandoubler y DAC
 rtl/snac/                     concentrador de mandos, SMS y multitap PSX
 rtl/vendor/                   módulos de terceros y de cores anteriores, sin modificar
 tools/                        generador y creador de analogizer.bin

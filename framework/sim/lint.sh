@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")/.."
 for cfg in examples/*.toml; do
     d=build/$(basename "$cfg" .toml)
-    python3 tools/anlg_gen.py "$cfg" -o "$d" 2>/dev/null >/dev/null
+    python3 tools/analogizer_gen.py "$cfg" -o "$d" 2>/dev/null >/dev/null
     files=$(grep -o '"[^"]*"\]' "$d/analogizer.qip" | tr -d '"]' | grep -v 'vhd$\|sdc$\|yc_out' | sed "s|^|$d/|")
     echo "lint $cfg"
     verilator --lint-only --timing -Wno-fatal -Wno-WIDTH -Wno-BLKANDNBLK -Wno-TIMESCALEMOD -Wno-DECLFILENAME -Wno-PROCASSWIRE -Wno-PINMISSING -DSTUB_YC \

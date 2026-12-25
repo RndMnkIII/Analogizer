@@ -9,9 +9,9 @@
 <text x="105.0" y="334.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">blanking, ce_pix</text>
 <text x="105.0" y="351.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">jugadores</text>
 <rect x="230" y="100" width="380" height="470" rx="9" fill="#121820" stroke="#2f6bff" stroke-width="1.5"/>
-<text x="420" y="126" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="15" fill="#2f6bff" font-weight="700" text-anchor="middle">framework  ·  anlg_top</text>
+<text x="420" y="126" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="15" fill="#2f6bff" font-weight="700" text-anchor="middle">framework  ·  analogizer_top</text>
 <rect x="255" y="145" width="330" height="62" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
-<text x="420.0" y="172.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">anlg_config</text>
+<text x="420.0" y="172.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">analogizer_config</text>
 <text x="420.0" y="191.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">analogizer.bin + menú del core</text>
 <rect x="255" y="240" width="330" height="130" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
 <text x="420.0" y="274.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">Vídeo</text>
@@ -20,7 +20,7 @@
 <text x="420.0" y="327.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">video_out: RGBS, RGsB, YPbPr, Y/C,</text>
 <text x="420.0" y="344.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">scandoubler</text>
 <rect x="255" y="420" width="330" height="110" rx="9" fill="#121820" stroke="#3ddc97" stroke-width="1.5"/>
-<text x="420.0" y="462.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">SNAC  ·  anlg_snac</text>
+<text x="420.0" y="462.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#3ddc97" font-weight="700" text-anchor="middle">SNAC  ·  analogizer_snac</text>
 <text x="420.0" y="481.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">DB15, NES, SNES, PC Engine, SMS,</text>
 <text x="420.0" y="498.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">PSX, N64, PS/2, GunCon</text>
 <rect x="670" y="100" width="200" height="470" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>

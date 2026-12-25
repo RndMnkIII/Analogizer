@@ -67,7 +67,7 @@ the game in a TOML file and a script generates the SystemVerilog module, the `.q
 APF JSON entries:
 
 ```sh
-python3 framework/tools/anlg_gen.py my_core.toml -o framework/gen/my_core
+python3 framework/tools/analogizer_gen.py my_core.toml -o framework/gen/my_core
 ```
 
 Cartridge port: set `"cartridge_adapter": 0` in `core.json`. The generated module drives the whole port.

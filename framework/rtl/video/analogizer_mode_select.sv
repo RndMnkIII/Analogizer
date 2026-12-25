@@ -12,7 +12,7 @@
 //   * SVGA without rotation and without VESA: line doubler (scandoubler), never rotated.
 //   * In a build without the native path (HD profile) everything uses the frame buffer.
 `default_nettype none
-module anlg_mode_select #(
+module analogizer_mode_select #(
     parameter EN_NATIVE = 1'b1,
     parameter EN_DOUBLER = 1'b1,
     parameter EN_FB = 1'b1,
