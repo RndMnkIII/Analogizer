@@ -1,4 +1,4 @@
-// Del framework de MiSTer (integrado por @RndMnkIII): normaliza la polaridad de un sync.
+// From the MiSTer framework (integrated by @RndMnkIII): normalizes the polarity of a sync.
 module sync_fix
 (
 	input clk,

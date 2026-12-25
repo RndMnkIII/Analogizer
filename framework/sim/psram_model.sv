@@ -1,4 +1,4 @@
-// Modelo de PSRAM asincrona (del banco de pruebas de ikari_rotate, @RndMnkIII)
+// Asynchronous PSRAM model (from the ikari_rotate testbench, @RndMnkIII)
 `timescale 1ns/1ps
 module psram_model (input [21:16] a, inout [15:0] dq, input adv_n, input ce_n, input oe_n, input we_n);
     reg [15:0] mem [0:(1<<18)-1];

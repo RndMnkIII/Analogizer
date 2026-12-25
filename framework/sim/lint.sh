@@ -1,7 +1,7 @@
 #!/bin/sh
-# Genera los ejemplos y pasa Verilator --lint-only a cada configuracion.
-# ps2_keyboard (VHDL) y yc_out_legacy (inicializacion de array que Verilator no
-# admite) se sustituyen por stubs: esos dos solo los comprueba Quartus.
+# Generates the examples and runs Verilator --lint-only on each configuration.
+# ps2_keyboard (VHDL) and yc_out_legacy (array initialization Verilator does not
+# accept) are replaced by stubs: only Quartus checks those two.
 set -e
 cd "$(dirname "$0")/.."
 for cfg in examples/*.toml; do
@@ -11,6 +11,6 @@ for cfg in examples/*.toml; do
     echo "lint $cfg"
     verilator --lint-only --timing -Wno-fatal -Wno-WIDTH -Wno-BLKANDNBLK -Wno-TIMESCALEMOD -Wno-DECLFILENAME -Wno-PROCASSWIRE -Wno-PINMISSING -DSTUB_YC \
         --top-module analogizer sim/stubs.sv $files > "$d/lint.log" 2>&1 || { cat "$d/lint.log"; exit 1; }
-    # avisos en el codigo propio (no en el de terceros)
+    # warnings in own code (not third-party)
     grep '^%Warning' "$d/lint.log" | grep -v '/vendor/' || true
 done

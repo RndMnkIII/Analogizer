@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Decide el camino de video a partir del tipo de analogizer.bin y del menu.
+// Picks the video path from the analogizer.bin type and the menu.
 //
 //   video_type  0 RGBS  1 RGsB  2 YPbPr  3 Y/C NTSC  4 Y/C PAL  5..9 SVGA
-//   fmt_menu    0 nativo (240p)   1 480i   2 480p   3 SVGA/VESA
-//   rot_menu    0 sin giro        1 90 CW  2 90 CCW
+//   fmt_menu    0 native (240p)   1 480i   2 480p   3 SVGA/VESA
+//   rot_menu    0 no rotation     1 90 CW  2 90 CCW
 //
-// Reglas:
-//   * El giro exige como minimo 480i: nunca hay 240p girado.
-//   * RGBS, RGsB e Y/C son de 15 kHz: 240p o 480i.
-//   * YPbPr: 240p, 480i o 480p.
-//   * SVGA sin giro y sin VESA: doblador de lineas (scandoubler), nunca girado.
-//   * En un build sin camino nativo (perfil HD) todo sale por el frame buffer.
+// Rules:
+//   * Rotation requires at least 480i: there is never rotated 240p.
+//   * RGBS, RGsB and Y/C are 15 kHz: 240p or 480i.
+//   * YPbPr: 240p, 480i or 480p.
+//   * SVGA without rotation and without VESA: line doubler (scandoubler), never rotated.
+//   * In a build without the native path (HD profile) everything uses the frame buffer.
 `default_nettype none
 module anlg_mode_select #(
     parameter EN_NATIVE = 1'b1,
@@ -22,7 +22,7 @@ module anlg_mode_select #(
     input  wire [3:0] video_type,
     input  wire [1:0] fmt_menu,
     input  wire [1:0] rot_menu,
-    output reg  [1:0] path,                  // 0 nativo, 1 scandoubler, 2 frame buffer
+    output reg  [1:0] path,                  // 0 native, 1 scandoubler, 2 frame buffer
     output reg  [1:0] mode,                  // 0 480i, 1 480p, 2 VESA
     output reg  [1:0] rot
 );

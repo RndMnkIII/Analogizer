@@ -1,4 +1,4 @@
-# Ejemplo 4: perfil HD (bitstream aparte). Necesita un segundo reloj de PLL.
+# Example 4: HD profile (separate bitstream). Needs a second PLL clock.
 [core]
 name = "hd720"
 sys_clock_hz = 53_600_000
@@ -12,7 +12,7 @@ refresh_hz = 59.94
 
 [video]
 modes = []
-hd = "720p"             # o "800x600" (40 MHz) / "1024x768" (65 MHz)
+hd = "720p"             # or "800x600" (40 MHz) / "1024x768" (65 MHz)
 rotation = true
 
 [snac]

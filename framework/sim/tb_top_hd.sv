@@ -1,6 +1,6 @@
-// Prueba de integracion del modulo generado `analogizer` (ejemplo 03): se
-// configura por el bridge como lo haria la Pocket y se observan los pines del
-// puerto de cartucho.
+// Integration test of the generated `analogizer` module (example 04): it is
+// configured over the bridge as the Pocket would do it, and the cartridge
+// port pins are observed.
 `timescale 1ns/1ps
 module tb;
     localparam real T = 1e9 / 53.6e6;
@@ -9,7 +9,7 @@ module tb;
     always #(T / 2.0) clk = ~clk;
     always #6.734 clk74 = ~clk74;
 
-    // juego 288x216 a ~59,94 Hz
+    // 288x216 game at ~59.94 Hz
     integer cnt = 0, hc = 0, vc = 0;
     reg ce = 0, hb = 1, vb = 1, hs = 0, vs = 0;
     always @(posedge clk) begin
@@ -55,14 +55,14 @@ module tb;
     psram_model r0 (.a(a0), .dq(dq0), .adv_n(adv0), .ce_n(ce0), .oe_n(oe0), .we_n(we0));
     psram_model r1 (.a(a1), .dq(dq1), .adv_n(adv1), .ce_n(ce1), .oe_n(oe1), .we_n(we1));
 
-    // mando SNES en el puerto 1 con A pulsado (bit 8 de la trama)
+    // SNES pad on port 1 with A pressed (bit 8 of the frame)
     integer si = 0;
     always @(posedge bk1[7]) si = 0;
     always @(posedge bk1[6]) si++;
     assign bk0 = d0 ? 4'bzzzz : {2'b11, 1'b1, si != 8};
     assign p31 = d31 ? 1'bz : 1'b1;
 
-    // contadores por cuadro de juego
+    // counters per game frame
     integer n_bk31 = 0, n_bk30 = 0, lit = 0, e31 = 0, e30 = 0, nlit = 0;
     always @(posedge bk3[1]) n_bk31++;
     always @(posedge bk3[0]) n_bk30++;
@@ -74,16 +74,16 @@ module tb;
         @(posedge clk74); addr <= a; wdata <= d; wr <= 1;
         @(posedge clk74); wr <= 0;
     endtask
-    // analogizer.bin es un fichero little-endian: en el bridge big-endian llega al reves;
-    // los registros del menu llegan como numero tal cual
+    // analogizer.bin is a little-endian file: on the big-endian bridge it arrives reversed;
+    // menu registers arrive as plain numbers
     task cfg(input [31:0] v); write(32'hF7000000, {v[7:0], v[15:8], v[23:16], v[31:24]}); endtask
     task frames(input integer n); repeat (n) @(posedge vb); #1000; endtask
     task check(input string what, input integer got, input integer lo, input integer hi);
-        if (got < lo || got > hi) begin errors++; $display("  ERR %-40s %0d (esperado %0d..%0d)", what, got, lo, hi); end
+        if (got < lo || got > hi) begin errors++; $display("  ERR %-40s %0d (expected %0d..%0d)", what, got, lo, hi); end
         else $display("  ok  %-40s %0d", what, got);
     endtask
     task setv(input integer vtype, input integer fmt, input integer rot);
-        cfg(32'h23 | (vtype << 10));                     // SNES, activado
+        cfg(32'h23 | (vtype << 10));                     // SNES, enabled
         write(32'hF7000004, fmt);
         write(32'hF7000008, rot);
         frames(5);
@@ -91,10 +91,10 @@ module tb;
 
     initial begin
         frames(5);
-        check("HD sin fichero: frame buffer activo", fb_active, 1, 1);
-        check("HD: lineas (HS) por cuadro", e31, 745, 755);
-        check("HD: un VS por cuadro", e30, 1, 1);
-        check("HD: rojo encendido", nlit, 100000, 2000000);
+        check("HD without file: frame buffer active", fb_active, 1, 1);
+        check("HD: lines (HS) per frame", e31, 745, 755);
+        check("HD: one VS per frame", e30, 1, 1);
+        check("HD: red lit", nlit, 100000, 2000000);
         if (errors) $fatal(1);
         $display("OK");
         $finish;

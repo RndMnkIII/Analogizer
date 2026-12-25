@@ -1,6 +1,6 @@
-// Prueba de integracion del modulo generado `analogizer` (ejemplo 03): se
-// configura por el bridge como lo haria la Pocket y se observan los pines del
-// puerto de cartucho.
+// Integration test of the generated `analogizer` module (example 03): it is
+// configured over the bridge as the Pocket would do it, and the cartridge
+// port pins are observed.
 `timescale 1ns/1ps
 module tb;
     localparam real T = 1e9 / 52.263896e6;
@@ -8,7 +8,7 @@ module tb;
     always #(T / 2.0) clk = ~clk;
     always #6.734 clk74 = ~clk74;
 
-    // juego 288x216 a ~59,94 Hz
+    // 288x216 game at ~59.94 Hz
     integer cnt = 0, hc = 0, vc = 0;
     reg ce = 0, hb = 1, vb = 1, hs = 0, vs = 0;
     always @(posedge clk) begin
@@ -54,14 +54,14 @@ module tb;
     psram_model r0 (.a(a0), .dq(dq0), .adv_n(adv0), .ce_n(ce0), .oe_n(oe0), .we_n(we0));
     psram_model r1 (.a(a1), .dq(dq1), .adv_n(adv1), .ce_n(ce1), .oe_n(oe1), .we_n(we1));
 
-    // mando SNES en el puerto 1 con A pulsado (bit 8 de la trama)
+    // SNES pad on port 1 with A pressed (bit 8 of the frame)
     integer si = 0;
     always @(posedge bk1[7]) si = 0;
     always @(posedge bk1[6]) si++;
     assign bk0 = d0 ? 4'bzzzz : {2'b11, 1'b1, si != 8};
     assign p31 = d31 ? 1'bz : 1'b1;
 
-    // contadores por cuadro de juego
+    // counters per game frame
     integer n_bk31 = 0, n_bk30 = 0, lit = 0, e31 = 0, e30 = 0, nlit = 0;
     always @(negedge bk3[1]) n_bk31++;
     always @(negedge bk3[0]) n_bk30++;
@@ -73,16 +73,16 @@ module tb;
         @(posedge clk74); addr <= a; wdata <= d; wr <= 1;
         @(posedge clk74); wr <= 0;
     endtask
-    // analogizer.bin es un fichero little-endian: en el bridge big-endian llega al reves;
-    // los registros del menu llegan como numero tal cual
+    // analogizer.bin is a little-endian file: on the big-endian bridge it arrives reversed;
+    // menu registers arrive as plain numbers
     task cfg(input [31:0] v); write(32'hF7000000, {v[7:0], v[15:8], v[23:16], v[31:24]}); endtask
     task frames(input integer n); repeat (n) @(posedge vb); #1000; endtask
     task check(input string what, input integer got, input integer lo, input integer hi);
-        if (got < lo || got > hi) begin errors++; $display("  ERR %-40s %0d (esperado %0d..%0d)", what, got, lo, hi); end
+        if (got < lo || got > hi) begin errors++; $display("  ERR %-40s %0d (expected %0d..%0d)", what, got, lo, hi); end
         else $display("  ok  %-40s %0d", what, got);
     endtask
     task setv(input integer vtype, input integer fmt, input integer rot);
-        cfg(32'h23 | (vtype << 10));                     // SNES, activado
+        cfg(32'h23 | (vtype << 10));                     // SNES, enabled
         write(32'hF7000004, fmt);
         write(32'hF7000008, rot);
         frames(5);
@@ -90,37 +90,37 @@ module tb;
 
     initial begin
         setv(0, 0, 0);
-        check("RGBS 240p: pulsos HS por cuadro", e31, 258, 265);
-        check("RGBS 240p: frame buffer parado", fb_active, 0, 0);
-        check("RGBS 240p: ciclos con rojo encendido", nlit, 400000, 520000);
+        check("RGBS 240p: HS pulses per frame", e31, 258, 265);
+        check("RGBS 240p: frame buffer stopped", fb_active, 0, 0);
+        check("RGBS 240p: cycles with red lit", nlit, 400000, 520000);
         check("SNES: p1 = A", p1[15:0], 16'h0010, 16'h0010);
-        check("tipo de mando en p1[31:28]", p1[31:28], 1, 1);
+        check("controller type in p1[31:28]", p1[31:28], 1, 1);
         setv(0, 1, 0);
-        check("RGBS 480i: frame buffer activo", fb_active, 1, 1);
-        check("RGBS 480i: pulsos sync por campo", e31, 268, 276);
-        check("RGBS 480i: rojo encendido", nlit, 400000, 700000);
+        check("RGBS 480i: frame buffer active", fb_active, 1, 1);
+        check("RGBS 480i: sync pulses per field", e31, 268, 276);
+        check("RGBS 480i: red lit", nlit, 400000, 700000);
         setv(0, 0, 1);
-        check("RGBS girado fuerza 480i", fb_active, 1, 1);
+        check("RGBS rotated forces 480i", fb_active, 1, 1);
         setv(1, 0, 0);
-        check("RGsB: sync por el pin SOG", e30, 258, 265);
-        check("RGsB: pin HS quieto", e31, 0, 0);
+        check("RGsB: sync on the SOG pin", e30, 258, 265);
+        check("RGsB: HS pin idle", e31, 0, 0);
         setv(2, 2, 2);
-        check("YPbPr 480p girado: sync por SOG", e30, 520, 530);
+        check("YPbPr 480p rotated: sync on SOG", e30, 520, 530);
         setv(5, 0, 0);
-        check("SVGA scandoubler: HS por cuadro", e31, 515, 532);
-        check("SVGA scandoubler: frame buffer parado", fb_active, 0, 0);
+        check("SVGA scandoubler: HS per frame", e31, 515, 532);
+        check("SVGA scandoubler: frame buffer stopped", fb_active, 0, 0);
         setv(5, 3, 1);
-        check("VGA 640x480 girado: HS por cuadro", e31, 522, 528);
-        check("VGA 640x480 girado: VS por cuadro", e30, 1, 1);
+        check("VGA 640x480 rotated: HS per frame", e31, 522, 528);
+        check("VGA 640x480 rotated: VS per frame", e30, 1, 1);
         setv(3, 0, 0);
-        check("Y/C NTSC: sync compuesto", e31, 255, 270);
-        write(32'hF700000C, 2);                              // mando 1 -> jugador 2
+        check("Y/C NTSC: composite sync", e31, 255, 270);
+        write(32'hF700000C, 2);                              // pad 1 -> player 2
         frames(2);
-        check("asignacion P1->P2: p2 = A", p2[15:0], 16'h0010, 16'h0010);
-        check("asignacion P1->P2: p1 = Pocket", p1[31:28], 1, 1);
-        cfg(32'h4023);                                       // apagar pantalla
+        check("assignment P1->P2: p2 = A", p2[15:0], 16'h0010, 16'h0010);
+        check("assignment P1->P2: p1 = Pocket", p1[31:28], 1, 1);
+        cfg(32'h4023);                                       // blank screen
         frames(2);
-        check("apagar pantalla de la Pocket", blank, 1, 1);
+        check("blank the Pocket screen", blank, 1, 1);
         if (errors) begin $display("FALLO (%0d)", errors); $fatal(1); end
         $display("OK");
         $finish;

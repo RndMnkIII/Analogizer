@@ -1,5 +1,5 @@
-// Comprueba frame buffer + raster: un juego sintetico pinta un patron y se
-// compara cada pixel activo de la salida con el pixel de origen que le toca.
+// Checks frame buffer + raster: a synthetic game draws a pattern and every active
+// output pixel is compared with the source pixel it should come from.
 `timescale 1ns/1ps
 module tb;
     parameter integer SRC_W = `SRC_W, SRC_H = `SRC_H, LAT = `LAT;
@@ -15,7 +15,7 @@ module tb;
     always #(T_VO / 2.0) clk_vo = ~clk_vo;
 `endif
 
-    // ------------------------------------------------ juego
+    // ------------------------------------------------ game
     function automatic [23:0] pattern(input integer x, input integer y);
         reg [15:0] c;
         begin
@@ -67,7 +67,7 @@ module tb;
     psram_model r0 (.a(a0), .dq(dq0), .adv_n(adv0), .ce_n(ce0), .oe_n(oe0), .we_n(we0));
     psram_model r1 (.a(a1), .dq(dq1), .adv_n(adv1), .ce_n(ce1), .oe_n(oe1), .we_n(we1));
 
-    // ------------------------------------------------ comprobacion
+    // ------------------------------------------------ checking
     integer errors = 0, checked = 0, lines = 0, bad_len = 0;
     integer px = 0, phase = 0, line_al = 0, fld = 0, capture = 0, fd = 0;
     reg de_q = 0;
@@ -83,7 +83,7 @@ module tb;
                 pos = il ? longint'(fld ? step_y : 0) + longint'(lf) * 2 * step_y : longint'(lf) * step_y;
                 row = 32'(pos >> 16);
                 col = 32'((longint'(u - img_x) * step_x) >> 16);
-                sx = rot == 0 ? SRC_W : SRC_H;       // ancho de fila
+                sx = rot == 0 ? SRC_W : SRC_H;       // row width
                 sy = rot == 0 ? SRC_H : SRC_W;
                 if (col > sx - 1) col = sx - 1;
                 if (row > sy - 1) row = sy - 1;
@@ -96,7 +96,7 @@ module tb;
         end
     endfunction
 
-    // la salida se muestrea en el flanco de bajada de clk_vo
+    // the output is sampled on the falling edge of clk_vo
     always @(negedge clk_vo) begin
         de_q <= o_de;
         if (o_de && !de_q) begin px = 0; phase = 0; line_al = dut.al; fld = dut.field; end
@@ -110,7 +110,7 @@ module tb;
                 checked++;
                 if (o_rgb !== e) begin
                     errors++;
-                    if (errors <= 5) $display("  ERR campo %0d linea %0d px %0d: %06h esperado %06h", fld, line_al, px, o_rgb, e);
+                    if (errors <= 5) $display("  ERR field %0d line %0d px %0d: %06h expected %06h", fld, line_al, px, o_rgb, e);
                 end
             end
             if (phase == div - 1) begin phase = 0; px++; end else phase++;
@@ -121,7 +121,7 @@ module tb;
         end
     end
 
-    // ------------------------------------------------ secuencia
+    // ------------------------------------------------ sequence
     integer mm, rr, i, x, y, want_lines, failed = 0;
     string dir, name;
     task frame; @(posedge vb); endtask
@@ -131,10 +131,10 @@ module tb;
             if (`MODES >> mm & 1) for (rr = 0; rr < 3; rr++) begin
                 mode = 2'(mm); rot = 2'(rr);
                 repeat (4) frame();
-                if (!active) begin $display("  la salida no se activa"); failed++; end
+                if (!active) begin $display("  the output never becomes active"); failed++; end
                 errors = 0; checked = 0; lines = 0; bad_len = 0;
                 capture = 1;
-                frame(); frame();                        // 2 campos / 2 cuadros
+                frame(); frame();                        // 2 fields / 2 frames
                 capture = 0;
                 want_lines = 2 * v_n;
                 name = $sformatf("%s/mode%0d_rot%0d.ppm", dir, mm, rr);
@@ -143,12 +143,12 @@ module tb;
                 for (y = 0; y < (il ? 2 * v_n : v_n); y++)
                     for (x = 0; x < de_w; x++) $fwrite(fd, "%c%c%c", img[y][x][23:16], img[y][x][15:8], img[y][x][7:0]);
                 $fclose(fd);
-                $display("  modo %0d giro %0d: %0d pixeles, %0d errores, %0d lineas (esperadas %0d), %0d de ancho distinto",
+                $display("  mode %0d rot %0d: %0d pixels, %0d errors, %0d lines (expected %0d), %0d of different width",
                          mm, rr, checked, errors, lines, want_lines, bad_len);
                 if (errors != 0 || bad_len != 0 || checked == 0 || lines < want_lines - 2) failed++;
             end
         end
-        if (failed) begin $display("FALLO (%0d casos)", failed); $fatal(1); end
+        if (failed) begin $display("FAILED (%0d cases)", failed); $fatal(1); end
         $display("OK");
         $finish;
     end

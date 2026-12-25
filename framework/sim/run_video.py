@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Simula frame buffer + raster con los tiempos que genera anlg_gen.py para cada
-# ejemplo que use frame buffer.   python3 sim/run_video.py [ejemplo.toml ...]
+# Simulates frame buffer + raster with the timings anlg_gen.py generates for every
+# example that uses a frame buffer.   python3 sim/run_video.py [example.toml ...]
 import subprocess, sys
 from pathlib import Path
 

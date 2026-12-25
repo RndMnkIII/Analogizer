@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Generador del framework Analogizer.
+"""Analogizer framework generator.
 
-Uso:  python3 tools/anlg_gen.py mi_core.toml -o ruta/salida
+Usage:  python3 tools/anlg_gen.py my_core.toml -o output/path
 
-Lee la configuracion, comprueba que es realizable y escribe el envoltorio SV
-(modulo 'analogizer'), la tabla de tiempos, el .qip, el .sdc y los fragmentos
-para core_top.sv, data.json e interact.json.  Solo usa la biblioteca estandar
-(Python 3.11 o posterior).
+Reads the configuration, checks that it is feasible and writes the SV wrapper
+(module 'analogizer'), the timing table, the .qip, the .sdc and the fragments
+for core_top.sv, data.json and interact.json.  Standard library only
+(Python 3.11 or later).
 """
 import argparse
 import json
@@ -20,7 +20,7 @@ from pathlib import Path
 try:
     import tomllib
 except ModuleNotFoundError:
-    sys.exit("Hace falta Python 3.11 o posterior (modulo tomllib).")
+    sys.exit("Python 3.11 or later is required (tomllib module).")
 
 FW = Path(__file__).resolve().parent.parent
 FSC_NTSC = 315e6 / 88            # 3.579545 MHz
@@ -29,7 +29,7 @@ FSC_PAL = 4433618.75
 VIDEO_MODES = ["rgbs", "rgsb", "ypbpr", "yc", "scandoubler", "480i", "480p", "vga"]
 DEVICES = ["db15", "nes", "snes", "pce", "pce_multitap", "sms", "psx",
            "psx_multitap", "guncon", "n64", "ps2"]
-#           reloj pixel, htot_min, hsync, inicio DE, ancho, vtot, vsync, inicio V, alto, pol, aspecto
+#           pixel clock, htot_min, hsync, DE start, width, vtot, vsync, V start, height, pol, aspect
 HD = {
     "800x600": (40.0e6, 1056, 128, 216, 800, 628, 4, 27, 600, True, 4 / 3),
     "1024x768": (65.0e6, 1344, 136, 296, 1024, 806, 6, 35, 768, False, 4 / 3),
@@ -51,16 +51,16 @@ def aspect_value(text):
         a, b = str(text).split(":")
         return float(a) / float(b)
     except (ValueError, ZeroDivisionError):
-        raise ConfigError(f"aspect debe tener la forma '4:3', no '{text}'")
+        raise ConfigError(f"aspect must look like '4:3', not '{text}'")
 
 
 def load(path):
     with open(path, "rb") as f:
         c = tomllib.load(f)
     known = {"core", "game", "video", "snac", "analogizer"}
-    need(set(c) <= known, f"secciones desconocidas: {sorted(set(c) - known)}")
+    need(set(c) <= known, f"unknown sections: {sorted(set(c) - known)}")
     for s in ("core", "game", "video"):
-        need(s in c, f"falta la seccion [{s}]")
+        need(s in c, f"missing section [{s}]")
     keys = {
         "core": {"name", "sys_clock_hz", "video_clock_hz"},
         "game": {"width", "height", "pixel_clock_hz", "refresh_hz", "aspect", "vertical"},
@@ -71,7 +71,7 @@ def load(path):
     }
     for s, k in keys.items():
         extra = set(c.get(s, {})) - k
-        need(not extra, f"claves desconocidas en [{s}]: {sorted(extra)}")
+        need(not extra, f"unknown keys in [{s}]: {sorted(extra)}")
     return c
 
 
@@ -81,16 +81,16 @@ def build(c):
     snac, an = c.get("snac", {}), c.get("analogizer", {})
 
     for k in ("sys_clock_hz",):
-        need(k in core, f"falta core.{k}")
+        need(k in core, f"missing core.{k}")
     for k in ("width", "height", "pixel_clock_hz", "refresh_hz"):
-        need(k in game, f"falta game.{k}")
+        need(k in game, f"missing game.{k}")
 
     modes = video.get("modes", [])
     bad = [m for m in modes if m not in VIDEO_MODES]
-    need(not bad, f"video.modes desconocidos: {bad}. Validos: {VIDEO_MODES}")
+    need(not bad, f"unknown video.modes: {bad}. Valid: {VIDEO_MODES}")
     devs = snac.get("devices", [])
     bad = [d for d in devs if d not in DEVICES]
-    need(not bad, f"snac.devices desconocidos: {bad}. Validos: {DEVICES}")
+    need(not bad, f"unknown snac.devices: {bad}. Valid: {DEVICES}")
 
     hd = video.get("hd")
     f_sys = int(core["sys_clock_hz"])
@@ -99,25 +99,25 @@ def build(c):
     fpix = float(game["pixel_clock_hz"])
     w, h = int(game["width"]), int(game["height"])
     aspect = aspect_value(game.get("aspect", "4:3"))
-    need(16 <= w <= 512 and 16 <= h <= 512, "game.width/height deben estar entre 16 y 512")
+    need(16 <= w <= 512 and 16 <= h <= 512, "game.width/height must be between 16 and 512")
 
     rot = bool(video.get("rotation", False))
     ovs = float(video.get("overscan_percent", 0))
-    need(0 <= ovs <= 20, "overscan_percent entre 0 y 20")
+    need(0 <= ovs <= 20, "overscan_percent must be between 0 and 20")
 
     if hd:
-        need(hd in HD, f"video.hd debe ser uno de {list(HD)}")
-        need(not modes, "Perfil HD: deja video.modes = [] (un bitstream HD no puede dar "
-                        "ademas modos de 15/31 kHz; genera una segunda configuracion)")
+        need(hd in HD, f"video.hd must be one of {list(HD)}")
+        need(not modes, "HD profile: leave video.modes = [] (an HD bitstream cannot also "
+                        "give 15/31 kHz modes; generate a second configuration)")
         f_need = HD[hd][0]
         need(abs(f_vo - f_need) / f_need < 0.005,
-             f"{hd} necesita core.video_clock_hz = {int(f_need)} (segundo reloj de PLL)")
-        warn.append(f"{hd}: reloj de pixel de {f_need / 1e6:g} MHz por el puerto de cartucho SIN PROBAR "
-                    "en hardware. Valida el cierre de tiempos y la imagen antes de distribuir.")
+             f"{hd} needs core.video_clock_hz = {int(f_need)} (second PLL clock)")
+        warn.append(f"{hd}: {f_need / 1e6:g} MHz pixel clock through the cartridge port NOT TESTED "
+                    "on hardware. Check timing closure and the picture before distributing.")
     else:
-        need(modes, "video.modes esta vacio")
-        need(f_vo == f_sys, "En el perfil CRT video_clock_hz debe ser igual a sys_clock_hz "
-                            "(el camino nativo muestrea ce_pix del juego)")
+        need(modes, "video.modes is empty")
+        need(f_vo == f_sys, "In the CRT profile video_clock_hz must equal sys_clock_hz "
+                            "(the native path samples the game's ce_pix)")
 
     en = {
         "EN_NATIVE": any(m in modes for m in ("rgbs", "rgsb", "ypbpr", "yc", "scandoubler")),
@@ -130,22 +130,22 @@ def build(c):
     }
     en["EN_FB"] = en["EN_480I"] or en["EN_480P"] or en["EN_VESA"]
     en["EN_ROTATE"] = rot
-    need(not rot or en["EN_FB"], "rotation = true exige 480i, 480p, vga o hd (no hay 240p girado "
-                                 "ni giro con el scandoubler)")
+    need(not rot or en["EN_FB"], "rotation = true requires 480i, 480p, vga or hd (there is no rotated 240p "
+                                 "and no rotation with the scandoubler)")
     if en["EN_480P"]:
-        need(en["EN_YPBPR"], "480p solo se ofrece con salida ypbpr")
+        need(en["EN_YPBPR"], "480p is only offered with ypbpr output")
     if en["EN_DOUBLER"]:
-        need(f_vo / fpix >= 4, "scandoubler: video_clock_hz debe ser >= 4 x pixel_clock_hz")
+        need(f_vo / fpix >= 4, "scandoubler: video_clock_hz must be >= 4 x pixel_clock_hz")
         if abs(f_vo / fpix - round(f_vo / fpix)) > 0.01:
-            warn.append("scandoubler: el reloj de video no es multiplo entero del reloj de pixel; "
-                        "puede haber columnas desiguales.")
+            warn.append("scandoubler: the video clock is not an integer multiple of the pixel clock; "
+                        "columns may be uneven.")
     if en["EN_NATIVE"] and not (15000 < fps * 262 < 16500):
-        warn.append(f"refresh_hz = {fps:g}: comprueba que el raster nativo del juego es de 15 kHz.")
+        warn.append(f"refresh_hz = {fps:g}: check that the game's native raster is 15 kHz.")
     if not 59.0 <= fps <= 61.0:
-        warn.append(f"El juego va a {fps:g} Hz. NTSC es 59.94 Hz: 480i/480p/Y-C heredan esa cadencia "
-                    "y algunos televisores o capturadoras no la aceptaran.")
+        warn.append(f"The game runs at {fps:g} Hz. NTSC is 59.94 Hz: 480i/480p/Y-C inherit that rate "
+                    "and some TVs or capture devices will not accept it.")
     if en["EN_YC"] and f_vo < 28_000_000:
-        warn.append("Y/C: con menos de ~28 MHz la portadora de color sale muy poco muestreada.")
+        warn.append("Y/C: below ~28 MHz the color subcarrier is very coarsely sampled.")
 
     # ------------------------------------------------------------ tiempos
     def cyc(us, f=f_vo):
@@ -154,8 +154,8 @@ def build(c):
     lat = math.ceil(75e-9 * f_sys)
     if en["EN_FB"]:
         need(f_sys / fpix >= lat + 3,
-             f"PSRAM: cada escritura tarda {lat + 3} ciclos y solo hay {f_sys / fpix:.1f} por pixel. "
-             "Sube sys_clock_hz.")
+             f"PSRAM: each write takes {lat + 3} cycles and there are only {f_sys / fpix:.1f} per pixel. "
+             "Raise sys_clock_hz.")
 
     table = {}
     line15, line31 = 1 / 15734.264e-6 / 1.0, 1 / 31468.53e-6 / 1.0   # us
@@ -180,8 +180,8 @@ def build(c):
         div = max(1, round(f_vo / 25.175e6))
         fp = f_vo / div
         if abs(fp - 25.175e6) / 25.175e6 > 0.08:
-            warn.append(f"VGA 640x480: el pixel sale a {fp / 1e6:.2f} MHz (nominal 25.175); "
-                        "la anchura en pixeles cambia, los tiempos se respetan.")
+            warn.append(f"VGA 640x480: the pixel clock is {fp / 1e6:.2f} MHz (nominal 25.175); "
+                        "the width in pixels changes, the timings are kept.")
         table["vga"] = dict(mode=2, il=0, vesa=1, ticks=525, div=div, hs_w=cyc(3.81), eq_w=cyc(2.3),
                             broad_w=cyc(3.81), vs_first=0, vs_n=2, hs_pos=0, vs_pos=0,
                             de_x=round(5.66e-6 * fp), de_w=round(25.42e-6 * fp),
@@ -191,11 +191,11 @@ def build(c):
         pf, htot, hs, dex, dew, vtot, vsn, vfirst, vn, pos, screen = HD[hd]
         real_htot = f_vo / (fps * vtot)
         need(real_htot >= dex + dew + 8,
-             f"{hd} a {fps:g} Hz: la linea ({real_htot:.0f} px) no cubre la zona activa. "
-             "Baja la resolucion.")
+             f"{hd} at {fps:g} Hz: the line ({real_htot:.0f} px) does not cover the active area. "
+             "Lower the resolution.")
         if abs(real_htot - htot) / htot > 0.03:
-            warn.append(f"{hd} a {fps:g} Hz: htotal = {real_htot:.0f} (VESA {htot}). "
-                        "Es genlock al juego; el monitor puede no aceptarlo.")
+            warn.append(f"{hd} at {fps:g} Hz: htotal = {real_htot:.0f} (VESA {htot}). "
+                        "It is genlocked to the game; the monitor may reject it.")
         table["hd"] = dict(mode=2, il=0, vesa=1, ticks=vtot, div=1, hs_w=hs, eq_w=hs, broad_w=hs,
                            vs_first=0, vs_n=vsn, hs_pos=int(pos), vs_pos=int(pos), de_x=dex, de_w=dew,
                            v_first0=vfirst, v_first1=vfirst, v_n=vn, V=vn, screen=screen,
@@ -215,15 +215,15 @@ def build(c):
             iw = int(round(iw * (1 - ovs / 100)))
             ih = int(round(ih * (1 - ovs / 100))) & ~1
             sx, sy = int(round(sw * 65536 / iw)), int(round(sh * 65536 / ih))
-            need(sx < 4 * 65536 and sy < 4 * 65536, f"{name}: la reduccion supera 4x")
+            need(sx < 4 * 65536 and sy < 4 * 65536, f"{name}: downscaling exceeds 4x")
             t["place"][r] = dict(img_x=(H - iw) // 2, img_w=iw, img_y=(V - ih) // 2, img_h=ih,
                                  step_x=sx, step_y=sy)
             lines = ih // 2 if t["il"] else ih
             row_s = (sw * (lat + 3) + 8) / f_sys
             avail = t["line_s"] * max(1.0, lines / sh)
             need(row_s <= 0.95 * avail,
-                 f"{name}{' girado' if r else ''}: leer una fila de {sw} px tarda {row_s * 1e6:.1f} us y "
-                 f"hay {avail * 1e6:.1f} us. Sube sys_clock_hz, recorta el origen o quita ese modo.")
+                 f"{name}{' rotated' if r else ''}: reading a row of {sw} px takes {row_s * 1e6:.1f} us and "
+                 f"there are {avail * 1e6:.1f} us. Raise sys_clock_hz, crop the source or drop that mode.")
             t["place"][r]["load"] = row_s / avail
 
     cb = video.get("colorburst")
@@ -231,7 +231,7 @@ def build(c):
         cb = [cyc(0.842), cyc(4.152), cyc(4.994)]
     if en["EN_YC"]:
         need(len(cb) == 3 and cb[0] < 128 and cb[1] < 1024 and cb[2] < 1024,
-             "video.colorburst = [inicio<128, fin_ntsc<1024, fin_pal<1024]")
+             "video.colorburst = [start<128, ntsc_end<1024, pal_end<1024]")
     else:
         cb = [0, 0, 0]
 
@@ -239,28 +239,28 @@ def build(c):
     sen = {f"EN_{d.upper()}": d in devs for d in DEVICES if d != "pce_multitap" and d != "psx_multitap"}
     sen["EN_PCE_MTAP"] = "pce_multitap" in devs
     sen["EN_PSX_MTAP"] = "psx_multitap" in devs
-    need("guncon" not in devs or "psx" in devs, "guncon necesita psx en snac.devices")
+    need("guncon" not in devs or "psx" in devs, "guncon needs psx in snac.devices")
     n64p = int(snac.get("n64_players", 4))
-    need(1 <= n64p <= 4, "n64_players entre 1 y 4")
+    need(1 <= n64p <= 4, "n64_players must be between 1 and 4")
     codes = [int(snac.get("code_sms", 0x16)), int(snac.get("code_psx_multitap", 0x17)),
              int(snac.get("code_psx_multitap_analog", 0x18))]
     used = {0, 1, 2, 3, 4, 5, 6, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21}
     need(len(set(codes)) == 3 and all(0 < x < 32 and x not in used for x in codes),
-         "los codigos SNAC propios deben ser distintos, menores de 32 y no usados (0-6, 9, 0xB-0x15)")
+         "own SNAC codes must be different, below 32 and unused (not 0-6, 9, 0xB-0x15)")
     if "sms" in devs:
-        warn.append("SMS: Arriba/Abajo comparten bank1 con el reloj de video y el azul del DAC. El banco "
-                    "se invierte una vez por linea durante el porche frontal: comprueba en tu CRT que no "
-                    "aparecen artefactos.")
+        warn.append("SMS: Up/Down share bank1 with the video clock and the DAC blue. The bank "
+                    "is reversed once per line during the front porch: check on your CRT that no "
+                    "artifacts appear.")
     if "psx_multitap" in devs:
-        warn.append("Multitap de PSX: lector nuevo, verificado solo en simulacion. Exige un mando en la "
-                    "ranura A.")
+        warn.append("PSX multitap: new reader, verified in simulation only. Needs a controller in "
+                    "slot A.")
     if "ps2" in devs:
-        warn.append("PS/2: necesita el adaptador SNAC especifico; mientras se configura el raton se "
-                    "congelan teclado y mando.")
+        warn.append("PS/2: needs the specific SNAC adapter; keyboard and controller are frozen "
+                    "while the mouse is being set up.")
     if "psx" in devs:
-        warn.append("dualshock_controller.v (K. Degawa) es freeware para uso NO comercial.")
+        warn.append("dualshock_controller.v (K. Degawa) is freeware for NON-commercial use.")
     if "n64" in devs:
-        warn.append("N64: no conectes mandos N64 con cores que no lo admitan.")
+        warn.append("N64: do not connect N64 pads to cores that do not support them.")
 
     cfg_addr = int(an.get("config_address", 0xF7))
     return dict(
@@ -273,12 +273,12 @@ def build(c):
     )
 
 
-# ==================================================================== salida
+# ==================================================================== output
 FIELDS = [("il", 1), ("vesa", 1), ("ticks", 11), ("div", 4), ("hs_w", 13), ("eq_w", 13),
           ("broad_w", 13), ("vs_first", 11), ("vs_n", 11), ("hs_pos", 1), ("vs_pos", 1), ("de_x", 12),
           ("de_w", 12), ("v_first0", 11), ("v_first1", 11), ("v_n", 11)]
 PLACE = [("img_x", 12), ("img_w", 12), ("img_y", 11), ("img_h", 11), ("step_x", 18), ("step_y", 18)]
-BANNER = "// GENERADO por tools/anlg_gen.py - no editar\n"
+BANNER = "// GENERATED by tools/anlg_gen.py - do not edit\n"
 
 
 def gen_modes(p):
@@ -326,7 +326,7 @@ def parameters(p):
 
 
 def ports_of_top():
-    """Lee la lista de puertos de anlg_top.sv para que el envoltorio no pueda desincronizarse."""
+    """Reads the port list of anlg_top.sv so that the wrapper cannot drift out of sync."""
     text = (FW / "rtl" / "anlg_top.sv").read_text()
     body = text[text.index(")(\n") + 3:text.index("\n);\n")]
     decls, names, last = [], [], None
@@ -390,7 +390,7 @@ def files_for(p):
 def gen_qip(p, out):
     rel = os.path.relpath(FW, out).replace(os.sep, "/")
     kind = {".sv": "SYSTEMVERILOG_FILE", ".v": "VERILOG_FILE", ".vhd": "VHDL_FILE"}
-    lines = ["# GENERADO por tools/anlg_gen.py"]
+    lines = ["# GENERATED by tools/anlg_gen.py"]
     entry = 'set_global_assignment -name {} [file join $::quartus(qip_path) "{}"]'
     for f in files_for(p):
         lines.append(entry.format(kind[Path(f).suffix], f"{rel}/{f}"))
@@ -409,7 +409,7 @@ def lst(name, i, addr, options):
 def gen_interact(p):
     base = p["cfg_addr"] << 24
     out = []
-    fmts = [(0, "Nativo 240p")]
+    fmts = [(0, "Native 240p")]
     if "480i" in p["table"]:
         fmts.append((1, "480i"))
     if "480p" in p["table"]:
@@ -459,9 +459,9 @@ def gen_hook(p):
     conns = ",\n".join(f"    .{n:<24}({special.get(n, n if n.startswith(('cont', 'cart', 'cram')) else '')})"
                        for n in names)
     words = "\n".join(f"wire [31:0] anlg_p{i}_key, anlg_p{i}_joy;" for i in range(1, 5))
-    return f"""{BANNER}// Fragmento para core_top.sv. Sustituye clk_sys y los nombres core_* por los de tu core.
-// 1) Quita de core_top las asignaciones de la plantilla a cart_tran_*, cart_pin30_pwroff_reset
-//    y cram0_*/cram1_*, y quita core.json "cartridge_adapter" si vale -1.
+    return f"""{BANNER}// Fragment for core_top.sv. Replace clk_sys and the core_* names with your core's.
+// 1) Remove from core_top the template assignments to cart_tran_*, cart_pin30_pwroff_reset
+//    and cram0_*/cram1_*, and set "cartridge_adapter": 0 in core.json.
 
 wire        anlg_rd_hit;
 wire [31:0] anlg_rd_data;
@@ -471,40 +471,40 @@ analogizer u_analogizer (
 {conns}
 );
 
-// pines de PSRAM que el framework no gobierna (modo asincrono)
+// PSRAM pins the framework does not drive (asynchronous mode)
 assign cram0_clk = 1'b0;  assign cram0_cre = 1'b0;  assign cram0_ce1_n = 1'b1;
 assign cram0_ub_n = 1'b0; assign cram0_lb_n = 1'b0;
 assign cram1_clk = 1'b0;  assign cram1_cre = 1'b0;  assign cram1_ce1_n = 1'b1;
 assign cram1_ub_n = 1'b0; assign cram1_lb_n = 1'b0;
 
-// 2) En el multiplexor de bridge_rd_data:
+// 2) In the bridge_rd_data multiplexer:
 //      32'h{p['cfg_addr']:02X}xxxxxx: bridge_rd_data <= anlg_rd_data;
-// 3) Usa anlg_pN_key / anlg_pN_joy donde antes usabas contN_key / contN_joy
-//    (van en clk_74a, igual que las originales).
-// 4) Pantalla de la Pocket: rgb = pocket_blank_screen ? 24'd0 : {{core_r, core_g, core_b}};
-// 5) GunCon (opcional): el sync de la pistola sale por port_tran_so en colector abierto:
+// 3) Use anlg_pN_key / anlg_pN_joy where you used contN_key / contN_joy
+//    (they are in clk_74a, like the originals).
+// 4) Pocket screen: rgb = pocket_blank_screen ? 24'd0 : {{core_r, core_g, core_b}};
+// 5) GunCon (optional): the gun sync goes out on port_tran_so as open drain:
 //      assign port_tran_so     = gun_sync_low ? 1'b0 : 1'bz;
 //      assign port_tran_so_dir = gun_sync_low;
 """
 
 
 def gen_report(p):
-    r = [f"# Informe de generacion: {p['name']}", "",
-         f"- Reloj de sistema {p['f_sys'] / 1e6:.6f} MHz, reloj de DAC {p['f_vo'] / 1e6:.6f} MHz",
-         f"- Origen {p['w']}x{p['h']}; latencia PSRAM {p['lat']} ciclos",
-         f"- Video: {', '.join(p['modes']) or p['hd']}; giro: {'si' if p['rot'] else 'no'}",
-         f"- SNAC: {', '.join(p['devs']) or 'ninguno'}"]
+    r = [f"# Generation report: {p['name']}", "",
+         f"- System clock {p['f_sys'] / 1e6:.6f} MHz, DAC clock {p['f_vo'] / 1e6:.6f} MHz",
+         f"- Source {p['w']}x{p['h']}; PSRAM latency {p['lat']} cycles",
+         f"- Video: {', '.join(p['modes']) or p['hd']}; rotation: {'yes' if p['rot'] else 'no'}",
+         f"- SNAC: {', '.join(p['devs']) or 'none'}"]
     if p["en"]["EN_YC"]:
         r.append(f"- Y/C: PHASE_INC NTSC {p['ntsc_inc']}, PAL {p['pal_inc']}, burst {p['cb']}")
     if p["table"]:
-        r += ["", "| Modo | div | pixeles activos | lineas | imagen (sin giro) | imagen (girada) | carga PSRAM |",
+        r += ["", "| Mode | div | active pixels | lines | picture (not rotated) | picture (rotated) | PSRAM load |",
               "|---|---|---|---|---|---|---|"]
         for name, t in p["table"].items():
             a, b = t["place"][0], t["place"].get(1)
             load = max(x["load"] for x in t["place"].values())
             r.append(f"| {name} | {t['div']} | {t['de_w']} | {t['V']} | {a['img_w']}x{a['img_h']} | "
                      + (f"{b['img_w']}x{b['img_h']}" if b else "-") + f" | {load * 100:.0f} % |")
-    r += ["", "## Avisos", ""] + ([f"- {w}" for w in p["warn"]] or ["- ninguno"])
+    r += ["", "## Warnings", ""] + ([f"- {w}" for w in p["warn"]] or ["- none"])
     return "\n".join(r) + "\n"
 
 
@@ -530,8 +530,8 @@ def main():
         (out / name).write_text(text)
     shutil.copy(FW / "rtl" / "anlg.sdc", out / "analogizer.sdc")
     for w in p["warn"]:
-        print(f"AVISO: {w}", file=sys.stderr)
-    print(f"Generado en {out}: {', '.join(sorted(files))}, analogizer.sdc")
+        print(f"WARNING: {w}", file=sys.stderr)
+    print(f"Generated in {out}: {', '.join(sorted(files))}, analogizer.sdc")
 
 
 if __name__ == "__main__":

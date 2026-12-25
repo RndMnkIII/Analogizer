@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Sincronizador de 3 etapas (igual que analogizer_synch del core Ikari Warriors).
-// Se desactiva la inferencia de registros de desplazamiento para que las etapas
-// sigan siendo registros con nombre (los cortes del .sdc apuntan a stage_1).
+// 3-stage synchronizer (same as analogizer_synch in the Ikari Warriors core).
+// Shift register inference is disabled so that the stages remain named
+// registers (the .sdc false paths point at stage_1).
 `default_nettype none
 (* altera_attribute = "-name AUTO_SHIFT_REGISTER_RECOGNITION OFF" *)
 module anlg_sync #(parameter integer WIDTH = 1) (

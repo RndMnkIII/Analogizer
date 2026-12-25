@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// PSRAM celular de la Pocket en modo asincrono, un acceso de 16 bits.
-// De ikari_psram (@RndMnkIII), con la latencia como parametro:
-// LAT = ceil(75 ns * f_clk). Cada acceso dura LAT + 3 ciclos.
+// The Pocket's cellular PSRAM in asynchronous mode, one 16-bit access.
+// From ikari_psram (@RndMnkIII), with the latency as a parameter:
+// LAT = ceil(75 ns * f_clk). Each access takes LAT + 3 cycles.
 `default_nettype none
 module anlg_psram #(parameter integer LAT = 4) (
     input  wire         clk,

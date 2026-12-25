@@ -1,5 +1,5 @@
-// Mide el sincronismo que genera anlg_timing en 480i (serracion, semilineas,
-// frecuencias) y en 480p, con la tabla del ejemplo 03.
+// Measures the sync anlg_timing generates in 480i (serration, half lines,
+// frequencies) and in 480p, with the table of example 03.
 `timescale 1ns/1ps
 module tb;
     localparam real F = 52.263896e6, T = 1e9 / F;
@@ -18,7 +18,7 @@ module tb;
         .de_x(de_x), .de_w(de_w), .v_first0(v_first0), .v_first1(v_first1), .v_n(v_n), .img_x(img_x),
         .img_w(img_w), .img_y(img_y), .img_h(img_h), .step_x(step_x), .step_y(step_y));
 
-    // cuadro del juego a 59,94 Hz
+    // game frame at 59.94 Hz
     integer fc = 0;
     reg frame_start = 0;
     localparam integer FLEN = 871936;
@@ -32,7 +32,7 @@ module tb;
         .vs_pos(vs_pos), .de_x(de_x), .de_w(de_w), .v_first0(v_first0), .v_first1(v_first1), .v_n(v_n),
         .field(field), .line_start(), .al(), .v_active(), .v_pre(), .de(), .px(), .px_end(), .hs(), .vs(), .cs(cs));
 
-    // clasifica cada pulso bajo: H (4,7 us), E (igualacion 2,3 us), B (ancho)
+    // classifies each low pulse: H (4.7 us), E (equalizing 2.3 us), B (broad)
     integer frames = 0, run_n = 0, errors = 0;
     realtime tf = 0, tr = 0, prev = 0;
     byte kind, last = "?";
@@ -42,8 +42,8 @@ module tb;
     always @(posedge frame_start) begin
         frames++;
         if (frames > 3 && frames <= 5) begin
-            $display("  campo: H=%0d igualacion=%0d anchos=%0d   periodo de linea %.3f..%.3f us", nh, ne, nb, gmin, gmax);
-            $display("  secuencia: %s", seq);
+            $display("  field: H=%0d equalizing=%0d broad=%0d   line period %.3f..%.3f us", nh, ne, nb, gmin, gmax);
+            $display("  sequence: %s", seq);
         end
         nh = 0; ne = 0; nb = 0; gmin = 1e9; gmax = 0; seq = ""; last = "?"; run_n = 0;
     end

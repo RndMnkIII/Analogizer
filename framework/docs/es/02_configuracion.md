@@ -1,5 +1,7 @@
 # Configuración
 
+[English](../02_configuration.md) · **Español**
+
 ## El script
 
 ```sh
@@ -55,16 +57,16 @@ Solo se sintetiza lo que pides: quitar mandos y modos ahorra lógica y memoria.
 
 | Fichero | Caso |
 |---|---|
-| `01_minimo_rgbs.toml` | RGBS/RGsB y mandos serie. Sin frame buffer. |
-| `02_consola_yc_scandoubler.toml` | Consola de 53,69 MHz con Y/C y scandoubler. |
-| `03_arcade_vertical.toml` | Arcade de monitor vertical: todos los modos CRT, VGA y giro. |
+| `01_minimal_rgbs.toml` | RGBS/RGsB y mandos serie. Sin frame buffer. |
+| `02_console_yc_scandoubler.toml` | Consola de 53,69 MHz con Y/C y scandoubler. |
+| `03_vertical_arcade.toml` | Arcade de monitor vertical: todos los modos CRT, VGA y giro. |
 | `04_hd_720p.toml` | Perfil HD con segundo reloj. |
 
 ## analogizer.bin
 
 La forma recomendada de crearlo es [Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox), desde la propia Pocket.
 
-![Analogizer Toolbox escribe analogizer.bin y el core lo lee al arrancar](img/toolbox-flow-es.svg)
+![Analogizer Toolbox escribe analogizer.bin y el core lo lee al arrancar](../img/toolbox-flow-es.svg)
 
 4 bytes en little endian en `0xF7000000` (slot 10). Es el formato del Analogizer Configurator y de
 Analogizer Toolbox.

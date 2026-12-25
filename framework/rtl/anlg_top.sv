@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Analogizer modular para openFPGA (Analogue Pocket): capa unica entre el core
-// y el puerto de cartucho. No se instancia a mano: tools/anlg_gen.py genera el
-// modulo 'analogizer' con los parametros y el fragmento para core_top.
+// Modular Analogizer for openFPGA (Analogue Pocket): single layer between the core
+// and the cartridge port. Do not instantiate it by hand: tools/anlg_gen.py generates
+// the 'analogizer' module with the parameters and the core_top fragment.
 //
-// Dominios: clk_74a (bridge y mandos de la Pocket), clk (core/juego, PSRAM y
-// SNAC), clk_vo (DAC; en el perfil CRT es el mismo que clk).
+// Domains: clk_74a (bridge and Pocket controllers), clk (core/game, PSRAM and
+// SNAC), clk_vo (DAC; in the CRT profile it is the same as clk).
 //
-// Registros en el bridge (CONFIG_ADDR = F7):
+// Bridge registers (CONFIG_ADDR = F7):
 //   +00 analogizer.bin
-//   +04 formato  (0 nativo, 1 480i, 2 480p, 3 SVGA/VESA)
-//   +08 giro     (0 no, 1 90 CW, 2 90 CCW)
-//   +0C asignacion de mandos (0 = la del fichero, 1..4 = modos 0..3)
-//   +10 tipo SNAC (0 = el del fichero; otro valor lo sustituye)
+//   +04 format   (0 native, 1 480i, 2 480p, 3 SVGA/VESA)
+//   +08 rotation (0 off, 1 90 CW, 2 90 CCW)
+//   +0C controller assignment (0 = the file's, 1..4 = modes 0..3)
+//   +10 SNAC type (0 = the file's; any other value overrides it)
 `default_nettype none
 module anlg_top #(
     parameter integer CLK_HZ = 50_000_000,
@@ -48,7 +48,7 @@ module anlg_top #(
     output wire        bridge_rd_hit,
     output wire [31:0] bridge_rd_data,
 
-    // video del juego (dominio clk). hs/vs de cualquier polaridad
+    // game video (clk domain). hs/vs of any polarity
     input  wire        ce_pix,
     input  wire [7:0]  r, g, b,
     input  wire        hs, vs, hblank, vblank,
@@ -56,14 +56,14 @@ module anlg_top #(
     output wire [3:0]  video_type,
     output wire        fb_active,
 
-    // mandos: entran los de la Pocket, salen ya mezclados (clk_74a)
+    // controllers: Pocket ones in, merged ones out (clk_74a)
     input  wire [31:0] cont1_key, cont2_key, cont3_key, cont4_key,
     input  wire [31:0] cont1_joy, cont2_joy, cont3_joy, cont4_joy,
     output reg  [31:0] p1_key, p2_key, p3_key, p4_key,
     output reg  [31:0] p1_joy, p2_joy, p3_joy, p4_joy,
     output reg  [15:0] p5_key,                // PC Engine multitap
 
-    // teclado y raton (clk)
+    // keyboard and mouse (clk)
     output wire        kbd_ena,
     output wire        kbd_code_new,
     output wire [7:0]  kbd_code,
@@ -90,7 +90,7 @@ module anlg_top #(
     inout  wire [15:0]  cram1_dq,
     output wire         cram1_adv_n, cram1_ce_n, cram1_oe_n, cram1_we_n,
 
-    // puerto de cartucho
+    // cartridge port
     inout  wire [7:0]  cart_tran_bank2,
     output wire        cart_tran_bank2_dir,
     inout  wire [7:0]  cart_tran_bank3,
@@ -105,7 +105,7 @@ module anlg_top #(
     inout  wire        cart_tran_pin31,
     output wire        cart_tran_pin31_dir
 );
-    // ================================================================ ajustes
+    // ================================================================ settings
     wire       cfg_ena;
     wire [4:0] cfg_snac;
     wire [3:0] cfg_assign, cfg_vtype;
@@ -121,12 +121,12 @@ module anlg_top #(
     );
     assign bridge_rd_hit = cfg_hit;
 
-    // Un build que solo tiene VESA (perfil HD, o modes = ["vga"]) sale siempre como
-    // VGA, aunque analogizer.bin no exista o pida una salida de 15 kHz.
+    // A build that only has VESA (HD profile, or modes = ["vga"]) always outputs
+    // VGA, even if analogizer.bin is missing or asks for a 15 kHz output.
     localparam VESA_ONLY = !EN_NATIVE && !EN_DOUBLER && EN_MODES == 3'b100;
     wire [3:0] vtype = VESA_ONLY && (cfg_vtype < 4'd5 || cfg_vtype > 4'd9) ? 4'd5 : cfg_vtype;
 
-    // opciones del menu del core
+    // core menu options
     wire [31:0] menu_d = bridge_endian_little ? {bridge_wr_data[7:0], bridge_wr_data[15:8],
                                                  bridge_wr_data[23:16], bridge_wr_data[31:24]} : bridge_wr_data;
     reg [1:0] m_fmt = 2'd0, m_rot = 2'd0;
@@ -168,7 +168,7 @@ module anlg_top #(
     anlg_sync u_ls (.clk(clk), .i(pll_locked), .o(lk_s));
     reg rst = 1'b1;
     always @(posedge clk) rst <= ~rn_s | ~lk_s;
-    wire io_off = rst | ~cfg_ena;             // puerto de cartucho suelto
+    wire io_off = rst | ~cfg_ena;             // cartridge port released
 
     assign video_type = vtype;
     assign pocket_blank_screen = cfg_blank;
@@ -222,7 +222,7 @@ module anlg_top #(
     wire [3:0] vtype_vo;
     wire [1:0] path_vo;
     anlg_sync #(.WIDTH(6)) u_vs (.clk(clk_vo), .i({vtype, path}), .o({vtype_vo, path_vo}));
-    // hasta que el frame buffer tiene un cuadro completo se sigue en nativo
+    // native until the frame buffer holds a complete frame
     wire [1:0] path_eff = (path_vo == 2'd2 && !fb_on) ? (EN_DOUBLER && vtype_vo >= 4'd5 ? 2'd1 : 2'd0) : path_vo;
 
     wire [5:0] dac_r, dac_g, dac_b;
@@ -290,7 +290,7 @@ module anlg_top #(
         assign gun_fire2 = 1'b0; assign gun_bomb2 = 1'b0; assign gun_sync_low = 1'b0;
     end endgenerate
 
-    // ================================================================ mandos -> Pocket
+    // ================================================================ controllers -> Pocket
     wire [15:0] k1s, k2s, k3s, k4s, k5s;
     wire [31:0] j1s, j2s, j3s, j4s;
     wire [3:0]  as_s;
@@ -300,7 +300,7 @@ module anlg_top #(
     anlg_sync #(.WIDTH(7)) u_c (.clk(clk_74a), .i({assignment, cfg_ena && snac_type != 5'd0 && snac_type != 5'h0F,
                                                    has_sticks, is_n64}), .o({as_s, en_s, st_s, n64_s}));
 
-    // el stick de N64 solo recorre unos +-80: x1,625 con saturacion
+    // the N64 stick only travels about +-80: x1.625 with saturation
     function automatic [7:0] n64_axis(input [7:0] u);
         reg signed [9:0] s, v;
         begin
@@ -312,7 +312,7 @@ module anlg_top #(
     function automatic [31:0] joy_of(input [31:0] j);
         joy_of = n64_s ? {16'h8080, n64_axis(j[15:8]), n64_axis(j[7:0])} : j;
     endfunction
-    // stick -> cruceta: siempre en mandos analogicos usados en modo digital
+    // stick -> d-pad: always on analog controllers used in digital mode
     function automatic [15:0] pad_of(input [15:0] k, input [31:0] j);
         reg m;
         begin
@@ -350,7 +350,7 @@ module anlg_top #(
         endcase
     end
 
-    // ================================================================ puerto de cartucho
+    // ================================================================ cartridge port
     wire bk1_off = io_off | sms_release;
     assign cart_tran_bank0     = io_off ? 4'hF : (bk0_dir ? bk0_out : 4'hZ);
     assign cart_tran_bank0_dir = io_off ? 1'b1 : bk0_dir;

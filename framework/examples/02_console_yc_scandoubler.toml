@@ -1,6 +1,6 @@
-# Ejemplo 2: consola 8/16 bits: CRT (RGBS, YPbPr, Y/C) y monitor (scandoubler).
+# Example 2: 8/16-bit console: CRT (RGBS, YPbPr, Y/C) and monitor (scandoubler).
 [core]
-name = "consola"
+name = "console"
 sys_clock_hz = 53_693_181
 
 [game]

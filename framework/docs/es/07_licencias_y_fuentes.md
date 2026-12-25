@@ -1,5 +1,7 @@
 # Licencias y fuentes
 
+[English](../07_licenses_and_sources.md) · **Español**
+
 El código nuevo es **GPL-3.0-or-later** (ver `LICENSE`). En `rtl/vendor/`:
 
 | Fichero | Autor | Condiciones |

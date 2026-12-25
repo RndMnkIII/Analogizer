@@ -67,7 +67,7 @@
 
 ## Framework de Analogizer (desarrollo)
 
-Los cores añaden el soporte Analogizer con el framework modular de [`framework/`](../framework/README.md). Se describe
+Los cores añaden el soporte Analogizer con el framework modular de [`framework/`](../framework/README.es.md). Se describe
 el juego en un fichero TOML y un script genera el módulo SystemVerilog, el `.qip`, el fragmento de `core_top` y las
 entradas JSON de APF:
 

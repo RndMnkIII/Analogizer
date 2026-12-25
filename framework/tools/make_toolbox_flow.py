@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Genera la infografia Toolbox -> analogizer.bin -> core (SVG, ES y EN)."""
+"""Builds the Toolbox -> analogizer.bin -> core infographic (SVG, EN and ES)."""
 from html import escape
 from pathlib import Path
 
@@ -38,7 +38,7 @@ def draw(t):
     arrow(371, 318, "START")
     arrow(771, 318, t["boot"])
 
-    # 1. pestanas de la Toolbox
+    # 1. Toolbox tabs
     for i, (tab, what) in enumerate(t["tabs"]):
         y = 200 + i * 46
         box(48, y, 72, 34, AMBER, BG, 6)
@@ -49,7 +49,7 @@ def draw(t):
     txt(48, 505, t["alt1"], 12, MUTED)
     txt(48, 522, t["alt2"], 12, MUTED)
 
-    # 2. campos del fichero
+    # 2. file fields
     txt(448, 205, "/Assets/analogizer/common/", 13, BLUE, mono=True)
     for i, (bits, what, used) in enumerate(t["fields"]):
         y = 218 + i * 32
@@ -60,7 +60,7 @@ def draw(t):
     txt(448, 490, "0x00000823  →  23 08 00 00", 15, TEXT, True, True)
     txt(448, 518, t["unused"], 12, MUTED)
 
-    # 3. recorrido dentro del core
+    # 3. path inside the core
     for i, (a, b) in enumerate(t["chain"]):
         y = 196 + i * 68
         box(848, y, 304, 50, LINE, BG, 8)
@@ -69,7 +69,7 @@ def draw(t):
         if i < 4:
             o.append(f'<path d="M1000 {y+52} v10 m-5 -5 l5 6 5 -6" stroke="{GREEN}" stroke-width="2" fill="none"/>')
 
-    # pasos
+    # steps
     for i, s in enumerate(t["steps"]):
         x = 30 + i * 230
         box(x, 558, 220, 52)
@@ -77,7 +77,7 @@ def draw(t):
         txt(x + 26, 589, str(i + 1), 14, "#1a1200", True, anchor="middle")
         txt(x + 48, 589, s, 13)
 
-    # que va en cada sitio
+    # what goes where
     for x, col, head, lines in ((30, BLUE, t["infile"], t["infile_l"]), (610, GREEN, t["inmenu"], t["inmenu_l"])):
         box(x, 628, 560, 124, col)
         txt(x + 18, 655, head, 15, col, True)
@@ -139,7 +139,7 @@ EN = dict(
     switches="Adapter switches: SOG ON only for RGsB and YPbPr · A/B on B for PlayStation controllers.")
 
 if __name__ == "__main__":
-    for lang, t in (("es", ES), ("en", EN)):
+    for lang, t in (("en", EN), ("es", ES)):
         svg = draw(t)
         for d in (ROOT / "framework/docs/img", ROOT / "docs/guide/assets/img"):
             (d / f"toolbox-flow-{lang}.svg").write_text(svg, encoding="utf-8")

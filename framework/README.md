@@ -1,45 +1,49 @@
-# Framework modular de Analogizer para openFPGA (Analogue Pocket)
+# Modular Analogizer framework for openFPGA (Analogue Pocket)
 
-[English](README_en.md)
+**English** · [Español](README.es.md)
 
-## De un vistazo
+## At a glance
 
-![Framework, puerto de cartuchos y adaptador Analogizer](docs/img/overview-es.svg)
+![Framework, cartridge port and Analogizer adapter](docs/img/overview-en.svg)
 
-Más diagramas: [salida de vídeo](docs/img/video-output-es.svg) · [puerto de cartuchos](docs/img/cartridge-port-es.svg) ·
-[líneas SNAC](docs/img/snac-lines-es.svg)
+More diagrams: [video output](docs/img/video-output-en.svg) · [cartridge port](docs/img/cartridge-port-en.svg) ·
+[SNAC lines](docs/img/snac-lines-en.svg)
 
-## Configuración con Analogizer Toolbox
+## Configuration with Analogizer Toolbox
 
-[Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox) es el core de la Pocket con el que el usuario elige salida de vídeo y mando SNAC.
-Guarda `analogizer.bin`, y los cores hechos con este framework lo leen al arrancar.
+[Analogizer Toolbox](https://github.com/RndMnkIII/AnalogizerToolbox) is the Pocket core where the user picks the video
+output and the SNAC controller. It saves `analogizer.bin`, and cores built with this framework read it at start-up.
 
-![Analogizer Toolbox escribe analogizer.bin y el core lo lee al arrancar](docs/img/toolbox-flow-es.svg)
+![Analogizer Toolbox writes analogizer.bin and the core reads it at start-up](docs/img/toolbox-flow-en.svg)
 
-Parte de la implementación del core Ikari Warriors para Pocket. Describes tu juego en un fichero TOML y el
-script genera el módulo SystemVerilog, el `.qip`, el fragmento de `core_top` y los JSON de APF.
+The framework starts from the implementation of the Ikari Warriors core for Pocket. You describe your game in a TOML
+file and the script generates the SystemVerilog module, the `.qip`, the `core_top` fragment and the APF JSON entries.
+It needs Python 3.11 or later.
 
 ```sh
-python3 tools/anlg_gen.py examples/03_arcade_vertical.toml -o gen/mi_core
+python3 tools/anlg_gen.py examples/03_vertical_arcade.toml -o gen/my_core
 ```
 
-**Estado:** simulado con Verilator; **no compilado en Quartus ni probado en hardware**.
-Detalle en [docs/06](docs/06_arquitectura_y_estado.md).
+**Status:** simulated with Verilator; **not yet built in Quartus or tested on hardware**.
+Details in [docs/06](docs/06_architecture_and_status.md).
 
-## Qué incluye
+## What it includes
 
-- **Mandos SNAC:** DB15, NES, SNES, PC Engine y multitap (5), Master System, PSX (2, o 4 con multitap,
-  digital/analógico, GunCon), N64 (4), teclado y ratón PS/2.
-- **Vídeo:** RGBS y RGsB (240p, 480i), YPbPr (240p, 480i, 480p), Y/C NTSC/PAL60, scandoubler, VGA 640x480
-  y, en un bitstream aparte, 800x600, 1024x768 y 720p.
-- **Giro** de 90° CW/CCW a partir de 480i.
+- **SNAC controllers:** DB15, NES, SNES, PC Engine and multitap (5), Master System, PSX (2, or 4 with multitap,
+  digital/analog, GunCon), N64 (4), PS/2 keyboard and mouse.
+- **Video:** RGBS and RGsB (240p, 480i), YPbPr (240p, 480i, 480p), Y/C NTSC/PAL60, scandoubler, VGA 640x480
+  and, as a separate bitstream, 800x600, 1024x768 and 720p.
+- **90° rotation** CW/CCW from 480i up.
 
-## Documentación
+## Documentation
 
-1. [Integración en un core](docs/01_integracion.md)
-2. [Configuración: TOML, analogizer.bin y menú](docs/02_configuracion.md)
-3. [Señales de vídeo: progresivo, entrelazado, serrado, NTSC/PAL, modos y giro](docs/03_video.md)
-4. [Salida Y/C](docs/04_yc.md)
-5. [Mandos SNAC](docs/05_snac.md)
-6. [Arquitectura, verificación y límites](docs/06_arquitectura_y_estado.md)
-7. [Licencias y fuentes](docs/07_licencias_y_fuentes.md)
+1. [Integration into a core](docs/01_integration.md)
+2. [Configuration: TOML, analogizer.bin and menu](docs/02_configuration.md)
+3. [Video signals: progressive, interlaced, serration, NTSC/PAL, modes and rotation](docs/03_video.md)
+4. [Y/C output](docs/04_yc.md)
+5. [SNAC controllers](docs/05_snac.md)
+6. [Architecture, verification and limits](docs/06_architecture_and_status.md)
+7. [Licenses and sources](docs/07_licenses_and_sources.md)
+
+License: GPL-3.0-or-later. Some files in `rtl/vendor/` have other terms; `dualshock_controller.v` is free for
+non-commercial use only.

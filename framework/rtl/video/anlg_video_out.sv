@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Codificacion de salida hacia el DAC del Analogizer (RGBS, RGsB, YPbPr, Y/C,
-// scandoubler y SVGA). Autor de la integracion original: @RndMnkIII.
-// Reutiliza sus modulos vga_out, yc_out_legacy, scandoubler_2 y
-// scanlines_analogizer.
+// Output encoding towards the Analogizer DAC (RGBS, RGsB, YPbPr, Y/C,
+// scandoubler and SVGA). Original integration by @RndMnkIII.
+// Reuses the vga_out, yc_out_legacy, scandoubler_2 and
+// scanlines_analogizer modules.
 //
-// Reparto de pines (Analogizer):  Y/G -> G, Pr/C -> R, Pb -> B.
-// RGsB e YPbPr sacan el sync por el pin SYNC del DAC: interruptor SOG en ON.
+// Pin assignment (Analogizer):  Y/G -> G, Pr/C -> R, Pb -> B.
+// RGsB and YPbPr output sync on the DAC SYNC pin: SOG switch ON.
 `default_nettype none
 module anlg_video_out #(
     parameter integer LINE_LENGTH = 320,
@@ -17,9 +17,9 @@ module anlg_video_out #(
     parameter [39:0] PAL_PHASE_INC = 40'd0,
     parameter [26:0] COLORBURST_RANGE = 27'd0
 )(
-    input  wire        clk,               // clk_vo = reloj del DAC
-    input  wire [3:0]  video_type,        // casi estatico
-    input  wire [1:0]  path,              // 0 nativo, 1 scandoubler, 2 frame buffer
+    input  wire        clk,               // clk_vo = DAC clock
+    input  wire [3:0]  video_type,        // quasi-static
+    input  wire [1:0]  path,              // 0 native, 1 scandoubler, 2 frame buffer
 
     input  wire        ce_pix,
     input  wire [23:0] rgb,
@@ -30,9 +30,9 @@ module anlg_video_out #(
 
     output reg  [5:0]  dac_r, dac_g, dac_b,
     output reg         dac_hs, dac_vs, dac_blank_n,
-    output wire        dac_de             // para la ventana de lectura SMS
+    output wire        dac_de             // for the SMS read window
 );
-    // ------------------------------------- camino nativo
+    // ------------------------------------- native path
     wire hs_fix, vs_fix;
     sync_fix u_sh (clk, hs, hs_fix);
     sync_fix u_sv (clk, vs, vs_fix);
@@ -52,7 +52,7 @@ module anlg_video_out #(
         end
     end
     wire n_de = EN_NATIVE && !(n_hb || n_vb);
-    // Sync compuesto: durante el VS quedan los pulsos de HS invertidos (serrado)
+    // Composite sync: during VS the HS pulses appear inverted (serration)
     wire n_cs = ~(n_hs ^ n_vs);
 
     wire is_fb = path == 2'd2;
@@ -120,7 +120,7 @@ module anlg_video_out #(
             .dout(sl_rgb), .hs_out(sl_hs), .vs_out(sl_vs), .de_out(sl_de), .ce_out()
         );
     end else begin : g_nodbl
-        assign sl_rgb = s_de ? s_rgb : 24'd0;      // solo frame buffer, sin scanlines
+        assign sl_rgb = s_de ? s_rgb : 24'd0;      // frame buffer only, no scanlines
         assign sl_hs = s_hs; assign sl_vs = s_vs; assign sl_de = s_de;
     end endgenerate
 
@@ -140,7 +140,7 @@ module anlg_video_out #(
                 dac_r = ypp[23:18]; dac_g = ypp[15:10]; dac_b = ypp[7:2];
                 dac_hs = 1'b1; dac_vs = ypp_cs; dac_blank_n = 1'b1; de_q = ypp_de;
             end
-            4'd3, 4'd4: if (EN_YC) begin       // Y/C: croma por R, luma por G
+            4'd3, 4'd4: if (EN_YC) begin       // Y/C: chroma on R, luma on G
                 dac_r = yc[23:18]; dac_g = yc[15:10]; dac_b = yc[7:2];
                 dac_hs = yc_cs; dac_vs = 1'b1; dac_blank_n = 1'b1;
             end

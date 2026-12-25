@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prueba del concentrador SNAC.
+# Test of the SNAC hub.
 set -e
 cd "$(dirname "$0")/.."
 verilator --binary --timing -j 2 -Wno-fatal -Wno-BLKANDNBLK -Wno-WIDTH --top-module tb -Mdir build/obj_snac sim/tb_snac.sv \

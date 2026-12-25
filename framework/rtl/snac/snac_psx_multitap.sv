@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lector de PSX con Multitap SCPH-1070 en el puerto 1 (4 jugadores).
-// NUEVO en este framework: verificado solo en simulacion, sin probar en hardware.
+// PSX reader with the SCPH-1070 Multitap on port 1 (4 players).
+// NEW in this framework: verified in simulation only, not tested on hardware.
 //
-// Protocolo (psx-spx, "Multitap Controller Access", metodo 1):
-//   * Enviar 01h como tercer byte no cambia la respuesta actual: pide que la
-//     SIGUIENTE transferencia sea larga. Se alterna peticion / lectura larga.
-//   * Respuesta larga: Hi-Z, 80h, 5Ah y 4 bloques de 8 bytes (ID, 5Ah, botones
-//     x2, ejes x4). Las ranuras vacias devuelven FFh.
-//   * La peticion solo funciona con un mando en la ranura A.
-// SPI: reloj en reposo alto, LSB primero, se cambia en flanco de bajada y se
-// muestrea en el de subida. Tras cada byte se espera ACK (con tiempo limite).
+// Protocol (psx-spx, "Multitap Controller Access", method 1):
+//   * Sending 01h as third byte does not change the current reply: it asks for the
+//     NEXT transfer to be long. Request and long read alternate.
+//   * Long reply: Hi-Z, 80h, 5Ah and 4 blocks of 8 bytes (ID, 5Ah, buttons x2,
+//     axes x4). Empty slots return FFh.
+//   * The request only works with a controller in slot A.
+// SPI: clock idles high, LSB first, data changes on the falling edge and is
+// sampled on the rising one. ACK is awaited after each byte (with a timeout).
 `default_nettype none
 module snac_psx_multitap #(
     parameter integer CLK_HZ = 50_000_000,
     parameter integer SCK_HZ = 250_000,
-    parameter integer POLL_US = 4000          // entre transferencias
+    parameter integer POLL_US = 4000          // between transfers
 )(
     input  wire        clk,
     input  wire        ena,
@@ -23,15 +23,15 @@ module snac_psx_multitap #(
     output reg         att_n = 1'b1,
     input  wire        dat,
     input  wire        ack_n,
-    output reg  [63:0] key = 64'd0,           // 4 x 16, formato Pocket
+    output reg  [63:0] key = 64'd0,           // 4 x 16, Pocket format
     output reg  [127:0] joy = {4{32'h80808080}},
     output reg  [3:0]  present = 4'd0
 );
     localparam integer HALF = CLK_HZ / (2 * SCK_HZ);
     localparam integer US = CLK_HZ / 1_000_000;
-    localparam integer GAP = US * 2;                 // tras el ACK
-    localparam integer ACK_TO = US * 100;            // tiempo limite de ACK
-    localparam integer SETUP = US * 20;              // ATT -> primer bit
+    localparam integer GAP = US * 2;                 // after ACK
+    localparam integer ACK_TO = US * 100;            // ACK timeout
+    localparam integer SETUP = US * 20;              // ATT -> first bit
     localparam integer IDLE_T = US * POLL_US;
 
     localparam [2:0] S_IDLE = 3'd0, S_SETUP = 3'd1, S_LOW = 3'd2, S_HIGH = 3'd3,
@@ -41,14 +41,14 @@ module snac_psx_multitap #(
     reg [2:0]  nbit = 3'd0;
     reg [5:0]  nbyte = 6'd0;
     reg [7:0]  tx = 8'h01, rx = 8'd0;
-    reg        long_xfer = 1'b0;              // esta transferencia lee los 4 mandos
+    reg        long_xfer = 1'b0;              // this transfer reads the 4 controllers
     reg [1:0]  dat_s = 2'b11, ack_s = 2'b11;
     reg        ack_q = 1'b1, ack_seen = 1'b0;
     reg [7:0]  slot [0:7];
     reg        id_ok = 1'b0;
 
     wire [5:0] last_byte = long_xfer ? 6'd34 : 6'd4;
-    wire [5:0] k = nbyte - 6'd3;              // byte dentro de los 32 de datos
+    wire [5:0] k = nbyte - 6'd3;              // byte within the 32 data bytes
 
     function automatic [15:0] pad_key(input [7:0] l, input [7:0] h);
         pad_key = {~l[3], ~l[0], ~l[2], ~l[1], ~h[1], ~h[0], ~h[3], ~h[2],
@@ -59,7 +59,7 @@ module snac_psx_multitap #(
         case (n)
             6'd0: tx_byte = 8'h01;
             6'd1: tx_byte = 8'h42;
-            6'd2: tx_byte = long_xfer ? 8'h00 : 8'h01;     // pedir respuesta larga
+            6'd2: tx_byte = long_xfer ? 8'h00 : 8'h01;     // ask for the long reply
             default: tx_byte = 8'h00;
         endcase
     endfunction
@@ -110,7 +110,7 @@ module snac_psx_multitap #(
             S_ACK: begin
                 if (nbyte == last_byte) begin st <= S_END; t <= 0; end
                 else if (ack_seen) begin st <= S_GAP; t <= 0; end
-                else if (t >= ACK_TO) begin                     // nadie contesta
+                else if (t >= ACK_TO) begin                     // nobody answers
                     st <= S_END; t <= 0;
                     key <= 64'd0; joy <= {4{32'h80808080}}; present <= 4'd0;
                 end

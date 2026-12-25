@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Crea un analogizer.bin (4 bytes, little endian) como el del Analogizer Configurator."""
+"""Creates an analogizer.bin (4 bytes, little endian) like Analogizer Configurator does."""
 import argparse
 import struct
 
@@ -17,7 +17,7 @@ def main():
     ap.add_argument("--video", choices=VIDEO, default="rgbs")
     ap.add_argument("--snac", choices=SNAC, default="none")
     ap.add_argument("--assign", type=int, choices=range(4), default=0,
-                    help="0: P1->P1, 1: P1->P2, 2: P1..P4 directo, 3: P1/P2 cruzados")
+                    help="0: P1->P1, 1: P1->P2, 2: P1..P4 direct, 3: P1/P2 swapped")
     ap.add_argument("--blank-pocket", action="store_true")
     ap.add_argument("-o", "--out", default="analogizer.bin")
     a = ap.parse_args()

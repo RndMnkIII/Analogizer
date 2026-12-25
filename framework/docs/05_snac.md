@@ -1,71 +1,73 @@
-# Mandos SNAC
+# SNAC controllers
 
-![Línea del puerto que usa cada familia de mandos](img/snac-lines-es.svg)
+**English** · [Español](es/05_snac.md)
 
-**Desconecta los mandos antes de cambiar de tipo SNAC** y coloca el interruptor A/B antes de enchufar.
+![Port line used by each controller family](img/snac-lines-en.svg)
 
-| Código | Mando | Jugadores | A/B | `devices` |
+**Unplug the controllers before changing the SNAC type** and set the A/B switch before plugging them in.
+
+| Code | Controller | Players | A/B | `devices` |
 |---|---|---|---|---|
-| 0x01 / 0x09 | DB15 (normal / rápido) | 2 | A | `db15` |
-| 0x02 | NES (con Zapper en P2) | 2 | A | `nes` |
-| 0x03 / 0x0B | SNES (0x0B intercambia A,B ↔ X,Y) | 2 | A | `snes` |
-| 0x04 / 0x05 | PC Engine 2 / 6 botones | 1 | A | `pce` |
-| 0x06 | PC Engine multitap (2 botones) | 5 | A | `pce_multitap` |
-| 0x0C / 0x0D | PS/2 + 1 NES / SNES | 1 + teclado y ratón | A | `ps2` + `nes`/`snes` |
-| 0x0E | PS/2 + DB15 (Neo Geo) | 2 + teclado y ratón | A | `ps2` + `db15` |
-| 0x0F | Solo PS/2 | teclado y ratón | A | `ps2` |
-| 0x10-0x13 | PSX digital / rápido / analógico / analógico rápido | 2 | **B** | `psx` |
+| 0x01 / 0x09 | DB15 (normal / fast) | 2 | A | `db15` |
+| 0x02 | NES (with Zapper on P2) | 2 | A | `nes` |
+| 0x03 / 0x0B | SNES (0x0B swaps A,B ↔ X,Y) | 2 | A | `snes` |
+| 0x04 / 0x05 | PC Engine 2 / 6 buttons | 1 | A | `pce` |
+| 0x06 | PC Engine multitap (2 buttons) | 5 | A | `pce_multitap` |
+| 0x0C / 0x0D | PS/2 + 1 NES / SNES | 1 + keyboard and mouse | A | `ps2` + `nes`/`snes` |
+| 0x0E | PS/2 + DB15 (Neo Geo) | 2 + keyboard and mouse | A | `ps2` + `db15` |
+| 0x0F | PS/2 only | keyboard and mouse | A | `ps2` |
+| 0x10-0x13 | PSX digital / fast / analog / fast analog | 2 | **B** | `psx` |
 | 0x15 | N64 | 1-4 | A | `n64` |
 | 0x16 | Sega Master System | 1 | A | `sms` |
-| 0x17 / 0x18 | PSX multitap digital / analógico | 4 | **B** | `psx_multitap` |
-| — | GunCon (se activa al detectar ID 0x63 con un tipo PSX) | 1-2 | **B** | `guncon` + `psx` |
+| 0x17 / 0x18 | PSX multitap digital / analog | 4 | **B** | `psx_multitap` |
+| — | GunCon (enabled when ID 0x63 is detected with a PSX type) | 1-2 | **B** | `guncon` + `psx` |
 
-0x16-0x18 son códigos **propios de este framework**: el Configurator y la Toolbox no los conocen. Usa la
-opción de menú "SNAC override" o `make_analogizer_bin.py --snac sms|psx-multitap|psx-multitap-analog`.
-Comprueba que tu core no use esos códigos para otra cosa (se cambian en el TOML).
+0x16-0x18 are codes **specific to this framework**: the Configurator and the Toolbox do not know them. Use the
+"SNAC override" menu option or `make_analogizer_bin.py --snac sms|psx-multitap|psx-multitap-analog`.
+Check that your core does not use those codes for something else (they can be changed in the TOML).
 
-"DB9 Neo Geo" se ha tratado como el adaptador serie con latch **DB15** de Analogizer. Si te referías a otro
-adaptador, no está soportado.
+"DB9 Neo Geo" has been taken to be the Analogizer **DB15** latched serial adapter. A different adapter is not
+supported.
 
-## Notas por dispositivo
+## Device notes
 
-**PC Engine.** Requiere su mazo de cables propio. El multitap solo lee 2 botones. El quinto jugador sale
-por `p5_key`.
+**PC Engine.** Needs its own wiring harness. The multitap only reads 2 buttons. The fifth player comes out on
+`p5_key`.
 
-**Master System.** Arriba y Abajo llegan por `bank1[7:6]`, que comparte dirección con el reloj de píxel y
-el azul del DAC. El framework suelta el banco unos 16 ciclos al principio del blanking horizontal, una vez
-por línea. Probado solo en simulación: si ves ruido en el borde de la imagen o en el azul, es aquí.
-TH sale por `sms_th`.
+**Master System.** Up and Down come in on `bank1[7:6]`, which shares its direction with the pixel clock and the
+DAC's blue. The framework releases the bank for about 16 cycles at the start of horizontal blanking, once per
+line. Tested in simulation only: if you see noise at the picture edge or in blue, this is where it comes from.
+TH comes out on `sms_th`.
 
-**PSX.** 1-2 mandos en los dos puertos del adaptador. Sin vibración.
+**PSX.** 1-2 controllers on the two ports of the adapter. No rumble.
 
-**PSX multitap (SCPH-1070).** Lector nuevo, **solo simulado**. Va en el puerto 1. Para pedir la respuesta
-larga hace falta un mando en la **ranura A**. Sondea cada 4 ms alternando petición y lectura.
+**PSX multitap (SCPH-1070).** New reader, **simulated only**. It goes in port 1. A controller is needed in
+**slot A** to request the long reply. It polls every 4 ms, alternating request and read.
 
-**GunCon.** Además del SNAC hace falta el cable de sync por el puerto link:
+**GunCon.** Besides SNAC it needs the sync cable on the link port:
 ```systemverilog
 assign port_tran_so     = gun_sync_low ? 1'b0 : 1'bz;
 assign port_tran_so_dir = gun_sync_low;
 ```
-Conecta `gun_game` a 1 en juegos de pistola y usa `gun_aim_x/y`, `gun_fire`, etc. La escala por defecto
-está ajustada a 320×224 con píxel de 6,25 MHz (`analogizer_guncon.sv`); para otra resolución hay que
-adaptarla y calibrar (`gun_x_org`, `gun_y_org`). Funciona con CRT, no con pantallas planas.
+Set `gun_game` to 1 in light gun games and use `gun_aim_x/y`, `gun_fire`, etc. The default scale is tuned for
+320×224 with a 6.25 MHz pixel (`analogizer_guncon.sv`); another resolution needs adapting and calibrating
+(`gun_x_org`, `gun_y_org`). It works with CRTs, not with flat panels.
 
-**N64.** Necesita su adaptador. La posición A del interruptor es la que asume la Toolbox, no está en
-documentación oficial. **No conectes mandos N64 con un core que no los admita**: otros cores pueden poner
-como salida la línea que el mando también conduce. El stick se amplifica ×1,625.
+**N64.** Needs its adapter. Switch position A is the one the Toolbox assumes; it is not in official
+documentation. **Do not connect N64 controllers with a core that does not support them**: other cores may drive
+as an output the line the controller also drives. The stick is amplified ×1.625.
 
-**PS/2.** Teclado: KCLK `pin30`, KDAT `bank0[7]`. Ratón: MCLK `pin31`, MDAT `bank0[5]`. Mientras el ratón
-se inicializa se congelan teclado y mando.
+**PS/2.** Keyboard: KCLK `pin30`, KDAT `bank0[7]`. Mouse: MCLK `pin31`, MDAT `bank0[5]`. While the mouse is
+initializing, keyboard and controller are frozen.
 
-## Reparto a jugadores
+## Player assignment
 
-| Asignación | Efecto |
+| Assignment | Effect |
 |---|---|
-| 0 | mando SNAC 1 → jugador 1 |
-| 1 | mando SNAC 1 → jugador 2 |
-| 2 | SNAC 1-4 → jugadores 1-4 |
-| 3 | SNAC 1 → jugador 2, SNAC 2 → jugador 1 |
+| 0 | SNAC controller 1 → player 1 |
+| 1 | SNAC controller 1 → player 2 |
+| 2 | SNAC 1-4 → players 1-4 |
+| 3 | SNAC 1 → player 2, SNAC 2 → player 1 |
 
-Los jugadores sin SNAC conservan los mandos de la Pocket/Dock. Un mando analógico seleccionado en modo
-digital (y siempre los digitales) usa su stick como cruceta cuando no hay ejes analógicos.
+Players without SNAC keep the Pocket/Dock controllers. An analog controller selected in digital mode (and
+digital ones always) use the stick as a d-pad when there are no analog axes.

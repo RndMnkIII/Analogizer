@@ -1,6 +1,6 @@
-# Ejemplo 1: lo minimo. RGBS/RGsB a 240p y mandos DB15/NES/SNES.
+# Example 1: the minimum. RGBS/RGsB at 240p and DB15/NES/SNES controllers.
 [core]
-name = "minimo"
+name = "minimal"
 sys_clock_hz = 48_000_000
 
 [game]

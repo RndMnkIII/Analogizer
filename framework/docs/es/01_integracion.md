@@ -1,5 +1,7 @@
 # Integración en un core
 
+[English](../01_integration.md) · **Español**
+
 ## Requisitos del core
 
 | Señal | Requisito |
@@ -68,9 +70,9 @@ Formato de `pN_key[15:0]` (el de la Pocket):
 ## Ejemplos de código
 
 - `examples/code/test_pattern.sv`: generador de barras para probar el Analogizer antes de conectar el juego.
-  Conéctalo a `ce_pix r g b hs vs hblank vblank` con `examples/01_minimo_rgbs.toml` cambiando
+  Conéctalo a `ce_pix r g b hs vs hblank vblank` con `examples/01_minimal_rgbs.toml` cambiando
   `pixel_clock_hz` a `6_000_000`.
-- `examples/code/uso_teclado_raton.sv`: decodificar teclado (set 2) y ratón.
+- `examples/code/keyboard_mouse_usage.sv`: decodificar teclado (set 2) y ratón.
 
 ## Pantalla de la Pocket
 

@@ -1,4 +1,4 @@
-// stubs solo para lint (VHDL)
+// stubs for lint only (VHDL)
 module ps2_keyboard #(parameter clk_freq=0, parameter debounce_counter_size=8)(
   input wire clk, input wire ps2_clk, input wire ps2_data, output wire ps2_code_new, output wire [7:0] ps2_code);
   assign ps2_code_new = ps2_clk & clk; assign ps2_code = {8{ps2_data}};

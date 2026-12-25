@@ -62,7 +62,7 @@ u* SOG (Analogizer R2) switch to activate Sync On Green functionality.
 
 ## Analogizer framework (development)
 
-Cores add Analogizer support with the modular framework in [`framework/`](../framework/README_en.md). You describe
+Cores add Analogizer support with the modular framework in [`framework/`](../framework/README.md). You describe
 the game in a TOML file and a script generates the SystemVerilog module, the `.qip`, the `core_top` fragment and the
 APF JSON entries:
 

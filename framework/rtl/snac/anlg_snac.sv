@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Concentrador SNAC modular. Cada familia de mandos se incluye con su EN_*; lo
-// que no se habilita no se sintetiza (ni hace falta listar su fichero).
-// Reparto de pines y frecuencias de sondeo de @RndMnkIII; los lectores estan en
+// Modular SNAC hub. Each controller family is included with its EN_*; what is
+// not enabled is not synthesized (and its file does not need to be listed).
+// Pin assignment and polling rates by @RndMnkIII; the readers are in
 // rtl/vendor.
 //
-// Codigos de analogizer.bin (bits 4:0):
-//   00 nada   01 DB15   02 NES   03 SNES   04 PCE 2b  05 PCE 6b  06 PCE multitap
-//   09 DB15 rapido      0B SNES A,B<->X,Y
-//   0C PS/2+NES  0D PS/2+SNES  0E PS/2+DB15  0F solo PS/2
-//   10 PSX  11 PSX rapido  12 PSX analogico  13 PSX analogico rapido
+// analogizer.bin codes (bits 4:0):
+//   00 none   01 DB15   02 NES   03 SNES   04 PCE 2b  05 PCE 6b  06 PCE multitap
+//   09 DB15 fast        0B SNES A,B<->X,Y
+//   0C PS/2+NES  0D PS/2+SNES  0E PS/2+DB15  0F PS/2 only
+//   10 PSX  11 PSX fast  12 PSX analog  13 PSX analog fast
 //   15 N64
-//   Propios de este framework (el Configurator oficial no los conoce):
-//   16 SMS (interruptor A)   17 PSX multitap   18 PSX multitap analogico
+//   Specific to this framework (the official Configurator does not know them):
+//   16 SMS (switch A)   17 PSX multitap   18 PSX multitap analog
 `default_nettype none
 module anlg_snac #(
     parameter integer CLK_HZ = 50_000_000,
@@ -41,19 +41,19 @@ module anlg_snac #(
     output wire signed [4:0] mouse_dz,
     output wire        mouse_ready,
 
-    // GunCon (los puertos del guncon_sio; el posicionamiento va fuera)
+    // GunCon (the guncon_sio ports; positioning is done outside)
     input  wire        gun_ena,
     input  wire        gun_poll_tgl,
     output wire        gun_seen, gun_done_tgl, gun_ok, gun_upd1, gun_upd2, gun_ok2,
     output wire [15:0] gun_btn, gun_x, gun_y, gun_btn2, gun_x2, gun_y2,
 
-    // SMS: su ventana de lectura va con el reloj del DAC
+    // SMS: its read window runs on the DAC clock
     input  wire        clk_vo,
     input  wire        dac_de,
     output wire        sms_release_bk1,
     output wire        sms_th,
 
-    // pines (nivel leido y valor/direccion a imponer)
+    // pins (level read, and value/direction to drive)
     input  wire [7:4]  bk0_in,
     input  wire [7:6]  bk1_in,
     input  wire        pin30_in,
@@ -64,7 +64,7 @@ module anlg_snac #(
     output reg         pin30_dir, pin30_out,
     output reg         pin31_dir, pin31_out
 );
-    // ------------------------------------------------------------ decodificacion
+    // ------------------------------------------------------------ decoding
     wire on = ena && !rst;
     wire sel_db15 = on && EN_DB15 && (cont_type == 5'h01 || cont_type == 5'h09 || cont_type == 5'h0E);
     wire sel_nes  = on && EN_NES  && (cont_type == 5'h02 || cont_type == 5'h0C);
@@ -82,7 +82,7 @@ module anlg_snac #(
     assign has_sticks   = (sel_psx && cont_type[1]) || (sel_psxm && cont_type == CODE_PSXM_A) || sel_n64;
     assign stick_is_n64 = sel_n64;
 
-    // ------------------------------------------------------------ sondeo
+    // ------------------------------------------------------------ polling
     function automatic [31:0] step_of(input integer hz);
         step_of = 32'(((64'd1 << 32) * 64'(2 * hz)) / 64'(CLK_HZ));
     endfunction
@@ -114,7 +114,7 @@ module anlg_snac #(
     generate if (EN_DB15 || EN_NES || EN_SNES) begin : g_serlatch
         wire [3:0] kind = cont_type == 5'h0C ? 4'h2 : cont_type == 5'h0D ? 4'h3 :
                           cont_type == 5'h0E ? 4'h1 : cont_type[3:0];
-        // DB15 sin PS/2: el dato puede venir por IO3 o por IO6 (cables cruzados)
+        // DB15 without PS/2: data may come on IO3 or on IO6 (crossed cables)
         wire d1 = (sel_db15 && !ps2) ? bk0_in[4] & pin31_in : bk0_in[4];
         serlatch_game_controller #(.MASTER_CLK_FREQ(CLK_HZ)) u_sl (
             .i_clk(clk), .i_rst(restart | mouse_busy | ~sel_serl), .game_controller_type(kind), .i_stb(stb),
@@ -127,7 +127,7 @@ module anlg_snac #(
         assign sl_clk = 1'b0; assign sl_clk2 = 1'b0; assign sl_lat = 1'b0;
     end endgenerate
 
-    reg [1:0] zap3 = 2'b11, zap4 = 2'b11;       // NES Zapper: D3 (IO6) y D4 (IN4)
+    reg [1:0] zap3 = 2'b11, zap4 = 2'b11;       // NES Zapper: D3 (IO6) and D4 (IN4)
     always @(posedge clk) begin zap3 <= {zap3[0], pin31_in}; zap4 <= {zap4[0], bk0_in[7]}; end
 
     // ------------------------------------------------------------ PC Engine
@@ -157,7 +157,7 @@ module anlg_snac #(
         assign pm_clr = 1'b0; assign pm_sel = 1'b0;
     end endgenerate
 
-    // ------------------------------------------------------------ PSX 1-2 jugadores
+    // ------------------------------------------------------------ PSX 1-2 players
     wire [15:0] px1, px2;
     wire [31:0] pj1, pj2;
     wire        psx_sck, psx_cmd, psx_att1, psx_att2;
@@ -258,21 +258,21 @@ module anlg_snac #(
         assign mouse_dx = 9'sd0; assign mouse_dy = 9'sd0; assign mouse_dz = 5'sd0;
     end endgenerate
 
-    // ------------------------------------------------------------ pines
+    // ------------------------------------------------------------ pins
     always @(posedge clk) begin
-        // reposo: todo entrada salvo bank1[7:6]
+        // idle: everything input except bank1[7:6]
         bk0_dir <= 1'b0; bk0_out <= 4'h0; bk1_out <= 2'b00;
         pin30_dir <= 1'b0; pin30_out <= 1'b0; pin31_dir <= 1'b0; pin31_out <= 1'b0;
-        if (conf_b) begin                               // PSX: CLK y CMD salen
+        if (conf_b) begin                               // PSX: CLK and CMD are outputs
             pin30_dir <= 1'b1; pin31_dir <= 1'b1;
             pin30_out <= sel_psxm ? m_sck : (gun_ena ? gun_sck : psx_sck);
             pin31_out <= sel_psxm ? m_cmd : (gun_ena ? gun_cmd : psx_cmd);
             bk1_out   <= sel_psxm ? {1'b1, m_att}
                                   : (gun_ena ? {gun_att2, gun_att1} : {psx_att2, psx_att1});
-        end else if (sel_n64) begin                     // Joybus: colector abierto
+        end else if (sel_n64) begin                     // Joybus: open drain
             bk0_dir <= n_bk0; bk0_out <= n_out; pin30_dir <= n_p30; pin31_dir <= n_p31;
         end else if (sel_sms) begin
-            bk1_out <= 2'b11;                           // como en el core SMS
+            bk1_out <= 2'b11;                           // as in the SMS core
         end else begin
             if (sel_serl) begin
                 bk1_out <= {sl_lat, sl_clk};
@@ -280,13 +280,13 @@ module anlg_snac #(
             end
             if (sel_pce)  bk1_out <= {pce_sel, pce_clr};
             if (sel_pcem) bk1_out <= {pm_sel, pm_clr};
-            if (ps2) begin                              // raton: colector abierto
+            if (ps2) begin                              // mouse: open drain
                 bk0_dir <= mouse_dat_oe; pin31_dir <= mouse_clk_oe;
             end
         end
     end
 
-    // ------------------------------------------------------------ jugadores
+    // ------------------------------------------------------------ players
     function automatic [31:0] n64j(input [15:0] j);
         n64j = {16'h8080, j};
     endfunction

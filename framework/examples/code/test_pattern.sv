@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Ejemplo: fuente de video de prueba para validar el Analogizer sin ningun juego.
-// Barras de color al 100 % arriba, rampa de grises abajo y un borde blanco de
-// 1 pixel (para ajustar overscan y ver si el giro va en el sentido correcto:
-// el cuadrado rojo marca la esquina superior izquierda del origen).
+// Example: test video source to validate the Analogizer without any game.
+// 100 % color bars on top, gray ramp at the bottom and a white 1-pixel border
+// (to adjust overscan and check that rotation goes the right way: the red
+// square marks the top left corner of the source).
 //
-// Con clk = 48 MHz, DIV = 8 (6 MHz), 382 x 262 -> 15,71 kHz y 59,94 Hz.
-// TOML correspondiente: width = 256, height = 224, pixel_clock_hz = 6_000_000.
+// With clk = 48 MHz, DIV = 8 (6 MHz), 382 x 262 -> 15.71 kHz and 59.94 Hz.
+// Matching TOML: width = 256, height = 224, pixel_clock_hz = 6_000_000.
 `default_nettype none
 module test_pattern #(
     parameter integer DIV = 8,
@@ -33,11 +33,11 @@ module test_pattern #(
             ce_pix <= 1'b1;
             hblank <= x >= H_ACT;
             vblank <= y >= V_ACT;
-            hs <= x >= HS_START && x < HS_START + HS_LEN;       // ~4,7 us
-            vs <= y >= VS_START && y < VS_START + VS_LEN;       // 3 lineas
+            hs <= x >= HS_START && x < HS_START + HS_LEN;       // ~4.7 us
+            vs <= y >= VS_START && y < VS_START + VS_LEN;       // 3 lines
             if (border)       {r, g, b} <= 24'hFFFFFF;
             else if (corner)  {r, g, b} <= 24'hFF0000;
-            else if (y < 160) begin      // blanco, amarillo, cian, verde, magenta, rojo, azul, negro
+            else if (y < 160) begin      // white, yellow, cyan, green, magenta, red, blue, black
                 r <= {8{~bar[1]}};
                 g <= {8{~bar[2]}};
                 b <= {8{~bar[0]}};

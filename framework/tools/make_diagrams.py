@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Diagramas del framework (SVG, ES y EN): vision general, video, puerto de cartuchos y SNAC.
+"""Framework diagrams (SVG, EN and ES): overview, video, cartridge port and SNAC.
 
-El reparto de pines sale de rtl/anlg_top.sv, rtl/snac/anlg_snac.sv y rtl/snac/snac_sms.sv.
+Pin assignment taken from rtl/anlg_top.sv, rtl/snac/anlg_snac.sv and rtl/snac/snac_sms.sv.
 """
 from html import escape
 from pathlib import Path
@@ -35,7 +35,7 @@ class Svg:
             self.txt(x + w / 2, top + 19 + i * 17, s, 12, MUTED, anchor="middle")
 
     def path(self, pts, col, both=False):
-        """Linea quebrada con punta al final (y al principio si both)."""
+        """Polyline with an arrow head at the end (and at the start if both)."""
         d = "M" + " L".join(f"{x} {y}" for x, y in pts)
         self.o.append(f'<path d="{d}" stroke="{col}" stroke-width="2.5" fill="none"/>')
         ends = [(pts[-2], pts[-1])] + ([(pts[1], pts[0])] if both else [])
@@ -192,7 +192,7 @@ def snac(L):
 
 
 if __name__ == "__main__":
-    for lang in ("es", "en"):
+    for lang in ("en", "es"):
         L = lambda es, en: es if lang == "es" else en
         for name, fn in (("overview", overview), ("video-output", video), ("cartridge-port", port), ("snac-lines", snac)):
             fn(L).save(f"{name}-{lang}.svg")

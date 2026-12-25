@@ -1,5 +1,5 @@
 #!/bin/sh
-# Integracion del modulo generado (ejemplo 04, HD).
+# Integration of the generated module (example 04, HD).
 set -e
 cd "$(dirname "$0")/.."
 d=build/04_hd_720p

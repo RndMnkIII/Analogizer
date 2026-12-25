@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Frame buffer + escalado + giro de 90 grados para la salida Analogizer.
-// Basado en ikari_rotate.sv (@RndMnkIII), generalizado a cualquier tamano de
-// origen (hasta 512x512), RGB565 y los modos de la tabla generada.
+// Frame buffer + scaling + 90-degree rotation for the Analogizer output.
+// Based on ikari_rotate.sv (@RndMnkIII), generalized to any source size (up to
+// 512x512), RGB565 and the modes of the generated table.
 //
-// Dos PSRAM: en una se escribe el cuadro actual mientras se lee el anterior
-// (retardo de un cuadro). Se intercambian al empezar el blanking del juego.
+// Two PSRAMs: the current frame is written to one while the previous one is read
+// (one frame of delay). They swap when the game's blanking starts.
 //
-// Dos dominios:
-//   clk      reloj del sistema: escritura, lectura de PSRAM
-//   clk_vo   reloj de salida (DAC): raster y lectura de los buffers de linea
+// Two domains:
+//   clk      system clock: writing, PSRAM reading
+//   clk_vo   output clock (DAC): raster and line buffer reading
 `default_nettype none
 module anlg_framebuffer #(
     parameter integer SRC_W = 320,
@@ -18,15 +18,15 @@ module anlg_framebuffer #(
     input  wire        clk,
     input  wire        clk_vo,
     input  wire        enable,            // clk
-    input  wire [1:0]  mode,              // clk: modo pedido (solo para detectar cambios)
-    input  wire [1:0]  rot,               // clk: 0 no, 1 CW, 2 CCW
+    input  wire [1:0]  mode,              // clk: requested mode (only to detect changes)
+    input  wire [1:0]  rot,               // clk: 0 off, 1 CW, 2 CCW
 
     input  wire        ce_pix,            // clk
     input  wire [23:0] rgb,
     input  wire        hb,
     input  wire        vb,
 
-    // tabla del modo activo (casi estatica)
+    // active mode table (quasi-static)
     input  wire        il, vesa,
     input  wire [10:0] ticks,
     input  wire [3:0]  div,
@@ -35,11 +35,11 @@ module anlg_framebuffer #(
     input  wire        hs_pos, vs_pos,
     input  wire [11:0] de_x, de_w,
     input  wire [10:0] v_first0, v_first1, v_n,
-    input  wire [11:0] img_x, img_w,      // pixeles dentro de la zona activa
-    input  wire [10:0] img_y, img_h,      // lineas de cuadro completo
-    input  wire [17:0] step_x, step_y,    // 2.16: pixeles de origen por pixel de salida
+    input  wire [11:0] img_x, img_w,      // pixels within the active area
+    input  wire [10:0] img_y, img_h,      // full-frame lines
+    input  wire [17:0] step_x, step_y,    // 2.16: source pixels per output pixel
 
-    output reg         out_active = 1'b0, // clk_vo: la salida ya es valida
+    output reg         out_active = 1'b0, // clk_vo: the output is now valid
     output reg  [23:0] out_rgb = 24'd0,   // clk_vo
     output reg         out_hs = 1'b0,
     output reg         out_vs = 1'b0,
@@ -53,7 +53,7 @@ module anlg_framebuffer #(
     inout  wire [15:0]  cram1_dq,
     output wire         cram1_adv_n, cram1_ce_n, cram1_oe_n, cram1_we_n
 );
-    // =========================================== escritura (clk)
+    // =========================================== writing (clk)
     reg        hb_q = 1'b1, vb_q = 1'b1, line_had = 1'b0;
     reg [9:0]  x = 10'd0, y = 10'd0;
     reg        wbank = 1'b0, wr_start = 1'b0, frame_tgl = 1'b0;
@@ -122,11 +122,11 @@ module anlg_framebuffer #(
         .de(de), .px(px), .px_end(px_end), .hs(hs), .vs(vs), .cs(cs)
     );
 
-    // ------------------------------------- filas necesarias
-    // Posiciones en coordenadas de campo: en 480i cada campo usa la mitad de lineas.
-    // El raster (clk_vo) y el lector (clk) recorren la MISMA secuencia DDA de
-    // filas; 'n' numera las filas distintas. Hay 4 buffers de fila: el lector se
-    // adelanta hasta 3 filas, lo que permite escalas no enteras (giro en SVGA/HD).
+    // ------------------------------------- rows needed
+    // Positions in field coordinates: in 480i each field uses half the lines.
+    // The raster (clk_vo) and the reader (clk) walk the SAME DDA sequence of rows;
+    // 'n' numbers the distinct rows. There are 4 row buffers: the reader can run
+    // up to 3 rows ahead, which allows non-integer scales (rotation in SVGA/HD).
     wire [9:0]  src_h = rot_vo != 2'd0 ? 10'(SRC_W) : 10'(SRC_H);
     wire [10:0] top = il ? (img_y >> 1) : img_y;
     wire [10:0] high = il ? (img_h >> 1) : img_h;
@@ -137,7 +137,7 @@ module anlg_framebuffer #(
         clamp_row = p[25:16] >= h ? h - 10'd1 : p[25:16];
     endfunction
 
-    reg [26:0] pos = 27'd0;               // linea que se esta mostrando
+    reg [26:0] pos = 27'd0;               // line being shown
     reg [9:0]  n = 10'd0, n_gray = 10'd0;
     reg        in_img_v = 1'b0;
     reg        first = 1'b0, fs_q = 1'b0, go_tgl = 1'b0, go_field = 1'b0;
@@ -147,7 +147,7 @@ module anlg_framebuffer #(
                          (clamp_row(pos_next, src_h) != clamp_row(pos, src_h)) ? n + 10'd1 : n;
 
     always @(posedge clk_vo) begin
-        first <= line_start;              // al vale un ciclo despues de line_start
+        first <= line_start;              // al is valid one cycle after line_start
         fs_q <= frame_start;
         if (frame_start) begin in_img_v <= 1'b0; n <= 10'd0; end
         if (fs_q) begin go_tgl <= ~go_tgl; go_field <= field; end
@@ -161,7 +161,7 @@ module anlg_framebuffer #(
         n_gray <= n ^ (n >> 1);
     end
 
-    // =========================================== lectura de filas (clk)
+    // =========================================== row reading (clk)
     wire go_s, gf_s;
     wire [9:0] ng_s;
     anlg_sync #(.WIDTH(2)) s_g (.clk(clk), .i({go_tgl, go_field}), .o({go_s, gf_s}));
@@ -196,7 +196,7 @@ module anlg_framebuffer #(
     wire rd_start = rd_kick | rd_more;
     wire [8:0] rd_col = rd_more ? fcol + 9'd1 : fcol;
 
-    reg [15:0] linebuf [0:2047];          // 4 filas de 512
+    reg [15:0] linebuf [0:2047];          // 4 rows of 512
     always @(posedge clk) begin
         rd_kick <= 1'b0;
         go_q <= go_s;
@@ -211,7 +211,7 @@ module anlg_framebuffer #(
                 if (last) fst <= F_NEXT;
                 else fcol <= fcol + 9'd1;
             end
-            F_NEXT: begin                  // avanzar hasta la siguiente fila distinta
+            F_NEXT: begin                  // advance to the next distinct row
                 if (fline >= high - 11'd1) fst <= F_DONE;
                 else begin
                     fpos <= fpos + inc; fline <= fline + 11'd1;
@@ -222,7 +222,7 @@ module anlg_framebuffer #(
         endcase
     end
 
-    // =========================================== salida (clk_vo)
+    // =========================================== output (clk_vo)
     wire in_img = in_img_v && de && (px - de_x) >= img_x && (px - de_x) < img_x + img_w;
     reg [26:0] xpos = 27'd0;
     reg [15:0] pixel;

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Ajustes de Analogizer (analogizer.bin) a traves del bridge APF.
-// Formato (compatible con Analogizer Toolbox):
-//   [4:0] SNAC   [5] activado   [9:6] asignacion   [13:10] video
-//   [14] apagar pantalla de la Pocket   [15] OSD   [18:16] region
-// Con HONOR_ENABLE = 0 (comportamiento del core Ikari) la salida esta siempre
-// activa y sin fichero se obtiene RGBS sin mando SNAC.
+// Analogizer settings (analogizer.bin) over the APF bridge.
+// Format (compatible with Analogizer Toolbox):
+//   [4:0] SNAC   [5] enabled   [9:6] assignment   [13:10] video
+//   [14] blank the Pocket screen   [15] OSD   [18:16] region
+// With HONOR_ENABLE = 0 (as in the Ikari core) the output is always on and
+// without a file you get RGBS with no SNAC controller.
 `default_nettype none
 module anlg_config #(
     parameter [7:0] CONFIG_ADDR  = 8'hF7,
@@ -18,7 +18,7 @@ module anlg_config #(
     input  wire [31:0] bridge_wr_data,
     output wire        bridge_rd_hit,
     output reg  [31:0] bridge_rd_data,
-    // en clk (casi estaticos)
+    // in clk (quasi-static)
     input  wire        clk,
     output wire        ena,
     output wire [4:0]  snac_type,
