@@ -6,7 +6,7 @@ El código nuevo es **GPL-3.0-or-later** (ver `LICENSE`). En `rtl/vendor/`:
 
 | Fichero | Autor | Condiciones |
 |---|---|---|
-| `serlatch_gc.v`, `pcengine_*.v`, `ps2_mouse.sv`, `guncon_sio.sv`, `analogizer_psx.sv`, `analogizer_n64.sv`, `analogizer_guncon.sv`, `sync_fix.v`, `analogizer_synch.v`, `clock_divider_fract.v` | @RndMnkIII (y MiSTer) | tus repositorios; conserva sus cabeceras |
+| `serlatch_gc.v`, `pcengine_*.v`, `ps2_mouse.sv`, `guncon_sio.sv`, `analogizer_psx.sv`, `analogizer_n64.sv`, `analogizer_guncon.sv`, `sync_fix.v`, `clock_divider_fract.v` | @RndMnkIII (y MiSTer) | tus repositorios; conserva sus cabeceras |
 | `yc_out_legacy.sv` | Mike Simone | GPL-2.0-or-later |
 | `scandoubler_2.v`, `hq2x.sv` | T. Harbaum, A. Melnikov, L. Strigeus | GPL |
 | `scanlines_analogizer.v`, `vga_out_sw.v` | framework MiSTer | sin licencia en la cabecera |

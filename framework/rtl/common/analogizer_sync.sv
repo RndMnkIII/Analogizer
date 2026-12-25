@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// 3-stage synchronizer (same as analogizer_synch in the Ikari Warriors core).
+// 3-stage synchronizer.
 // Shift register inference is disabled so that the stages remain named
 // registers (the .sdc false paths point at stage_1).
 `default_nettype none

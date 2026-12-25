@@ -85,7 +85,7 @@ localparam int C_FIRST = (CLK_KHZ * FIRST_WAIT_US + 500) / 1000;
 // ---- the lines: three flip-flops, then the edge detector
 wire [3:0] si_s;
 reg  [3:0] si_q;
-analogizer_synch #(.WIDTH(4)) si_sync (.i(i_si), .o(si_s), .clk(i_clk), .rise(), .fall());
+analogizer_sync #(.WIDTH(4)) si_sync (.i(i_si), .o(si_s), .clk(i_clk));
 always @(posedge i_clk) si_q <= si_s;
 
 // ---- the engine

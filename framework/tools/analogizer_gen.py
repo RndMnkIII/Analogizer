@@ -378,7 +378,7 @@ def files_for(p):
         (s["EN_GUNCON"], ["rtl/vendor/guncon_sio.sv", "rtl/vendor/analogizer_guncon.sv"]),
         (s["EN_PSX_MTAP"], ["rtl/snac/snac_psx_multitap.sv"]),
         (s["EN_SMS"], ["rtl/snac/snac_sms.sv"]),
-        (s["EN_N64"], ["rtl/vendor/analogizer_synch.v", "rtl/vendor/analogizer_n64.sv"]),
+        (s["EN_N64"], ["rtl/vendor/analogizer_n64.sv"]),
         (s["EN_PS2"], ["rtl/vendor/debounce.vhd", "rtl/vendor/ps2_keyboard.vhd", "rtl/vendor/ps2_mouse.sv"]),
     ]
     for on, lst in opt:
