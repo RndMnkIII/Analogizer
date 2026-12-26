@@ -158,7 +158,26 @@
   const latestEl = document.getElementById('latest');
   if (latestEl) AZ.news.slice().sort(byDate).slice(0, 3).forEach(n => latestEl.append(newsCard(n)));
   const pressEl = document.getElementById('press-list');
-  if (pressEl) AZ.news.filter(n => n.kind === 'press' || n.kind === 'news').sort(byDate).forEach(n => pressEl.append(newsCard(n)));
+  if (pressEl) {
+    // news & articles: newest first, with a search box over title, summary, source and date
+    const fold = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const items = AZ.news.filter(n => n.kind === 'press' || n.kind === 'news').sort(byDate).map(n => ({
+      n: n, text: fold([typeof n.title === 'string' ? n.title : tr(n.title, LANG), tr(n.sum, LANG), n.src, n.date, fmtDate(n.date)].join(' ')) }));
+    const q = document.getElementById('f-news'), count = document.getElementById('f-news-count'), none = document.getElementById('f-news-none');
+    q.placeholder = T('Search news and articles…', 'Buscar noticias y artículos…');
+    q.setAttribute('aria-label', q.placeholder);
+    none.textContent = T('Nothing matches that search.', 'No hay resultados para esa búsqueda.');
+    const render = () => {
+      const words = fold(q.value).split(/\s+/).filter(Boolean);
+      const found = items.filter(i => words.every(w => i.text.indexOf(w) >= 0));
+      pressEl.textContent = '';
+      found.forEach(i => pressEl.append(newsCard(i.n)));
+      count.textContent = found.length + ' / ' + items.length;
+      none.hidden = found.length > 0;
+    };
+    q.addEventListener('input', render);
+    render();
+  }
   const coreNewsEl = document.getElementById('core-news');
   if (coreNewsEl) AZ.news.filter(n => n.kind === 'core' || n.kind === 'tool').sort(byDate).forEach(n => coreNewsEl.append(newsCard(n)));
 
