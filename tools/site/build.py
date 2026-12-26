@@ -165,7 +165,7 @@ def wiki(cores):
     return '\n'.join(out) + '\n'
 
 # ---------- news ----------
-KINDS = ('core', 'tool', 'press')
+KINDS = ('news', 'press', 'core', 'tool')
 
 def load_news():
     """Reads docs/data/news.json, stopping with a readable message on any mistake."""

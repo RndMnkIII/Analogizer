@@ -121,7 +121,7 @@
     if (p.length === 2) return MONTHS[+p[1] - 1] + ' ' + p[0];
     return '';
   }
-  const KIND = { press: [T('PRESS', 'PRENSA'), 'blue'], core: ['CORE', 'amber'], tool: [T('TOOL', 'HERRAMIENTA'), ''] };
+  const KIND = { news: [T('NEWS', 'NOTICIA'), 'blue'], press: [T('PRESS', 'PRENSA'), 'blue'], core: ['CORE', 'amber'], tool: [T('TOOL', 'HERRAMIENTA'), ''] };
   function newsCard(n) {
     const k = KIND[n.kind] || ['', ''];
     return h('a', { class: 'card news', href: n.url, rel: 'noopener' },
@@ -132,9 +132,9 @@
   const latestEl = document.getElementById('latest');
   if (latestEl) AZ.news.slice().sort(byDate).slice(0, 3).forEach(n => latestEl.append(newsCard(n)));
   const pressEl = document.getElementById('press-list');
-  if (pressEl) AZ.news.filter(n => n.kind === 'press').sort(byDate).forEach(n => pressEl.append(newsCard(n)));
+  if (pressEl) AZ.news.filter(n => n.kind === 'press' || n.kind === 'news').sort(byDate).forEach(n => pressEl.append(newsCard(n)));
   const coreNewsEl = document.getElementById('core-news');
-  if (coreNewsEl) AZ.news.filter(n => n.kind !== 'press').sort(byDate).forEach(n => coreNewsEl.append(newsCard(n)));
+  if (coreNewsEl) AZ.news.filter(n => n.kind === 'core' || n.kind === 'tool').sort(byDate).forEach(n => coreNewsEl.append(newsCard(n)));
 
   /* ---------- start page: assistant embed + kit builder ---------- */
   const embedEl = document.getElementById('ana-embed');

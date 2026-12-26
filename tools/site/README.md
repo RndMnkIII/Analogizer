@@ -37,18 +37,18 @@ followed by a comma:
 ```json
 {
   "date": "2027-01-15",
-  "kind": "core",
-  "title": "My new core 1.0.0",
-  "url": "https://github.com/RndMnkIII/my-core/releases/tag/1.0.0",
-  "src": "RndMnkIII",
-  "sum": { "en": "What is new.", "es": "Qué hay de nuevo." }
+  "kind": "press",
+  "title": "Title of the article",
+  "url": "https://example.com/article",
+  "src": "RetroRGB",
+  "sum": { "en": "What it says.", "es": "Qué cuenta." }
 }
 ```
 
 | Field | Value |
 |---|---|
 | `date` | `YYYY-MM-DD`, `YYYY-MM` or `""`; the pages sort by it, newest first |
-| `kind` | `core`, `tool` (news page, New cores & tools) or `press` (news page, Articles) |
+| `kind` | `news` (general news) or `press` (article, video, review): section News & articles. `core` or `tool`: section New cores & tools |
 | `title` | text, or `{ "en": "...", "es": "..." }` |
 | `url` | link of the card |
 | `src` | optional, shown next to the date |

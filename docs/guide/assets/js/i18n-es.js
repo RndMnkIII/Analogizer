@@ -127,6 +127,7 @@ window.AzI18n && window.AzI18n.add({
   "News &amp; press": "Novedades y prensa",
   "What has been written about Analogizer, and the cores and tools that have landed recently. Newest first.": "Lo que se ha escrito sobre Analogizer y los cores y herramientas que han llegado hace poco. Lo más reciente, primero.",
   "Articles": "Artículos",
+  "News &amp; articles": "Noticias y artículos",
   "New cores &amp; tools": "Nuevos cores y herramientas",
   "<b>Light guns</b> GunCon / G-Con45, NES Zapper and the Sega Light Phaser are covered on the <a href=\"snac.html#guns\">controllers page</a>.": "<b>Pistolas de luz</b> GunCon / G-Con45, NES Zapper y la Sega Light Phaser se tratan en la <a href=\"snac.html#guns\">página de mandos</a>.",
   "<b>Cores</b> The full list, with the controllers each one supports and where it is configured, is on the <a href=\"cores.html\">Cores</a> page.": "<b>Cores</b> La lista completa, con los mandos que admite cada uno y dónde se configura, está en la página <a href=\"cores.html\">Cores</a>.",
