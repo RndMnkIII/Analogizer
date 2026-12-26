@@ -9,9 +9,9 @@
   "RndMnkIII/Analogizer-Amiga": {
     "first": "2025-01-31",
     "latest": "2026-12-26",
-    "prerelease": true,
-    "url": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.5.0-pre1",
-    "version": "0.5.0-pre1"
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.6.0",
+    "version": "0.6.0"
   },
   "RndMnkIII/Analogizer-Pocket-Alpha-Mission": {
     "first": "2024-03-12",
@@ -80,8 +80,8 @@
     "first": "2024-11-26",
     "latest": "2026-12-26",
     "prerelease": false,
-    "url": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.2",
-    "version": "1.4.2"
+    "url": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.3",
+    "version": "1.4.3"
   },
   "RndMnkIII/Analogizer_openfpga-pcengine": {
     "first": "2024-05-01",
@@ -101,8 +101,8 @@
     "first": "2026-12-24",
     "latest": "2026-12-26",
     "prerelease": false,
-    "url": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/tag/1.2.1",
-    "version": "1.2.1"
+    "url": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/tag/1.2.2",
+    "version": "1.2.2"
   },
   "RndMnkIII/MiraxPocket": {
     "first": "2026-09-26",
@@ -120,17 +120,17 @@
   },
   "RndMnkIII/World-Rally-2-Pocket": {
     "first": "2026-12-20",
-    "latest": "2026-12-20",
-    "prerelease": false,
-    "url": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.0-analogizer.1",
-    "version": "1.0.0-analogizer.1"
+    "latest": "2026-12-26",
+    "prerelease": true,
+    "url": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.1",
+    "version": "1.0.1"
   },
   "RndMnkIII/World-Rally-Pocket": {
     "first": "2026-12-20",
-    "latest": "2026-12-20",
-    "prerelease": false,
-    "url": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.1-analogizer.1",
-    "version": "1.0.1-analogizer.1"
+    "latest": "2026-12-26",
+    "prerelease": true,
+    "url": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.2",
+    "version": "1.0.2"
   },
   "RndMnkIII/arcade-irem_m72_Analogizer": {
     "first": "2025-05-06",
@@ -171,8 +171,8 @@
     "first": "2026-07-16",
     "latest": "2026-12-26",
     "prerelease": false,
-    "url": "https://github.com/RndMnkIII/openfpga-SMS/releases/tag/v1.6.3",
-    "version": "1.6.3"
+    "url": "https://github.com/RndMnkIII/openfpga-SMS/releases/tag/v1.6.4",
+    "version": "1.6.4"
   },
   "RndMnkIII/openfpga-SNES-Analogizer": {
     "first": "2024-04-07",
@@ -204,10 +204,10 @@
   },
   "openfpgaOS/ScummVM": {
     "first": "2026-06-28",
-    "latest": "2026-12-13",
+    "latest": "2026-12-26",
     "prerelease": false,
-    "url": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.0.12",
-    "version": "1.0.12"
+    "url": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.1.0",
+    "version": "1.1.0"
   },
   "plasticbugs/analogue-pocket-msx2": {
     "first": "2026-08-12",

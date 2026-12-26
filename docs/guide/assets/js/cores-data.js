@@ -72,14 +72,14 @@ window.AZ_CORES = [
  },
  {
   "n": "SMS",
-  "v": "1.6.3",
+  "v": "1.6.4",
   "c": "file",
   "s": [
    "genesis",
    "phaser",
    "justifier"
   ],
-  "u": "https://github.com/RndMnkIII/openfpga-SMS/releases/tag/v1.6.3",
+  "u": "https://github.com/RndMnkIII/openfpga-SMS/releases/tag/v1.6.4",
   "note": {
    "en": "Native SNAC support for SMS pads and the Light Phaser; also includes Genesis. Set up in the SEGA SNAC menu. Mega Drive light gun per the author (not yet in the wiki).",
    "es": "Soporte SNAC nativo para mandos SMS y la Light Phaser; incluye también Genesis. Se ajusta en el menú SEGA SNAC. Pistola de Mega Drive según el autor (aún no está en la wiki)."
@@ -184,7 +184,7 @@ window.AZ_CORES = [
  },
  {
   "n": "Game Boy / Game Boy Color",
-  "v": "1.4.2",
+  "v": "1.4.3",
   "c": "file",
   "s": [
    "db15",
@@ -194,7 +194,7 @@ window.AZ_CORES = [
    "n64",
    "pce"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.2",
+  "u": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.3",
   "note": {
    "en": "Based on budude2’s 1.4.0, as new cores GB_Analogizer and GBC_Analogizer. CRT picture 240p 1x / 1.5x / 5:3, 480i 3x, 480p / VGA 3x. Link port works between Pockets. PC Engine only with a multitap, for SGB games. No cartridge support.",
    "es": "Basado en la 1.4.0 de budude2, como cores nuevos GB_Analogizer y GBC_Analogizer. Imagen en CRT 240p 1x / 1,5x / 5:3, 480i 3x, 480p / VGA 3x. El puerto link funciona entre Pockets. PC Engine solo con multitap, para juegos SGB. Sin soporte de cartuchos."
@@ -204,7 +204,7 @@ window.AZ_CORES = [
  },
  {
   "n": "Amiga",
-  "v": "0.5.0-pre1",
+  "v": "0.6.0",
   "c": "file",
   "s": [
    "ps2kb",
@@ -213,7 +213,7 @@ window.AZ_CORES = [
    "snes",
    "pce"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.5.0-pre1",
+  "u": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.6.0",
   "note": {
    "en": "Pre-release from the latest upstream core. PS/2 keyboard and mouse with a NES, SNES or DB15 pad on the pass-through. RGBS, RGsB, YPbPr and SVGA (native 31 kHz modes passed through); no Y/C. OSD also on the CRT.",
    "es": "Pre-release a partir del core upstream más reciente. Teclado y ratón PS/2 con un mando NES, SNES o DB15 en el pass-through. RGBS, RGsB, YPbPr y SVGA (los modos nativos de 31 kHz pasan tal cual); sin Y/C. OSD también en el CRT."
@@ -415,7 +415,7 @@ window.AZ_CORES = [
  },
  {
   "n": "Ikari Warriors / Victory Road",
-  "v": "1.2.1",
+  "v": "1.2.2",
   "c": "file",
   "s": [
    "ps2kb",
@@ -425,7 +425,7 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/tag/1.2.1",
+  "u": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/tag/1.2.2",
   "note": {
    "en": "Port of RndMnkIII’s MiSTer core. Every video output; 90° rotation in 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) and SVGA 640x480, with Sharp/Smooth filter. ADPCM (Y8950) in Victory Road and Dogou Souken. NES/SNES: two pads, or one (player 1) with the PS/2 keyboard.",
    "es": "Port del core MiSTer de RndMnkIII. Todas las salidas de vídeo; giro de 90° en 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) y SVGA 640x480, con filtro Sharp/Smooth. ADPCM (Y8950) en Victory Road y Dogou Souken. NES/SNES: dos mandos, o uno (jugador 1) con el teclado PS/2."
@@ -475,7 +475,7 @@ window.AZ_CORES = [
  },
  {
   "n": "World Rally",
-  "v": "1.0.1-analogizer.1",
+  "v": "1.0.2",
   "c": "file",
   "s": [
    "db15",
@@ -485,17 +485,17 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.1-analogizer.1",
+  "u": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.2",
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); PlayStation and N64 sticks steer as a D-pad. Tested on hardware by the author.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); los sticks de PlayStation y N64 giran como una cruceta. Probado en hardware por el autor."
   },
-  "latest": "2026-12-20",
+  "latest": "2026-12-26",
   "first": "2026-12-20"
  },
  {
   "n": "World Rally 2",
-  "v": "1.0.0-analogizer.1",
+  "v": "1.0.1",
   "c": "file",
   "s": [
    "db15",
@@ -505,12 +505,12 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.0-analogizer.1",
+  "u": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.1",
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); no gear button (joystick mode). The arcade’s second monitor is not output. Tested on hardware by the author.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); sin botón de marcha (modo joystick). No se saca el segundo monitor del arcade. Probado en hardware por el autor."
   },
-  "latest": "2026-12-20",
+  "latest": "2026-12-26",
   "first": "2026-12-20"
  },
  {
@@ -660,17 +660,17 @@ window.AZ_CORES = [
  },
  {
   "n": "ScummVM",
-  "v": "1.0.12",
+  "v": "1.1.0",
   "c": "pocket",
   "s": [
    "psx"
   ],
-  "u": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.0.12",
+  "u": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.1.0",
   "note": {
    "en": "RGBHV output only.",
    "es": "Solo salida RGBHV."
   },
-  "latest": "2026-12-13",
+  "latest": "2026-12-26",
   "first": "2026-06-28"
  }
 ];
