@@ -8,28 +8,28 @@ window.AZ_CORES = [
    "psx",
    "guncon"
   ],
-  "u": "https://github.com/GuardianSoul/openfpga-PlayStation/releases",
+  "u": "https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.5",
   "note": {
    "en": "Native SNAC support: digital pads, DualShock (rumble), NeGcon, mouse and Multitap (up to 8 players), and the G-Con45 (needs a sync cable). Since 0.6.5 it is set up with Analogizer Toolbox; the core menu adds Analogizer Options: real memory cards or PocketStation in the adapter’s card slot, and YPbPr 480p. Wheels and the Justifier should work but are untested.",
    "es": "Soporte SNAC nativo: mandos digitales, DualShock (con vibración), NeGcon, ratón y Multitap (hasta 8 jugadores), y la G-Con45 (necesita cable de sincronismo). Desde la 0.6.5 se configura con Analogizer Toolbox; el menú del core añade Analogizer Options: memory cards reales o PocketStation en la ranura del adaptador, e YPbPr 480p. Volantes y la Justifier deberían funcionar, pero no se han probado."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-25",
+  "first": "2026-10-15"
  },
  {
   "n": "MIRLO64",
-  "v": "1.0.1",
+  "v": "1.0.2",
   "c": "pocket",
   "s": [
    "n64"
   ],
-  "u": "https://github.com/tortugaveloz/MIRLO64/releases",
+  "u": "https://github.com/tortugaveloz/MIRLO64/releases/tag/v1.0.2",
   "note": {
    "en": "Native SNAC support for N64 pads, with cable harness.",
    "es": "Soporte SNAC nativo para mandos N64, con arnés de cable."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-11-28",
+  "first": "2026-10-10"
  },
  {
   "n": "NES",
@@ -43,13 +43,13 @@ window.AZ_CORES = [
    "psx",
    "zapper"
   ],
-  "u": "https://github.com/RndMnkIII/openfpga-NES-Analogizer/releases",
+  "u": "https://github.com/RndMnkIII/openfpga-NES-Analogizer/releases/tag/1.1.0",
   "note": {
    "en": "Zapper with native SNAC support.",
    "es": "Zapper con soporte SNAC nativo."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2025-03-22",
+  "first": "2024-03-30"
  },
  {
   "n": "SNES",
@@ -62,34 +62,34 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/openfpga-SNES-Analogizer/releases",
+  "u": "https://github.com/RndMnkIII/openfpga-SNES-Analogizer/releases/tag/1.0.2",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2025-01-01",
+  "first": "2024-04-07"
  },
  {
   "n": "SMS",
-  "v": "1.5.0",
+  "v": "1.6.3",
   "c": "file",
   "s": [
    "genesis",
    "phaser",
    "justifier"
   ],
-  "u": "https://github.com/RndMnkIII/openfpga-SMS/releases",
+  "u": "https://github.com/RndMnkIII/openfpga-SMS/releases/tag/v1.6.3",
   "note": {
    "en": "Native SNAC support for SMS pads and the Light Phaser; also includes Genesis. Set up in the SEGA SNAC menu. Mega Drive light gun per the author (not yet in the wiki).",
    "es": "Soporte SNAC nativo para mandos SMS y la Light Phaser; incluye también Genesis. Se ajusta en el menú SEGA SNAC. Pistola de Mega Drive según el autor (aún no está en la wiki)."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-26",
+  "first": "2026-07-16"
  },
  {
   "n": "Genesis",
-  "v": "1.0.3",
+  "v": "1.0.4",
   "c": "pocket",
   "s": [
    "db15",
@@ -98,13 +98,13 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_openFPGA-Genesis/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer_openFPGA-Genesis/releases/tag/1.0.4",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2025-08-03",
+  "first": "2024-06-22"
  },
  {
   "n": "PC Engine",
@@ -117,13 +117,13 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_openfpga-pcengine/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer_openfpga-pcengine/releases/tag/1.1.1",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2025-01-02",
+  "first": "2024-05-01"
  },
  {
   "n": "PC Engine CD",
@@ -136,13 +136,13 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/openfpga-pcengine-cd_Analogizer/releases",
+  "u": "https://github.com/RndMnkIII/openfpga-pcengine-cd_Analogizer/releases/tag/1.0.3",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2025-01-04",
+  "first": "2024-05-18"
  },
  {
   "n": "Neo Geo",
@@ -155,13 +155,13 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_Mazamars312_Neogeo_0.8.1/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer_Mazamars312_Neogeo_0.8.1/releases/tag/1.1.3",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2025-02-04",
+  "first": "2024-03-13"
  },
  {
   "n": "Atari Lynx",
@@ -174,13 +174,13 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer-openfpga-AtariLynx/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer-openfpga-AtariLynx/releases/tag/1.0.1",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2024-12-01",
+  "first": "2024-11-29"
  },
  {
   "n": "Game Boy / Game Boy Color",
@@ -194,13 +194,13 @@ window.AZ_CORES = [
    "n64",
    "pce"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.2",
   "note": {
    "en": "Based on budude2’s 1.4.0, as new cores GB_Analogizer and GBC_Analogizer. CRT picture 240p 1x / 1.5x / 5:3, 480i 3x, 480p / VGA 3x. Link port works between Pockets. PC Engine only with a multitap, for SGB games. No cartridge support.",
    "es": "Basado en la 1.4.0 de budude2, como cores nuevos GB_Analogizer y GBC_Analogizer. Imagen en CRT 240p 1x / 1,5x / 5:3, 480i 3x, 480p / VGA 3x. El puerto link funciona entre Pockets. PC Engine solo con multitap, para juegos SGB. Sin soporte de cartuchos."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-26",
+  "first": "2024-11-26"
  },
  {
   "n": "Amiga",
@@ -213,13 +213,13 @@ window.AZ_CORES = [
    "snes",
    "pce"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer-Amiga/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.4.0-pre6",
   "note": {
    "en": "Pre-release from the latest upstream core. PS/2 keyboard and mouse with a NES, SNES or DB15 pad on the pass-through. RGBS, RGsB, YPbPr and SVGA (native 31 kHz modes passed through); no Y/C. OSD also on the CRT.",
    "es": "Pre-release a partir del core upstream más reciente. Teclado y ratón PS/2 con un mando NES, SNES o DB15 en el pass-through. RGBS, RGsB, YPbPr y SVGA (los modos nativos de 31 kHz pasan tal cual); sin Y/C. OSD también en el CRT."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-22",
+  "first": "2025-01-31"
  },
  {
   "n": "computer-msx",
@@ -233,13 +233,13 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/computer-msx/releases",
+  "u": "https://github.com/RndMnkIII/computer-msx/releases/tag/0.9.1",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-08-21",
+  "first": "2026-08-21"
  },
  {
   "n": "MSX2",
@@ -253,13 +253,13 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/plasticbugs/analogue-pocket-msx2/releases",
+  "u": "https://github.com/plasticbugs/analogue-pocket-msx2/releases/tag/v0.5.5",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-10-28",
+  "first": "2026-08-12"
  },
  {
   "n": "JT cores (jtcores)",
@@ -281,7 +281,7 @@ window.AZ_CORES = [
  },
  {
   "n": "RallyX",
-  "v": "1.5.4",
+  "v": "1.5.7",
   "c": "file",
   "s": [
    "db15",
@@ -290,13 +290,13 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/vieira-fpga/openFPGA-RallyX/releases",
+  "u": "https://github.com/vieira-openfpga/openFPGA-RallyX/releases/tag/v1.5.7",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-11-22",
+  "first": "2026-07-25"
  },
  {
   "n": "XaindSleena",
@@ -311,13 +311,13 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena/releases/tag/v0.2.1",
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. 0.2.1 adds 480i/480p NTSC for YPbPr TVs. PS/2 keyboard types 0x0C–0x0F. N64 not tested with real pads in this core yet.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. La 0.2.1 añade 480i/480p NTSC para televisores YPbPr. Tipos de teclado PS/2 0x0C–0x0F. N64 aún sin probar con mandos reales en este core."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-20",
+  "first": "2025-06-22"
  },
  {
   "n": "Slapfight",
@@ -330,17 +330,17 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_arcade-slapfight/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer_arcade-slapfight/releases/tag/1.0.1",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2024-11-27",
+  "first": "2024-11-12"
  },
  {
   "n": "Atari System 1",
-  "v": "1.0.1",
+  "v": "1.0.2",
   "c": "pocket",
   "s": [
    "db15",
@@ -348,13 +348,13 @@ window.AZ_CORES = [
    "snes",
    "pce"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer-openFPGA-AtariSystem1/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer-openFPGA-AtariSystem1/releases/tag/1.0.2",
   "note": {
    "en": "No PSX pads.",
    "es": "Sin mandos PSX."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2024-11-12",
+  "first": "2024-07-13"
  },
  {
   "n": "Gauntlet",
@@ -366,13 +366,13 @@ window.AZ_CORES = [
    "snes",
    "pce"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_openFPGA-Gauntlet/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer_openFPGA-Gauntlet/releases/tag/1.0.2",
   "note": {
    "en": "No PSX pads.",
    "es": "Sin mandos PSX."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2024-07-19",
+  "first": "2024-06-12"
  },
  {
   "n": "irem_m92",
@@ -384,13 +384,13 @@ window.AZ_CORES = [
    "snes",
    "pce"
   ],
-  "u": "https://github.com/RndMnkIII/arcade-irem_m92_Analogizer/releases",
+  "u": "https://github.com/RndMnkIII/arcade-irem_m92_Analogizer/releases/tag/1.0.2",
   "note": {
    "en": "YPbPr is marked with an asterisk in the wiki, without explanation.",
    "es": "YPbPr aparece con asterisco en la wiki, sin explicación."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2024-06-04",
+  "first": "2024-05-19"
  },
  {
   "n": "Alpha Mission",
@@ -405,13 +405,13 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer-Pocket-Alpha-Mission/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer-Pocket-Alpha-Mission/releases/tag/1.4",
   "note": {
    "en": "Every video output; 90° rotation in 480i (RGBS, Y/C), 480i/480p (YPbPr) and VGA 640x480, with Sharp/Smooth filter. Game speed NTSC 59.94 Hz or native. Players assigned in analogizer.bin; the second pad plays player 2’s turn.",
    "es": "Todas las salidas de vídeo; giro de 90° en 480i (RGBS, Y/C), 480i/480p (YPbPr) y VGA 640x480, con filtro Sharp/Smooth. Velocidad de juego NTSC 59,94 Hz o nativa. Jugadores asignados en analogizer.bin; el segundo mando juega el turno del jugador 2."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-26",
+  "first": "2024-03-12"
  },
  {
   "n": "Ikari Warriors / Victory Road",
@@ -425,13 +425,13 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases",
+  "u": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/tag/1.2.1",
   "note": {
    "en": "Port of RndMnkIII’s MiSTer core. Every video output; 90° rotation in 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) and SVGA 640x480, with Sharp/Smooth filter. ADPCM (Y8950) in Victory Road and Dogou Souken. NES/SNES: two pads, or one (player 1) with the PS/2 keyboard.",
    "es": "Port del core MiSTer de RndMnkIII. Todas las salidas de vídeo; giro de 90° en 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) y SVGA 640x480, con filtro Sharp/Smooth. ADPCM (Y8950) en Victory Road y Dogou Souken. NES/SNES: dos mandos, o uno (jugador 1) con el teclado PS/2."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-26",
+  "first": "2026-12-24"
  },
  {
   "n": "Toaplan 68k Multicore",
@@ -444,13 +444,13 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_BAZSET_Toaplan68K/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer_BAZSET_Toaplan68K/releases/tag/1.0.0",
   "note": {
    "en": "Separate core (Toaplan68K_Analogizer), same ROMs as BAZSET’s original. Every video output at the native refresh; 90° rotation in 480i, 480p and SVGA. N64 and PSX sticks also work as the d-pad. No PS/2 or GunCon.",
    "es": "Core independiente (Toaplan68K_Analogizer), mismas ROMs que el original de BAZSET. Todas las salidas de vídeo a la frecuencia nativa; giro de 90° en 480i, 480p y SVGA. Los sticks de N64 y PSX también funcionan como cruceta. Sin PS/2 ni GunCon."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-26",
+  "first": "2026-12-26"
  },
  {
   "n": "Sega X Board",
@@ -465,13 +465,13 @@ window.AZ_CORES = [
    "n64",
    "guncon"
   ],
-  "u": "https://github.com/RndMnkIII/openFPGA-SegaXBoard/releases",
+  "u": "https://github.com/RndMnkIII/openFPGA-SegaXBoard/releases/tag/v0.1.2-analogizer.1",
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. PlayStation analog and N64 sticks work as analog axes. One or two GunCon in Line of Fire (PSX adapter plus link-port sync cable, 15 kHz CRT). Line of Fire is the only two-player game.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Los sticks analógicos de PlayStation y N64 funcionan como ejes analógicos. Una o dos GunCon en Line of Fire (adaptador PSX más cable de sincronismo en el puerto link, CRT a 15 kHz). Line of Fire es el único juego de dos jugadores."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-16",
+  "first": "2026-12-16"
  },
  {
   "n": "World Rally",
@@ -485,13 +485,13 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/World-Rally-Pocket/releases",
+  "u": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.1-analogizer.1",
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); PlayStation and N64 sticks steer as a D-pad. Tested on hardware by the author.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); los sticks de PlayStation y N64 giran como una cruceta. Probado en hardware por el autor."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-20",
+  "first": "2026-12-20"
  },
  {
   "n": "World Rally 2",
@@ -505,13 +505,13 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases",
+  "u": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.0-analogizer.1",
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); no gear button (joystick mode). The arcade’s second monitor is not output. Tested on hardware by the author.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); sin botón de marcha (modo joystick). No se saca el segundo monitor del arcade. Probado en hardware por el autor."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-20",
+  "first": "2026-12-20"
  },
  {
   "n": "SpaceFish (Taito F3)",
@@ -523,13 +523,13 @@ window.AZ_CORES = [
    "snes",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/SpaceFish/releases",
+  "u": "https://github.com/RndMnkIII/SpaceFish/releases/tag/v1.2.1-analogizer.3",
   "note": {
    "en": "Video: RGBS and RGsB only (15 kHz); Y/C, YPbPr and scandoubler are not in this build. One or two SNAC pads. PlayStation pads are read digitally (no analog sticks); no PC Engine, N64 or GunCon. Vertical games are not rotated on the analog output.",
    "es": "Vídeo: solo RGBS y RGsB (15 kHz); Y/C, YPbPr y scandoubler no están en esta versión. Uno o dos mandos SNAC. Los mandos PlayStation se leen en digital (sin sticks analógicos); sin PC Engine, N64 ni GunCon. Los juegos verticales no se giran en la salida analógica."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-20",
+  "first": "2026-12-20"
  },
  {
   "n": "Mortal Kombat II",
@@ -543,17 +543,17 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/openfpga-mortalkombat2/releases",
+  "u": "https://github.com/RndMnkIII/openFPGA-MortalKombat2/releases/tag/v0.1.0-analogizer.3",
   "note": {
    "en": "Pre-release, not tested on hardware. Separate core (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C and SVGA scandoubler; Video Timing native 54.7 Hz or CRT 57.1 Hz.",
    "es": "Pre-release, sin probar en hardware. Core independiente (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C y scandoubler SVGA; Video Timing nativo 54,7 Hz o CRT 57,1 Hz."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-21",
+  "first": "2026-12-20"
  },
  {
   "n": "MiraxPocket",
-  "v": "0.1",
+  "v": "0.3",
   "c": "file",
   "s": [
    "ps2kb",
@@ -564,17 +564,17 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/MiraxPocket/releases",
+  "u": "https://github.com/RndMnkIII/MiraxPocket/releases/tag/0.3",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-09-26",
+  "first": "2026-09-26"
  },
  {
   "n": "irem_m72",
-  "v": "0.2.6",
+  "v": "0.2.8",
   "c": "file",
   "s": [
    "db15",
@@ -583,13 +583,13 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/arcade-irem_m72_Analogizer/releases",
+  "u": "https://github.com/RndMnkIII/arcade-irem_m72_Analogizer/releases/tag/0.2.8",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2025-05-26",
+  "first": "2025-05-06"
  },
  {
   "n": "Tecmo",
@@ -602,29 +602,29 @@ window.AZ_CORES = [
    "pce",
    "psx"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer_openfpga-tecmo/releases",
+  "u": "https://github.com/RndMnkIII/Analogizer_openfpga-tecmo/releases/tag/2.1",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2025-02-13",
+  "first": "2025-02-13"
  },
  {
   "n": "PocketDoom",
-  "v": "1.0.11",
+  "v": "1.2.3",
   "c": "pocket",
   "s": [
    "snes",
    "psx"
   ],
-  "u": "https://github.com/thinkelastic/PocketDoom/releases",
+  "u": "https://github.com/thinkelastic/PocketDoom/releases/tag/v1.2.3",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-04-04",
+  "first": "2026-03-08"
  },
  {
   "n": "PocketQuake",
@@ -634,43 +634,43 @@ window.AZ_CORES = [
    "snes",
    "psx"
   ],
-  "u": "https://github.com/thinkelastic/PocketQuake/releases",
+  "u": "https://github.com/thinkelastic/PocketQuake/releases/tag/v2.0.0",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-03-07",
+  "first": "2026-02-19"
  },
  {
   "n": "PocketTyrian",
-  "v": "0.9.1",
+  "v": "0.9.3",
   "c": "pocket",
   "s": [
    "snes",
    "psx"
   ],
-  "u": "https://github.com/obsidian-dot-dev/PocketTyrian/releases",
+  "u": "https://github.com/obsidian-dot-dev/PocketTyrian/releases/tag/v0.9.3",
   "note": {
    "en": "",
    "es": ""
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-03-28",
+  "first": "2026-03-15"
  },
  {
   "n": "ScummVM",
-  "v": "1.0.5",
+  "v": "scummvm-v1.0.12",
   "c": "pocket",
   "s": [
    "psx"
   ],
-  "u": "https://github.com/openfpgaOS/ScummVM/releases",
+  "u": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.0.12",
   "note": {
    "en": "RGBHV output only.",
    "es": "Solo salida RGBHV."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-13",
+  "first": "2026-06-28"
  }
 ];
