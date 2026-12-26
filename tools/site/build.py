@@ -192,7 +192,8 @@ def build(cfg, rel):
 def main():
     cfg = json.loads((DATA / 'cores.json').read_text(encoding='utf-8'))
     if '--discover' in sys.argv:
-        print('\n'.join(discover(cfg)))
+        for repo in discover(cfg):
+            print(repo)
         return
     path = DATA / 'releases.json'
     rel = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
