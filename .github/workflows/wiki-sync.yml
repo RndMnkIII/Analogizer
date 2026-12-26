@@ -1,0 +1,52 @@
+# Publishes the pages of wiki/ to the GitHub wiki of this repository.
+# Only the pages changed by the push are copied, so pages edited in the wiki
+# web editor and not touched here are left as they are. Run it by hand
+# (workflow_dispatch) to copy every page of wiki/.
+name: Sync wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ['wiki/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Pages to publish
+        id: pages
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || ! git rev-parse -q --verify HEAD~1 >/dev/null; then
+            git ls-files -z wiki > pages.lst
+          else
+            git diff -z --name-only --diff-filter=AMR HEAD~1 HEAD -- wiki > pages.lst
+          fi
+          tr '\0' '\n' < pages.lst
+          [ -s pages.lst ] && echo "any=1" >> "$GITHUB_OUTPUT" || echo "nothing to publish"
+
+      - name: Publish
+        if: steps.pages.outputs.any == '1'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki-repo
+          xargs -0 -I{} sh -c 'cp "$1" "wiki-repo/$(basename "$1")"' _ {} < pages.lst
+          cd wiki-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "wiki already up to date"; exit 0; fi
+          git commit -m "Sync from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}: $(git diff --cached --name-only | tr '\n' ' ')"
+          git push
