@@ -213,6 +213,41 @@ window.AZ = (function () {
   /* ---------- news & press ----------
      date: YYYY-MM-DD, YYYY-MM or '' (unknown). kind: press | core | tool */
   const news = [
+    { date: '2026-12-26', kind: 'core', src: 'RndMnkIII', title: 'Toaplan 68k Multicore 1.0.0 (Analogizer build)', url: 'https://github.com/RndMnkIII/Analogizer_BAZSET_Toaplan68K/releases/tag/1.0.0',
+      sum: {
+        en: 'Analogizer support for BAZSET’s Toaplan 68000 multicore (arcade core by RodimusFVC), as a separate core (Toaplan68K_Analogizer) that installs next to the original and reads the same ROMs. RGBS, RGsB, YPbPr, Y/C and SVGA scandoubler at the native refresh, 90° rotation in 480i, 480p and SVGA, and DB15, NES, SNES, PSX and N64 pads for two players; the N64 stick and the PSX left stick also work as the d-pad. First core built with the new modular Analogizer framework.',
+        es: 'Soporte Analogizer para el multicore Toaplan 68000 de BAZSET (core arcade de RodimusFVC), como core independiente (Toaplan68K_Analogizer) que se instala junto al original y lee las mismas ROMs. RGBS, RGsB, YPbPr, Y/C y scandoubler SVGA a la frecuencia nativa, giro de 90° en 480i, 480p y SVGA, y mandos DB15, NES, SNES, PSX y N64 para dos jugadores; el stick de N64 y el izquierdo de PSX también funcionan como cruceta. Primer core hecho con el nuevo framework modular de Analogizer.'
+      } },
+    { date: '2026-12-26', kind: 'core', src: 'RndMnkIII', title: 'Game Boy / Game Boy Color 1.4.2 (Analogizer builds)', url: 'https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.2',
+      sum: {
+        en: 'budude2’s GB and GBC cores 1.4.0 with Analogizer support, as new cores (GB_Analogizer and GBC_Analogizer) that share the BIOS and ROM folders with the originals. The picture is sized for the CRT: 240p 1x, 1.5x and 5:3, 480i 3x and 480p / VGA 3x, with the palettes of the Pocket screen. DB15, NES, SNES, PSX and N64 pads, and the link port works between two Pockets. 1.4.2 stops the picture shaking after a scene or size change (tested in simulation only). No cartridge support in these builds.',
+        es: 'Los cores GB y GBC 1.4.0 de budude2 con soporte Analogizer, como cores nuevos (GB_Analogizer y GBC_Analogizer) que comparten las carpetas de BIOS y ROMs con los originales. La imagen se ajusta al CRT: 240p 1x, 1,5x y 5:3, 480i 3x y 480p / VGA 3x, con las paletas de la pantalla de la Pocket. Mandos DB15, NES, SNES, PSX y N64, y el puerto link funciona entre dos Pockets. La 1.4.2 evita que la imagen tiemble tras un cambio de escena o de tamaño (probado solo en simulación). Sin soporte de cartuchos en estas versiones.'
+      } },
+    { date: '2026-12-26', kind: 'core', src: 'RndMnkIII', title: 'Ikari Warriors / Victory Road 1.2.1 for Analogue Pocket', url: 'https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/tag/1.2.1',
+      sum: {
+        en: 'New core, a port of RndMnkIII’s own MiSTer core. Native Analogizer support configured with Analogizer Toolbox; the vertical game can be rotated 90° for a horizontal screen (RGBS, RGsB and Y/C 480i, YPbPr 480i or 480p, SVGA 640x480) with a Sharp or Smooth filter; ADPCM voices and effects (Y8950) in Victory Road and Dogou Souken; DB15, NES, SNES, PSX, N64 and PS/2 keyboard. 1.0 was tested on hardware; 1.2.0 adds rotation in Y/C and RGsB, and 1.2.1 fixes the two-player buttons and takes the player assignment from analogizer.bin only (not tested on hardware yet).',
+        es: 'Core nuevo, port del core MiSTer del propio RndMnkIII. Soporte Analogizer nativo configurado con Analogizer Toolbox; el juego vertical se puede girar 90° para una pantalla horizontal (RGBS, RGsB e Y/C 480i, YPbPr 480i o 480p, SVGA 640x480) con filtro Sharp o Smooth; voces y efectos ADPCM (Y8950) en Victory Road y Dogou Souken; DB15, NES, SNES, PSX, N64 y teclado PS/2. La 1.0 se probó en hardware; la 1.2.0 añade el giro en Y/C y RGsB, y la 1.2.1 arregla los botones con dos jugadores y toma la asignación de jugadores solo de analogizer.bin (aún sin probar en hardware).'
+      } },
+    { date: '2026-12-25', kind: 'core', src: 'RndMnkIII', title: 'Alpha Mission / ASO 1.3', url: 'https://github.com/RndMnkIII/Analogizer-Pocket-Alpha-Mission/releases/tag/1.3',
+      sum: {
+        en: '1.2 moves the core to analogizer.bin with more SNAC controllers (PSX, N64 and PS/2 keyboard, besides DB15, NES, SNES and PC Engine), 90° rotation of the analog output (RGBS 480i, YPbPr 480i or 480p, VGA 640x480) and a Game speed option (NTSC 59.94 Hz by default). 1.3 adds rotation in Y/C, a Sharp/Smooth filter for the rotated picture and standard Y/C colour burst.',
+        es: 'La 1.2 pasa el core a analogizer.bin con más mandos SNAC (PSX, N64 y teclado PS/2, además de DB15, NES, SNES y PC Engine), giro de 90° de la salida analógica (RGBS 480i, YPbPr 480i o 480p, VGA 640x480) y opción de velocidad de juego (NTSC 59,94 Hz por defecto). La 1.3 añade el giro en Y/C, un filtro Sharp/Smooth para la imagen girada y burst de color Y/C estándar.'
+      } },
+    { date: '2026-12-25', kind: 'tool', src: 'RndMnkIII', title: 'Modular Analogizer framework for core developers', url: 'https://github.com/RndMnkIII/Analogizer/tree/main/framework',
+      sum: {
+        en: 'The code part of the Analogizer repository is replaced by a modular framework: SNAC controllers and video outputs (with rotation) are chosen in a TOML file, and a script generates the hooks and SystemVerilog for the core. Documented with examples, in English and Spanish. The player assignment comes from analogizer.bin, as Analogizer Toolbox writes it.',
+        es: 'La parte de código del repositorio de Analogizer se sustituye por un framework modular: los mandos SNAC y las salidas de vídeo (con giro) se eligen en un archivo TOML, y un script genera los hooks y el SystemVerilog del core. Documentado con ejemplos, en inglés y en español. La asignación de jugadores viene de analogizer.bin, tal como la escribe Analogizer Toolbox.'
+      } },
+    { date: '2026-12-22', kind: 'core', src: 'RndMnkIII', title: 'Amiga 0.4.0 pre-releases — PS/2 keyboard and mouse, OSD on the CRT', url: 'https://github.com/RndMnkIII/Analogizer-Amiga/releases',
+      sum: {
+        en: 'A new Analogizer port of the latest upstream Amiga core (0.2.4). PS/2 keyboard and mouse on the SNAC port, with a NES, SNES or DB15 pad on the pass-through; Caps Lock and keyboard LEDs; the OSD (menu and virtual keyboard) also on the CRT; RGBS, RGsB, YPbPr and an SVGA output that passes native 31 kHz Amiga modes through. Pre-releases 0.4.0-pre1 to pre6, not tested on hardware yet except the mouse and pad.',
+        es: 'Nuevo port Analogizer del core Amiga más reciente (0.2.4). Teclado y ratón PS/2 por el puerto SNAC, con un mando NES, SNES o DB15 en el pass-through; Bloq Mayús y LEDs del teclado; el OSD (menú y teclado virtual) también en el CRT; RGBS, RGsB, YPbPr y una salida SVGA que deja pasar tal cual los modos Amiga de 31 kHz. Pre-releases 0.4.0-pre1 a pre6, aún sin probar en hardware salvo el ratón y el mando.'
+      } },
+    { date: '2026-12-21', kind: 'core', src: 'RndMnkIII', title: 'Mortal Kombat II (Analogizer build) — pre-release', url: 'https://github.com/RndMnkIII/openfpga-mortalkombat2/releases/tag/v0.1.0-analogizer.3',
+      sum: {
+        en: 'Unofficial Analogizer build of EmDav’s Mortal Kombat II core, as a separate core (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C and SVGA scandoubler at the native 15.8 kHz, a Video Timing option (native 54.7 Hz or CRT 57.1 Hz), and NES, SNES, DB15, PC Engine, PlayStation and N64 pads for two players. Pre-release, not tested on hardware.',
+        es: 'Versión Analogizer no oficial del core Mortal Kombat II de EmDav, como core independiente (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C y scandoubler SVGA a los 15,8 kHz nativos, opción Video Timing (nativo 54,7 Hz o CRT 57,1 Hz) y mandos NES, SNES, DB15, PC Engine, PlayStation y N64 para dos jugadores. Pre-release, sin probar en hardware.'
+      } },
     { date: '2026-12-20', kind: 'core', src: 'RndMnkIII', title: 'Xain’d Sleena 0.2.1 — 480i/480p for YPbPr TVs', url: 'https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena/releases/latest',
       sum: {
         en: 'New option that outputs standard NTSC 480i or 480p (59.94 Hz) over RGBS, RGsB or YPbPr, so component TVs and HDTVs lock to the picture much more often. Not tested on real hardware yet.',
@@ -282,6 +317,9 @@ window.AZ = (function () {
   const cores = [
     { n: 'PlayStation', v: '0.6.2', c: 'pocket', s: ['psx', 'guncon'], u: 'https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.2', note: { en: 'Native SNAC support: PSX pads and G-Con45 (needs a sync cable).', es: 'Soporte SNAC nativo: mandos PSX y G-Con45 (necesita cable de sincronismo).' } },
     { n: 'MIRLO64', v: '1.0.1', c: 'pocket', s: ['n64'], u: 'https://github.com/tortugaveloz/MIRLO64/releases', note: { en: 'Native SNAC support for N64 pads, with cable harness.', es: 'Soporte SNAC nativo para mandos N64, con arnés de cable.' } },
+    { n: 'Ikari Warriors / Victory Road', v: '1.2.1', c: 'file', s: ['ps2kb', 'db15', 'nes', 'snes', 'psx', 'n64'], u: 'https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/latest', note: { en: 'Port of RndMnkIII’s MiSTer core. Every video output; 90° rotation in 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) and SVGA 640x480, with Sharp/Smooth filter. ADPCM (Y8950) in Victory Road and Dogou Souken. NES/SNES: two pads, or one (player 1) with the PS/2 keyboard.', es: 'Port del core MiSTer de RndMnkIII. Todas las salidas de vídeo; giro de 90° en 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) y SVGA 640x480, con filtro Sharp/Smooth. ADPCM (Y8950) en Victory Road y Dogou Souken. NES/SNES: dos mandos, o uno (jugador 1) con el teclado PS/2.' } },
+    { n: 'Toaplan 68k Multicore', v: '1.0.0', c: 'file', s: ['db15', 'nes', 'snes', 'psx', 'n64'], u: 'https://github.com/RndMnkIII/Analogizer_BAZSET_Toaplan68K/releases/tag/1.0.0', note: { en: 'Separate core (Toaplan68K_Analogizer), same ROMs as BAZSET’s original. Every video output at the native refresh; 90° rotation in 480i, 480p and SVGA. N64 and PSX sticks also work as the d-pad. No PS/2 or GunCon.', es: 'Core independiente (Toaplan68K_Analogizer), mismas ROMs que el original de BAZSET. Todas las salidas de vídeo a la frecuencia nativa; giro de 90° en 480i, 480p y SVGA. Los sticks de N64 y PSX también funcionan como cruceta. Sin PS/2 ni GunCon.' } },
+    { n: 'Mortal Kombat II', v: '0.1.0-analogizer.3', c: 'file', s: [...D5, 'n64'], u: 'https://github.com/RndMnkIII/openfpga-mortalkombat2/releases/tag/v0.1.0-analogizer.3', note: { en: 'Pre-release, not tested on hardware. Separate core (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C and SVGA scandoubler; Video Timing native 54.7 Hz or CRT 57.1 Hz.', es: 'Pre-release, sin probar en hardware. Core independiente (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C y scandoubler SVGA; Video Timing nativo 54,7 Hz o CRT 57,1 Hz.' } },
     { n: 'MiraxPocket', v: '0.1', c: 'file', s: ['ps2kb', ...D5, 'n64'], u: 'https://github.com/RndMnkIII/MiraxPocket/releases', note: { en: '', es: '' } },
     { n: 'MSX2', v: '0.5.5', c: 'file', s: ['ps2kb', ...D5], note: { en: '', es: '' } },
     { n: 'computer-msx', v: '0.9.1', c: 'file', s: ['ps2kb', ...D5], note: { en: '', es: '' } },
@@ -300,19 +338,19 @@ window.AZ = (function () {
     { n: 'irem_m72', v: '0.2.6', c: 'file', s: D5, note: { en: '', es: '' } },
     { n: 'Tecmo', v: '2.1', c: 'file', s: D5, note: { en: '', es: '' } },
     { n: 'NES', v: '1.1.0', c: 'file', s: [...D5, 'zapper'], u: 'https://github.com/RndMnkIII/openfpga-NES-Analogizer', note: { en: 'Zapper with native SNAC support.', es: 'Zapper con soporte SNAC nativo.' } },
-    { n: 'Amiga', v: '0.3.2', c: 'file', s: D5, note: { en: '', es: '' } },
+    { n: 'Amiga', v: '0.4.0-pre6', c: 'file', s: ['ps2kb', ...D4], u: 'https://github.com/RndMnkIII/Analogizer-Amiga/releases', note: { en: 'Pre-release from the latest upstream core. PS/2 keyboard and mouse with a NES, SNES or DB15 pad on the pass-through. RGBS, RGsB, YPbPr and SVGA (native 31 kHz modes passed through); no Y/C. OSD also on the CRT.', es: 'Pre-release a partir del core upstream más reciente. Teclado y ratón PS/2 con un mando NES, SNES o DB15 en el pass-through. RGBS, RGsB, YPbPr y SVGA (los modos nativos de 31 kHz pasan tal cual); sin Y/C. OSD también en el CRT.' } },
     { n: 'Neo Geo', v: '1.1.3', c: 'file', s: D5, note: { en: '', es: '' } },
     { n: 'Genesis', v: '1.0.3', c: 'pocket', s: D5, u: 'https://github.com/RndMnkIII/Analogizer_openFPGA-Genesis', note: { en: '', es: '' } },
     { n: 'PC Engine CD', v: '1.0.3', c: 'pocket', s: D5, note: { en: '', es: '' } },
     { n: 'PC Engine', v: '1.1.1', c: 'pocket', s: D5, note: { en: '', es: '' } },
     { n: 'SNES', v: '1.0.2', c: 'pocket', s: D5, note: { en: '', es: '' } },
     { n: 'Atari Lynx', v: '1.0.1', c: 'pocket', s: D5, note: { en: '', es: '' } },
-    { n: 'GBC', v: '1.0.1', c: 'pocket', s: D5, note: { en: '', es: '' } },
+    { n: 'Game Boy / Game Boy Color', v: '1.4.2', c: 'file', s: ['db15', 'nes', 'snes', 'psx', 'n64', 'pce'], u: 'https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.2', note: { en: 'Based on budude2’s 1.4.0, as new cores GB_Analogizer and GBC_Analogizer. CRT picture 240p 1x / 1.5x / 5:3, 480i 3x, 480p / VGA 3x. Link port works between Pockets. PC Engine only with a multitap, for SGB games. No cartridge support.', es: 'Basado en la 1.4.0 de budude2, como cores nuevos GB_Analogizer y GBC_Analogizer. Imagen en CRT 240p 1x / 1,5x / 5:3, 480i 3x, 480p / VGA 3x. El puerto link funciona entre Pockets. PC Engine solo con multitap, para juegos SGB. Sin soporte de cartuchos.' } },
     { n: 'Slapfight', v: '1.0.1', c: 'pocket', s: D5, note: { en: '', es: '' } },
     { n: 'Atari System 1', v: '1.0.1', c: 'pocket', s: D4, note: { en: 'No PSX pads.', es: 'Sin mandos PSX.' } },
     { n: 'Gauntlet', v: '1.0.2', c: 'pocket', s: D4, note: { en: 'No PSX pads.', es: 'Sin mandos PSX.' } },
     { n: 'irem_m92', v: '1.0.2', c: 'pocket', s: D4, note: { en: 'YPbPr is marked with an asterisk in the wiki, without explanation.', es: 'YPbPr aparece con asterisco en la wiki, sin explicación.' } },
-    { n: 'Alpha Mission', v: '1.1', c: 'pocket', s: D4, note: { en: 'No Y/C output.', es: 'Sin salida Y/C.' } }
+    { n: 'Alpha Mission', v: '1.3', c: 'file', s: ['ps2kb', ...D5, 'n64'], u: 'https://github.com/RndMnkIII/Analogizer-Pocket-Alpha-Mission/releases/tag/1.3', note: { en: 'Every video output; 90° rotation in 480i (RGBS, Y/C), 480i/480p (YPbPr) and VGA 640x480, with Sharp/Smooth filter. Game speed NTSC 59.94 Hz or native.', es: 'Todas las salidas de vídeo; giro de 90° en 480i (RGBS, Y/C), 480i/480p (YPbPr) y VGA 640x480, con filtro Sharp/Smooth. Velocidad de juego NTSC 59,94 Hz o nativa.' } }
   ];
 
   const configLabel = {
