@@ -7,7 +7,7 @@ on:
     - cron: '17 */6 * * *'
   workflow_dispatch:
   push:
-    branches: [main, web-cores-auto]
+    branches: [main]
     paths: ['docs/data/cores.json', 'tools/site/**', '.github/workflows/cores-update.yml']
 
 permissions:
