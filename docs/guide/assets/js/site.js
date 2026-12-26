@@ -126,7 +126,7 @@
     const k = KIND[n.kind] || ['', ''];
     return h('a', { class: 'card news', href: n.url, rel: 'noopener' },
       h('div', { class: 'meta' }, h('span', { class: 'tag ' + k[1], text: k[0] }), h('span', { class: 'muted mono', text: [fmtDate(n.date), n.src].filter(Boolean).join(' · ') })),
-      h('h3', { text: n.title }), h('p', { text: tr(n.sum, LANG) }));
+      h('h3', { text: typeof n.title === 'string' ? n.title : tr(n.title, LANG) }), h('p', { text: tr(n.sum, LANG) }));
   }
   const byDate = (a, b) => (b.date || '0').localeCompare(a.date || '0');
   const latestEl = document.getElementById('latest');

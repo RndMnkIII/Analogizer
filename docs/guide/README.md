@@ -30,8 +30,7 @@ To test locally: `python3 -m http.server 8000` in this folder, then open http://
 
 ## Keep it up to date
 
-- **Cores:** edit `../data/cores.json` (see `tools/site/README.md`). **Controllers, guns, news, FAQ:** edit `assets/js/kb.js`. The tables, the kit builder and Analogizer Jr.’s answers all read from it. Text fields are `{en, es}`.
-- **Add a news item:** one entry in `news` (`kind`: `press`, `core` or `tool`; `date` as `YYYY-MM-DD`, `YYYY-MM` or empty).
+- **Cores:** edit `../data/cores.json` (see `tools/site/README.md`). **News:** edit `../data/news.json` (see `tools/site/README.md`). **Controllers, guns, FAQ:** edit `assets/js/kb.js`. The tables, the kit builder and Analogizer Jr.’s answers all read from it. Text fields are `{en, es}`.
 - **Anything the wiki does not document** should be written as such (“not documented”), as the existing entries do. Analogizer Jr. repeats exactly what is in `kb.js`.
 
 ## Languages (English / Spanish)

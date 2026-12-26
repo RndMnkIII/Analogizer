@@ -1,6 +1,6 @@
 # Refreshes versions and release dates and regenerates every core list.
 # See tools/site/README.md.
-name: Update cores
+name: Update site data
 
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['docs/data/cores.json', 'tools/site/**', '.github/workflows/cores-update.yml']
+    paths: ['docs/data/cores.json', 'docs/data/news.json', 'tools/site/**', '.github/workflows/cores-update.yml']
 
 permissions:
   contents: write

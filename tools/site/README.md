@@ -28,3 +28,31 @@ GitHub disables scheduled workflows of a public repository after 60 days without
 ## Locally
 
     python3 tools/site/build.py --fetch
+
+## News
+
+Edit `docs/data/news.json` (GitHub web editor is fine) and commit to `main`. Add a block at the top of `"news"`,
+followed by a comma:
+
+```json
+{
+  "date": "2027-01-15",
+  "kind": "core",
+  "title": "My new core 1.0.0",
+  "url": "https://github.com/RndMnkIII/my-core/releases/tag/1.0.0",
+  "src": "RndMnkIII",
+  "sum": { "en": "What is new.", "es": "Qué hay de nuevo." }
+}
+```
+
+| Field | Value |
+|---|---|
+| `date` | `YYYY-MM-DD`, `YYYY-MM` or `""`; the pages sort by it, newest first |
+| `kind` | `core`, `tool` (news page, New cores & tools) or `press` (news page, Articles) |
+| `title` | text, or `{ "en": "...", "es": "..." }` |
+| `url` | link of the card |
+| `src` | optional, shown next to the date |
+| `sum` | summary; without `es` the English text is shown |
+
+The guide home shows the three newest. The page updates a couple of minutes after the commit. If the file has a
+mistake, the Action fails saying which entry, and the site keeps the previous news.
