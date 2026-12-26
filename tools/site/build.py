@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Builds every core list of the site from docs/data/cores.json + docs/data/releases.json.
+
+  python3 tools/site/build.py            regenerate the pages (no network)
+  python3 tools/site/build.py --fetch    first refresh releases.json from GitHub
+  python3 tools/site/build.py --discover print repos with the 'analogizer' topic not listed yet
+
+GITHUB_TOKEN is used when set. Standard library only.
+"""
+import hashlib, html, json, os, pathlib, re, sys, urllib.error, urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+DATA = ROOT / 'docs/data'
+OWNER = 'RndMnkIII'
+TOPIC = 'analogizer'
+
+def api(path):
+    req = urllib.request.Request('https://api.github.com' + path, headers={
+        'Accept': 'application/vnd.github+json', 'User-Agent': 'analogizer-site'})
+    if os.environ.get('GITHUB_TOKEN'):
+        req.add_header('Authorization', 'Bearer ' + os.environ['GITHUB_TOKEN'])
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+def release_info(releases):
+    """Newest and oldest published release. Pre-releases count, drafts do not."""
+    pub = sorted((r for r in releases if not r['draft'] and r.get('published_at')),
+                 key=lambda r: r['published_at'])
+    if not pub:
+        return None
+    new = pub[-1]
+    return {'version': re.sub(r'^[vV](?=\d)', '', new['tag_name']), 'url': new['html_url'],
+            'latest': new['published_at'][:10], 'first': pub[0]['published_at'][:10],
+            'prerelease': bool(new['prerelease'])}
+
+def fetch(cores, old):
+    out, failed = {}, []
+    for c in cores:
+        repo = c['repo']
+        if c.get('track') is False:
+            continue
+        try:
+            releases = []
+            for page in range(1, 11):
+                batch = api(f'/repos/{repo}/releases?per_page=100&page={page}')
+                releases += batch
+                if len(batch) < 100:
+                    break
+            info = release_info(releases)
+            if info:
+                out[repo] = info
+        except (urllib.error.URLError, TimeoutError, ValueError) as e:
+            failed.append(f'{repo}: {e}')
+            if repo in old:              # keep what we knew
+                out[repo] = old[repo]
+    for f in failed:
+        print('::warning::' + f)
+    if cores and len(failed) > len(cores) // 2:
+        sys.exit('Too many repositories failed, nothing written')
+    return out
+
+def discover(cfg):
+    known = {c['repo'].lower() for c in cfg['cores']} | {r.lower() for r in cfg['exclude']}
+    items = api(f'/search/repositories?q=user:{OWNER}+topic:{TOPIC}+fork:true&per_page=100')['items']
+    return [r['full_name'] for r in items if r['full_name'].lower() not in known]
+
+def merge(cfg, rel):
+    excluded = {r.lower() for r in cfg['exclude']}
+    cores = []
+    for c in cfg['cores']:
+        if c['repo'].lower() in excluded:
+            continue
+        r = rel.get(c['repo'], {})
+        base = f"https://github.com/{c['repo']}"
+        cores.append(dict(c, version=c.get('pin_version') or r.get('version') or c.get('version', ''),
+                          url=c.get('url') or r.get('url') or (base if c.get('track') is False else base + '/releases'),
+                          latest=r.get('latest', ''), first=r.get('first', '')))
+    return cores
+
+def replace_block(path, name, body):
+    s = path.read_text(encoding='utf-8')
+    a, b = f'<!-- cores:{name} -->', f'<!-- /cores:{name} -->'
+    if a not in s or b not in s:
+        sys.exit(f'{path}: markers {a} ... {b} not found')
+    s = s[:s.index(a) + len(a)] + body + s[s.index(b):]
+    path.write_text(s, encoding='utf-8')
+
+# ---------- product pages ----------
+SNAC = {'db15': 'DB15', 'nes': 'NES', 'snes': 'SNES', 'pce': 'PC Engine', 'psx': 'PSX', 'n64': 'N64',
+        'ps2kb': 'PS/2', 'genesis': 'Mega Drive'}
+GUN = {'guncon': 'GunCon', 'zapper': 'Zapper', 'phaser': 'Light Phaser'}
+TXT = {
+    'en': {'cats': {'consoles': 'Consoles', 'computers': 'Computers', 'arcade': 'Arcade', 'native': 'Native games'},
+           'head': ['Core', 'SNAC controllers', 'Light gun', 'Notes'], 'sort': 'Sort by', 'pre': 'pre-release',
+           'opts': [('cat', 'Category'), ('az', 'A–Z'), ('latest', 'Latest update'), ('first', 'Newest cores')]},
+    'es': {'cats': {'consoles': 'Consolas', 'computers': 'Ordenadores', 'arcade': 'Arcade', 'native': 'Juegos nativos'},
+           'head': ['Core', 'Mandos SNAC', 'Pistola', 'Notas'], 'sort': 'Ordenar por', 'pre': 'pre-release',
+           'opts': [('cat', 'Categoría'), ('az', 'A–Z'), ('latest', 'Última actualización'), ('first', 'Cores más nuevos')]},
+}
+SORT_JS = """<script>
+(function(){
+var t=document.getElementById('core-table'),s=document.getElementById('core-sort');
+var all=Array.prototype.slice.call(t.querySelectorAll('.r:not(.h)'));
+function name(a,b){return a.dataset.name.localeCompare(b.dataset.name)}
+s.addEventListener('change',function(){
+var k=s.value,list=all.slice();
+if(k!=='cat'){list=list.filter(function(r){return !r.classList.contains('g')});
+list.sort(k==='az'?name:function(a,b){return (b.dataset[k]||'').localeCompare(a.dataset[k]||'')||name(a,b)});}
+all.forEach(function(r){if(r.parentNode)r.parentNode.removeChild(r)});
+list.forEach(function(r){t.appendChild(r)});
+});
+s.value='cat';
+})();
+</script>"""
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+def product(cores, lang):
+    t = TXT[lang]
+    head = t['head']
+    opts = ''.join(f'<option value="{k}">{v}</option>' for k, v in t['opts'])
+    out = [f'\n<p class="lead" style="font-size:14px"><label for="core-sort">{t["sort"]}</label> '
+           f'<select id="core-sort" style="background:#13181D;color:#E9EDF0;border:1px solid #3A444D;border-radius:8px;padding:6px 10px;font:inherit">{opts}</select></p>\n'
+           '<div class="t" id="core-table" style="--cols:1.3fr 2.2fr 1fr 2fr;--minw:860px">'
+           '<div class="r h">' + ''.join(f'<div>{h}</div>' for h in head) + '</div>']
+    for cat, title in t['cats'].items():
+        rows = [c for c in cores if c['category'] == cat]
+        if not rows:
+            continue
+        out.append(f'<div class="r g"><div>{title}</div><div></div><div></div><div></div></div>')
+        for c in rows:
+            p = c.get('page', {}).get(lang, {})
+            name = p.get('name') or c['name']
+            snac = p.get('snac') or ', '.join(SNAC[x] for x in c['snac'] if x in SNAC)
+            gun = p.get('gun') or ', '.join(GUN[x] for x in c['snac'] if x in GUN)
+            # notes may carry markup, so they are inserted as written
+            note = p.get('note', '' if 'page' in c else esc(c['note'].get(lang, '')))
+            rel = ' · '.join(x for x in (c['version'], c['latest']) if x)
+            if rel and c['latest']:
+                rel = 'v' + rel if re.match(r'\d', rel) else rel
+            cells = [f'<b><a href="{esc(c["url"])}" target="_blank" rel="noopener">{esc(name)}</a></b>'
+                     + (f'<br><span class="m" style="font-size:13px">{esc(rel)}</span>' if c['latest'] else ''),
+                     esc(snac), esc(gun) if gun else '<span class="m">—</span>',
+                     f'<span class="m">{note}</span>' if note else '']
+            out.append(f'<div class="r " data-name="{esc(name)}" data-latest="{c["latest"]}" data-first="{c["first"]}">'
+                       + ''.join(f'<div data-l="{h}">{v}</div>' for h, v in zip(head, cells)) + '</div>')
+    out.append('</div>\n' + SORT_JS + '\n')
+    return ''.join(out)
+
+# ---------- wiki ----------
+CFG = {'pocket': ('Pocket Menu', 'pocket-menu'), 'file': ('Analogizer File', 'analogizer-file'), 'jt': ('JT Config File', 'jt-config-file')}
+PAGE = 'https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them'
+
+def wiki(cores):
+    out = ['\n| Core Repository | Latest Release | Config. Type | Supported SNAC controllers | Supported Video output |',
+           '|---|:---:|---|---|---|']
+    for c in cores:
+        w = c.get('wiki', {})
+        label, anchor = CFG[c['config']]
+        link = c['url'] if c['latest'] else w.get('link', c['url'])
+        config = w.get('config') or f'[{label}]({PAGE}#{anchor})'
+        snac = w.get('snac') or ', '.join(SNAC.get(x, GUN.get(x, x)) for x in c['snac'])
+        out.append(f"| {link} | {c['version']} | {config} | {snac} | {w.get('video', '')} |")
+    return '\n'.join(out) + '\n'
+
+# ---------- guide ----------
+def guide(cores):
+    data = [{'n': c['name'], 'v': c['version'], 'c': c['config'], 's': c['snac'], 'u': c['url'],
+             'note': c['note'], 'latest': c['latest'], 'first': c['first']} for c in cores]
+    js = ('/* Generated by tools/site/build.py from docs/data/cores.json. Do not edit. */\n'
+          'window.AZ_CORES = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
+    (ROOT / 'docs/guide/assets/js/cores-data.js').write_text(js, encoding='utf-8')
+    v = hashlib.sha1(js.encode()).hexdigest()[:8]
+    for page in (ROOT / 'docs/guide').glob('*.html'):
+        s = page.read_text(encoding='utf-8')
+        n = re.sub(r'cores-data\.js(\?v=\w+)?', f'cores-data.js?v={v}', s)
+        if n != s:
+            page.write_text(n, encoding='utf-8')
+
+def build(cfg, rel):
+    cores = merge(cfg, rel)
+    count = f'{len(cores) // 5 * 5}+'
+    for lang, f in (('en', 'docs/index.html'), ('es', 'docs/es/index.html')):
+        path = ROOT / f
+        replace_block(path, 'table', product(cores, lang))
+        replace_block(path, 'count', count)
+    replace_block(ROOT / 'wiki/Supported-Cores-and-How-to-Configure-Them.md', 'table', wiki(cores))
+    guide(cores)
+    return len(cores)
+
+def main():
+    cfg = json.loads((DATA / 'cores.json').read_text(encoding='utf-8'))
+    if '--discover' in sys.argv:
+        print('\n'.join(discover(cfg)))
+        return
+    path = DATA / 'releases.json'
+    rel = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+    if '--fetch' in sys.argv:
+        excluded = {r.lower() for r in cfg['exclude']}
+        rel = fetch([c for c in cfg['cores'] if c['repo'].lower() not in excluded], rel)
+        path.write_text(json.dumps(rel, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    print(build(cfg, rel), 'cores')
+
+if __name__ == '__main__':
+    main()

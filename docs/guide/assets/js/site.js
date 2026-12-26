@@ -79,24 +79,29 @@
   if (coresBody) {
     const SHORT = { snes: 'SNES', nes: 'NES', db15: 'DB15', pce: 'PCE', psx: 'PSX', n64: 'N64', genesis: 'GEN', ps2kb: 'PS/2', guncon: 'GunCon', zapper: 'Zapper', phaser: 'Phaser', justifier: 'Justifier' };
     const q = document.getElementById('f-q'), fs = document.getElementById('f-snac'), fc = document.getElementById('f-cfg'), count = document.getElementById('f-count');
+    const so = document.getElementById('f-sort');
+    [['', T('Default order', 'Orden original')], ['az', 'A–Z'], ['latest', T('Latest update', 'Última actualización')], ['first', T('Newest cores', 'Cores más nuevos')]]
+      .forEach(o => so.append(h('option', { value: o[0], text: o[1] })));
+    const az = (a, b) => a.n.localeCompare(b.n);
+    const ORDER = { az: az, latest: (a, b) => b.latest.localeCompare(a.latest) || az(a, b), first: (a, b) => b.first.localeCompare(a.first) || az(a, b) };
     Object.keys(SHORT).forEach(k => fs.append(h('option', { value: k, text: SHORT[k] + ' — ' + tr(AZ.controllers[k].label, LANG) })));
     Object.keys(AZ.configLabel).forEach(k => fc.append(h('option', { value: k, text: tr(AZ.configLabel[k], LANG) })));
     function render() {
       const text = q.value.trim().toLowerCase();
       coresBody.textContent = '';
       let n = 0;
-      AZ.cores.forEach(c => {
+      (so.value ? AZ.cores.slice().sort(ORDER[so.value]) : AZ.cores).forEach(c => {
         if (text && (c.n + ' ' + tr(c.note, LANG)).toLowerCase().indexOf(text) < 0) return;
         if (fs.value && c.s.indexOf(fs.value) < 0) return;
         if (fc.value && c.c !== fc.value) return;
         n++;
-        coresBody.append(h('tr', null, h('td', null, c.u ? h('a', { href: c.u, rel: 'noopener' }, h('b', { text: c.n })) : h('b', { text: c.n })), h('td', { class: 'mono', text: c.v }),
+        coresBody.append(h('tr', null, h('td', null, c.u ? h('a', { href: c.u, rel: 'noopener' }, h('b', { text: c.n })) : h('b', { text: c.n })), h('td', { class: 'mono', text: c.v }), h('td', { class: 'mono', text: c.latest || '—' }),
           h('td', { text: tr(AZ.configLabel[c.c], LANG) }),
           h('td', null, c.s.map(s => h('span', { class: 'tag' + (s === fs.value ? ' amber' : ''), text: SHORT[s] || s }))), h('td', { text: tr(c.note, LANG) })));
       });
       count.textContent = n + ' / ' + AZ.cores.length + ' cores';
     }
-    [q, fs, fc].forEach(el => el.addEventListener('input', render));
+    [q, fs, fc, so].forEach(el => el.addEventListener('input', render));
     render();
   }
 
