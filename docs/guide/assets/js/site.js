@@ -137,10 +137,21 @@
     svg.append(path);
     return svg;
   }
+  // social network of an entry: by the link, or by the source ("r/..." is Reddit)
+  // Icons: assets/img/social (Simple Icons, CC0); the marks belong to their owners.
+  const SOCIAL = { reddit: ['Reddit', ['reddit.com', 'redd.it']], x: ['X', ['x.com', 'twitter.com']], youtube: ['YouTube', ['youtube.com', 'youtu.be']] };
+  function social(n) {
+    let host = '';
+    try { host = new URL(n.url).hostname; } catch (e) { /* no link */ }
+    const src = (n.src || '').trim().toLowerCase();
+    const id = Object.keys(SOCIAL).find(k => SOCIAL[k][1].some(d => host === d || host.endsWith('.' + d)))
+      || (src.startsWith('r/') ? 'reddit' : Object.keys(SOCIAL).find(k => src === k));
+    return id ? h('span', { class: 'social ' + id, role: 'img', 'aria-label': SOCIAL[id][0], title: SOCIAL[id][0] }) : null;
+  }
   function newsCard(n) {
     const k = KIND[n.kind] || ['', ''];
     return h('a', { class: 'card news', href: n.url, rel: 'noopener' },
-      h('div', { class: 'meta' }, h('span', { class: 'tag kind ' + k[1] }, icon(n.kind), k[0]), h('span', { class: 'muted mono', text: [fmtDate(n.date), n.src].filter(Boolean).join(' · ') })),
+      h('div', { class: 'meta' }, h('span', { class: 'tag kind ' + k[1] }, icon(n.kind), k[0]), social(n), h('span', { class: 'muted mono', text: [fmtDate(n.date), n.src].filter(Boolean).join(' · ') })),
       h('h3', { text: typeof n.title === 'string' ? n.title : tr(n.title, LANG) }), h('p', { text: tr(n.sum, LANG) }));
   }
   const byDate = (a, b) => (b.date || '0').localeCompare(a.date || '0');
