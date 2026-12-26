@@ -52,6 +52,7 @@ followed by a comma:
 | `title` | text, or `{ "en": "...", "es": "..." }` |
 | `url` | link of the card |
 | `src` | optional, shown next to the date |
+| social icon | automatic: Reddit, X or YouTube, from the `url`; a `src` starting with `r/` also means Reddit |
 | `sum` | summary; without `es` the English text is shown |
 
 The guide home shows the three newest. The page updates a couple of minutes after the commit. If the file has a

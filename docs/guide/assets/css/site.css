@@ -355,3 +355,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
 html[lang="es"] .only-es { display: block; }
 .tag.kind{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .tag.kind svg{flex:none}
+.social{display:inline-block;width:18px;height:18px;flex:none;vertical-align:middle;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.social.reddit{--i:url(../img/social/reddit.svg);color:#ff4500}
+.social.x{--i:url(../img/social/x.svg);color:#fff}
+.social.youtube{--i:url(../img/social/youtube.svg);color:#ff0000}
