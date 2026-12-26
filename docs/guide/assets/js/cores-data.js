@@ -660,7 +660,7 @@ window.AZ_CORES = [
  },
  {
   "n": "ScummVM",
-  "v": "scummvm-v1.0.12",
+  "v": "1.0.12",
   "c": "pocket",
   "s": [
    "psx"

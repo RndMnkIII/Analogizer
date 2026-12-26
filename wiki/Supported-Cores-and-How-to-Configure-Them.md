@@ -36,7 +36,7 @@
 | https://github.com/thinkelastic/PocketDoom/releases/tag/v1.2.3 | 1.2.3 | [Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | SNES,PSX | RGBS,RGsB,YPbPr,Y/C,RGBHV |
 | https://github.com/thinkelastic/PocketQuake/releases/tag/v2.0.0 | 2.0.0 | [Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | SNES,PSX | RGBS,RGsB,YPbPr,Y/C,RGBHV |
 | https://github.com/obsidian-dot-dev/PocketTyrian/releases/tag/v0.9.3 | 0.9.3 | [Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | SNES,PSX | RGBS,RGsB,YPbPr,Y/C,RGBHV |
-| https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.0.12 | scummvm-v1.0.12 | [Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | PSX | RGBHV |
+| https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.0.12 | 1.0.12 | [Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | PSX | RGBHV |
 <!-- /cores:table -->
 
 * SMS,Light Phaser and Genesis native game controllers support via Pocket menu SEGA SNAC options.
