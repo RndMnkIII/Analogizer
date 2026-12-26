@@ -1,0 +1,246 @@
+{
+  "news": [
+    {
+      "date": "2026-12-26",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Toaplan 68k Multicore 1.0.0 (Analogizer build)",
+      "url": "https://github.com/RndMnkIII/Analogizer_BAZSET_Toaplan68K/releases/tag/1.0.0",
+      "sum": {
+        "en": "Analogizer support for BAZSET’s Toaplan 68000 multicore (arcade core by RodimusFVC), as a separate core (Toaplan68K_Analogizer) that installs next to the original and reads the same ROMs. RGBS, RGsB, YPbPr, Y/C and SVGA scandoubler at the native refresh, 90° rotation in 480i, 480p and SVGA, and DB15, NES, SNES, PSX and N64 pads for two players; the N64 stick and the PSX left stick also work as the d-pad. First core built with the new modular Analogizer framework.",
+        "es": "Soporte Analogizer para el multicore Toaplan 68000 de BAZSET (core arcade de RodimusFVC), como core independiente (Toaplan68K_Analogizer) que se instala junto al original y lee las mismas ROMs. RGBS, RGsB, YPbPr, Y/C y scandoubler SVGA a la frecuencia nativa, giro de 90° en 480i, 480p y SVGA, y mandos DB15, NES, SNES, PSX y N64 para dos jugadores; el stick de N64 y el izquierdo de PSX también funcionan como cruceta. Primer core hecho con el nuevo framework modular de Analogizer."
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Game Boy / Game Boy Color 1.4.2 (Analogizer builds)",
+      "url": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.2",
+      "sum": {
+        "en": "budude2’s GB and GBC cores 1.4.0 with Analogizer support, as new cores (GB_Analogizer and GBC_Analogizer) that share the BIOS and ROM folders with the originals. The picture is sized for the CRT: 240p 1x, 1.5x and 5:3, 480i 3x and 480p / VGA 3x, with the palettes of the Pocket screen. DB15, NES, SNES, PSX and N64 pads, and the link port works between two Pockets. 1.4.2 stops the picture shaking after a scene or size change (tested in simulation only). No cartridge support in these builds.",
+        "es": "Los cores GB y GBC 1.4.0 de budude2 con soporte Analogizer, como cores nuevos (GB_Analogizer y GBC_Analogizer) que comparten las carpetas de BIOS y ROMs con los originales. La imagen se ajusta al CRT: 240p 1x, 1,5x y 5:3, 480i 3x y 480p / VGA 3x, con las paletas de la pantalla de la Pocket. Mandos DB15, NES, SNES, PSX y N64, y el puerto link funciona entre dos Pockets. La 1.4.2 evita que la imagen tiemble tras un cambio de escena o de tamaño (probado solo en simulación). Sin soporte de cartuchos en estas versiones."
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Ikari Warriors / Victory Road 1.2.1 for Analogue Pocket",
+      "url": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/tag/1.2.1",
+      "sum": {
+        "en": "New core, a port of RndMnkIII’s own MiSTer core. Native Analogizer support configured with Analogizer Toolbox; the vertical game can be rotated 90° for a horizontal screen (RGBS, RGsB and Y/C 480i, YPbPr 480i or 480p, SVGA 640x480) with a Sharp or Smooth filter; ADPCM voices and effects (Y8950) in Victory Road and Dogou Souken; DB15, NES, SNES, PSX, N64 and PS/2 keyboard. 1.0 was tested on hardware; 1.2.0 adds rotation in Y/C and RGsB, and 1.2.1 fixes the two-player buttons and takes the player assignment from analogizer.bin only (not tested on hardware yet).",
+        "es": "Core nuevo, port del core MiSTer del propio RndMnkIII. Soporte Analogizer nativo configurado con Analogizer Toolbox; el juego vertical se puede girar 90° para una pantalla horizontal (RGBS, RGsB e Y/C 480i, YPbPr 480i o 480p, SVGA 640x480) con filtro Sharp o Smooth; voces y efectos ADPCM (Y8950) en Victory Road y Dogou Souken; DB15, NES, SNES, PSX, N64 y teclado PS/2. La 1.0 se probó en hardware; la 1.2.0 añade el giro en Y/C y RGsB, y la 1.2.1 arregla los botones con dos jugadores y toma la asignación de jugadores solo de analogizer.bin (aún sin probar en hardware)."
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Alpha Mission / ASO 1.4",
+      "url": "https://github.com/RndMnkIII/Analogizer-Pocket-Alpha-Mission/releases/tag/1.4",
+      "sum": {
+        "en": "Two players: the second pad now plays the turn of player 2 (the board takes turns with one set of controls, so both pads work on both turns). The SNAC pads menu option is gone: players are assigned only in analogizer.bin, with Analogizer Toolbox. Not tested on hardware yet.",
+        "es": "Dos jugadores: el segundo mando juega ahora el turno del jugador 2 (la placa alterna los turnos con un solo juego de controles, así que los dos mandos funcionan en ambos turnos). Desaparece la opción SNAC pads del menú: los jugadores se asignan solo en analogizer.bin, con Analogizer Toolbox. Aún sin probar en hardware."
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "core",
+      "src": "GuardianSoul",
+      "title": "PlayStation core 0.6.5 — set up with Analogizer Toolbox, real memory cards",
+      "url": "https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.5",
+      "sum": {
+        "en": "The Analogizer video and SNAC controllers are now set up with Analogizer Toolbox, shared with the other cores. New Analogizer Options in the core menu: the real memory card or PocketStation in the adapter’s card slot (also without SNAC pads), and YPbPr 480p for 31 kHz displays. SNAC: digital pads, DualShock with rumble, NeGcon, mouse and the Multitap (four pads and card slots per port, up to eight players), plus the GunCon with the sync cable.",
+        "es": "El vídeo Analogizer y los mandos SNAC se configuran ahora con Analogizer Toolbox, compartido con los demás cores. Nuevas Analogizer Options en el menú del core: la memory card real o PocketStation en la ranura del adaptador (también sin mandos SNAC), e YPbPr 480p para pantallas de 31 kHz. SNAC: mandos digitales, DualShock con vibración, NeGcon, ratón y Multitap (cuatro mandos y ranuras por puerto, hasta ocho jugadores), además de la GunCon con el cable de sincronismo."
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Alpha Mission / ASO 1.3",
+      "url": "https://github.com/RndMnkIII/Analogizer-Pocket-Alpha-Mission/releases/tag/1.3",
+      "sum": {
+        "en": "1.2 moves the core to analogizer.bin with more SNAC controllers (PSX, N64 and PS/2 keyboard, besides DB15, NES, SNES and PC Engine), 90° rotation of the analog output (RGBS 480i, YPbPr 480i or 480p, VGA 640x480) and a Game speed option (NTSC 59.94 Hz by default). 1.3 adds rotation in Y/C, a Sharp/Smooth filter for the rotated picture and standard Y/C colour burst.",
+        "es": "La 1.2 pasa el core a analogizer.bin con más mandos SNAC (PSX, N64 y teclado PS/2, además de DB15, NES, SNES y PC Engine), giro de 90° de la salida analógica (RGBS 480i, YPbPr 480i o 480p, VGA 640x480) y opción de velocidad de juego (NTSC 59,94 Hz por defecto). La 1.3 añade el giro en Y/C, un filtro Sharp/Smooth para la imagen girada y burst de color Y/C estándar."
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "tool",
+      "src": "RndMnkIII",
+      "title": "Modular Analogizer framework for core developers",
+      "url": "https://github.com/RndMnkIII/Analogizer/tree/main/framework",
+      "sum": {
+        "en": "The code part of the Analogizer repository is replaced by a modular framework: SNAC controllers and video outputs (with rotation) are chosen in a TOML file, and a script generates the hooks and SystemVerilog for the core. Documented with examples, in English and Spanish. The player assignment comes from analogizer.bin, as Analogizer Toolbox writes it.",
+        "es": "La parte de código del repositorio de Analogizer se sustituye por un framework modular: los mandos SNAC y las salidas de vídeo (con giro) se eligen en un archivo TOML, y un script genera los hooks y el SystemVerilog del core. Documentado con ejemplos, en inglés y en español. La asignación de jugadores viene de analogizer.bin, tal como la escribe Analogizer Toolbox."
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Amiga 0.4.0 pre-releases — PS/2 keyboard and mouse, OSD on the CRT",
+      "url": "https://github.com/RndMnkIII/Analogizer-Amiga/releases",
+      "sum": {
+        "en": "A new Analogizer port of the latest upstream Amiga core (0.2.4). PS/2 keyboard and mouse on the SNAC port, with a NES, SNES or DB15 pad on the pass-through; Caps Lock and keyboard LEDs; the OSD (menu and virtual keyboard) also on the CRT; RGBS, RGsB, YPbPr and an SVGA output that passes native 31 kHz Amiga modes through. Pre-releases 0.4.0-pre1 to pre6, not tested on hardware yet except the mouse and pad.",
+        "es": "Nuevo port Analogizer del core Amiga más reciente (0.2.4). Teclado y ratón PS/2 por el puerto SNAC, con un mando NES, SNES o DB15 en el pass-through; Bloq Mayús y LEDs del teclado; el OSD (menú y teclado virtual) también en el CRT; RGBS, RGsB, YPbPr y una salida SVGA que deja pasar tal cual los modos Amiga de 31 kHz. Pre-releases 0.4.0-pre1 a pre6, aún sin probar en hardware salvo el ratón y el mando."
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Mortal Kombat II (Analogizer build) — pre-release",
+      "url": "https://github.com/RndMnkIII/openfpga-mortalkombat2/releases/tag/v0.1.0-analogizer.3",
+      "sum": {
+        "en": "Unofficial Analogizer build of EmDav’s Mortal Kombat II core, as a separate core (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C and SVGA scandoubler at the native 15.8 kHz, a Video Timing option (native 54.7 Hz or CRT 57.1 Hz), and NES, SNES, DB15, PC Engine, PlayStation and N64 pads for two players. Pre-release, not tested on hardware.",
+        "es": "Versión Analogizer no oficial del core Mortal Kombat II de EmDav, como core independiente (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C y scandoubler SVGA a los 15,8 kHz nativos, opción Video Timing (nativo 54,7 Hz o CRT 57,1 Hz) y mandos NES, SNES, DB15, PC Engine, PlayStation y N64 para dos jugadores. Pre-release, sin probar en hardware."
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Xain’d Sleena 0.2.1 — 480i/480p for YPbPr TVs",
+      "url": "https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena/releases/latest",
+      "sum": {
+        "en": "New option that outputs standard NTSC 480i or 480p (59.94 Hz) over RGBS, RGsB or YPbPr, so component TVs and HDTVs lock to the picture much more often. Not tested on real hardware yet.",
+        "es": "Nueva opción que saca 480i o 480p NTSC estándar (59,94 Hz) por RGBS, RGsB o YPbPr, para que los televisores de componentes y las HDTV enganchen la imagen con mucha más frecuencia. Aún sin probar en hardware real."
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "World Rally 2 1.0.0 (Analogizer build)",
+      "url": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.0-analogizer.1",
+      "sum": {
+        "en": "Analogizer support for World Rally 2, as a separate core that installs next to the original. Every video output, and DB15, NES, SNES, PC Engine, PlayStation and N64 pads for one or two players. Tested on hardware by the author.",
+        "es": "Soporte Analogizer para World Rally 2, como core independiente que se instala junto al original. Todas las salidas de vídeo y mandos DB15, NES, SNES, PC Engine, PlayStation y N64 para uno o dos jugadores. Probado en hardware por el autor."
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "World Rally 1.0.1 (Analogizer build)",
+      "url": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.1-analogizer.1",
+      "sum": {
+        "en": "Analogizer support for World Rally, with the same video outputs and SNAC pads as World Rally 2; the gear button works with a SNAC pad. Separate core, installs next to the original. Tested on hardware by the author.",
+        "es": "Soporte Analogizer para World Rally, con las mismas salidas de vídeo y mandos SNAC que World Rally 2; el botón de marcha funciona con un mando SNAC. Core independiente, se instala junto al original. Probado en hardware por el autor."
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "SpaceFish (Taito F3) 1.2.1 — Analogizer build",
+      "url": "https://github.com/RndMnkIII/SpaceFish/releases/tag/v1.2.1-analogizer.3",
+      "sum": {
+        "en": "Analogizer support for the Taito F3 core: RGBS and RGsB video, and DB15, NES, SNES and PlayStation pads for one or two players. Separate core (SpaceFish_Analogizer). The core’s debug overlay was removed to make it fit. Tested on hardware by the author.",
+        "es": "Soporte Analogizer para el core Taito F3: vídeo RGBS y RGsB, y mandos DB15, NES, SNES y PlayStation para uno o dos jugadores. Core independiente (SpaceFish_Analogizer). Se quitó el overlay de depuración del core para que cupiera. Probado en hardware por el autor."
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "tool",
+      "src": "RndMnkIII",
+      "title": "Analogizer Toolbox 1.0.6",
+      "url": "https://github.com/RndMnkIII/AnalogizerToolbox/releases/tag/v1.0.6",
+      "sum": {
+        "en": "Since 1.0.0: Analogizer Jr., the help assistant (hold SELECT on any option), a sprite test for the CRT that works in RGBS, RGsB, YPbPr, Y/C and scandoubler, and a warning window when a video mode moves the SOG switch.",
+        "es": "Desde la 1.0.0: Analogizer Jr., el asistente de ayuda (mantén SELECT sobre cualquier opción), una prueba de sprites para el CRT que funciona en RGBS, RGsB, YPbPr, Y/C y scandoubler, y una ventana de aviso cuando un modo de vídeo cambia el interruptor SOG."
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Sega X Board 0.1.2 (Analogizer build)",
+      "url": "https://github.com/RndMnkIII/openFPGA-SegaXBoard/releases/tag/v0.1.2-analogizer.1",
+      "sum": {
+        "en": "Analogizer support for the EmDav Sega X Board collection (After Burner, Line of Fire, Thunder Blade and more): every video output, DB15, NES, SNES, PC Engine, PlayStation and N64 pads with analog sticks, and one or two GunCon guns in Line of Fire.",
+        "es": "Soporte Analogizer para la colección Sega X Board de EmDav (After Burner, Line of Fire, Thunder Blade y más): todas las salidas de vídeo, mandos DB15, NES, SNES, PC Engine, PlayStation y N64 con sticks analógicos, y una o dos pistolas GunCon en Line of Fire."
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "press",
+      "src": "RetroRGB · Bob",
+      "title": "Analogue Dock + DAC Lag Analysis",
+      "url": "https://retrorgb.com/analogue-dock-dac-lag-analysis.html",
+      "sum": {
+        "en": "Bob goes through latency tests of the Pocket’s video outputs and points to Analogizer as the zero-lag analog option. He also stresses that it works with light guns and mentions the new Toolbox.",
+        "es": "Bob repasa unas pruebas de latencia de las salidas de vídeo de la Pocket y señala al Analogizer como la opción analógica sin retraso. Destaca también que funciona con pistolas de luz y menciona el nuevo Toolbox."
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "core",
+      "src": "RndMnkIII",
+      "title": "Analogizer Toolbox 1.0.0",
+      "url": "https://github.com/RndMnkIII/AnalogizerToolbox",
+      "sum": {
+        "en": "Configure Analogizer from the Pocket itself — no computer — and test controllers, video output and the G-Con45 light gun. Listed in the openFPGA Library as 1.0.0, 13 Dec 2026.",
+        "es": "Configura el Analogizer desde la propia Pocket, sin ordenador, y prueba mandos, salida de vídeo y la pistola G-Con45. Figura en la openFPGA Library como 1.0.0, 13 dic 2026."
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "core",
+      "src": "GuardianSoul",
+      "title": "PlayStation core 0.6.2 — Analogizer output, real pads, GunCon",
+      "url": "https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.2",
+      "sum": {
+        "en": "First PlayStation release with Analogizer support: CRT video out and native PSX controllers over SNAC, with the G-Con45 on a sync cable.",
+        "es": "Primera versión del core PlayStation con soporte Analogizer: salida de vídeo para CRT y mandos PSX nativos por SNAC, con la G-Con45 mediante cable de sincronismo."
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "tool",
+      "src": "RndMnkIII",
+      "title": "GCON45 TEST 1.2",
+      "url": "https://github.com/RndMnkIII/Gcon45test",
+      "sum": {
+        "en": "A PlayStation disc that diagnoses the Namco G-Con45 on a real console, an FPGA core or an emulator. Version 1.0 was tried on the PlayStation core with Analogizer, on a CRT.",
+        "es": "Un disco de PlayStation que diagnostica la G-Con45 de Namco en consola real, core FPGA o emulador. La versión 1.0 se probó con el core PlayStation y Analogizer, en un CRT."
+      }
+    },
+    {
+      "date": "2026-12",
+      "kind": "press",
+      "src": "Cart & Pixel",
+      "title": "Analogue Pocket PlayStation Core 0.6.2 Adds Analogizer CRT Output and Real Controllers",
+      "url": "https://cartandpixel.com/news/analogue-pocket-playstation-core-0-6-2-analogizer/",
+      "sum": {
+        "en": "News write-up of the 0.6.2 release: DualShocks with rumble, memory cards, NeGcon, GunCon and Multitap on real hardware, and why the GunCon needs the sync signal on the link port.",
+        "es": "Crónica de la versión 0.6.2: DualShock con vibración, memory cards, NeGcon, GunCon y Multitap reales, y por qué la GunCon necesita la señal de sincronismo en el puerto link."
+      }
+    },
+    {
+      "date": "2024-06-09",
+      "kind": "press",
+      "src": "RetroRGB · Lu",
+      "title": "Analogue Pocket on a CRT",
+      "url": "https://retrorgb.com/analogue-pocket-on-a-crt.html",
+      "sum": {
+        "en": "A walkthrough of playing the Pocket on CRT TVs with Analogizer as the centrepiece.",
+        "es": "Guía para jugar con la Pocket en televisores CRT con el Analogizer como protagonista."
+      }
+    },
+    {
+      "date": "",
+      "kind": "press",
+      "src": "RetroRGB · Marco",
+      "title": "The Analogizer-FPGA DAC for the Analogue Pocket",
+      "url": "https://retrorgb.com/the-anaglogizer-fpga-dac-for-the-analogue-pocket.html",
+      "sum": {
+        "en": "An early hands-on introduction to Analogizer, from when only a handful of cores supported it.",
+        "es": "Una de las primeras presentaciones del Analogizer, de cuando solo un puñado de cores lo soportaban."
+      }
+    }
+  ]
+}

@@ -353,3 +353,5 @@ footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: w
 .flow img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .only-es, html[lang="es"] .only-en { display: none; }
 html[lang="es"] .only-es { display: block; }
+.tag.kind{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.tag.kind svg{flex:none}

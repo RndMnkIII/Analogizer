@@ -121,20 +121,35 @@
     if (p.length === 2) return MONTHS[+p[1] - 1] + ' ' + p[0];
     return '';
   }
-  const KIND = { press: [T('PRESS', 'PRENSA'), 'blue'], core: ['CORE', 'amber'], tool: [T('TOOL', 'HERRAMIENTA'), ''] };
+  const KIND = { news: [T('NEWS', 'NOTICIA'), 'blue'], press: [T('PRESS', 'PRENSA'), 'blue'], core: ['CORE', 'amber'], tool: [T('TOOL', 'HERRAMIENTA'), ''] };
+  // one line icon per kind (24x24, drawn with the text colour of its tag)
+  const ICON = {
+    news: 'M3 10v4h4l9 5V5l-9 5zM19 9a4 4 0 0 1 0 6M7 14l1.5 6h3L10 14',
+    press: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7 8h7v3H7zM7 14h7M7 16.5h7',
+    core: 'M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4',
+    tool: 'M14.5 6.5a4 4 0 0 1 5-4l-2.500 2.500 2 2 2.500-2.500a4 4 0 0 1-5 5L8 18a2 2 0 0 1-3-3l8.500-8.500z'
+  };
+  function icon(kind) {
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    const a = { viewBox: '0 0 24 24', width: '18', height: '18', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' };
+    for (const k in a) svg.setAttribute(k, a[k]);
+    path.setAttribute('d', ICON[kind] || ICON.news);
+    svg.append(path);
+    return svg;
+  }
   function newsCard(n) {
     const k = KIND[n.kind] || ['', ''];
     return h('a', { class: 'card news', href: n.url, rel: 'noopener' },
-      h('div', { class: 'meta' }, h('span', { class: 'tag ' + k[1], text: k[0] }), h('span', { class: 'muted mono', text: [fmtDate(n.date), n.src].filter(Boolean).join(' · ') })),
-      h('h3', { text: n.title }), h('p', { text: tr(n.sum, LANG) }));
+      h('div', { class: 'meta' }, h('span', { class: 'tag kind ' + k[1] }, icon(n.kind), k[0]), h('span', { class: 'muted mono', text: [fmtDate(n.date), n.src].filter(Boolean).join(' · ') })),
+      h('h3', { text: typeof n.title === 'string' ? n.title : tr(n.title, LANG) }), h('p', { text: tr(n.sum, LANG) }));
   }
   const byDate = (a, b) => (b.date || '0').localeCompare(a.date || '0');
   const latestEl = document.getElementById('latest');
   if (latestEl) AZ.news.slice().sort(byDate).slice(0, 3).forEach(n => latestEl.append(newsCard(n)));
   const pressEl = document.getElementById('press-list');
-  if (pressEl) AZ.news.filter(n => n.kind === 'press').sort(byDate).forEach(n => pressEl.append(newsCard(n)));
+  if (pressEl) AZ.news.filter(n => n.kind === 'press' || n.kind === 'news').sort(byDate).forEach(n => pressEl.append(newsCard(n)));
   const coreNewsEl = document.getElementById('core-news');
-  if (coreNewsEl) AZ.news.filter(n => n.kind !== 'press').sort(byDate).forEach(n => coreNewsEl.append(newsCard(n)));
+  if (coreNewsEl) AZ.news.filter(n => n.kind === 'core' || n.kind === 'tool').sort(byDate).forEach(n => coreNewsEl.append(newsCard(n)));
 
   /* ---------- start page: assistant embed + kit builder ---------- */
   const embedEl = document.getElementById('ana-embed');
