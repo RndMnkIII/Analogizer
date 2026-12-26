@@ -114,7 +114,7 @@ module tb;
         check("VGA 640x480 rotated: VS per frame", e30, 1, 1);
         setv(3, 0, 0);
         check("Y/C NTSC: composite sync", e31, 255, 270);
-        write(32'hF700000C, 2);                              // pad 1 -> player 2
+        cfg(32'h23 | (3 << 10) | (1 << 6));                  // assignment 1: pad 1 -> player 2
         frames(2);
         check("assignment P1->P2: p2 = A", p2[15:0], 16'h0010, 16'h0010);
         check("assignment P1->P2: p1 = Pocket", p1[31:28], 1, 1);

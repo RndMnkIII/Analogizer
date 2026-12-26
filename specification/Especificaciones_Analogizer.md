@@ -95,7 +95,7 @@ Los ajustes se leen de `analogizer.bin` (4 bytes, little endian) en la direcció
 |---|---|
 | 4:0 | Mando SNAC |
 | 5 | Analogizer activado |
-| 9:6 | Asignación de jugadores |
+| 9:6 | Asignación de jugadores (puerto SNAC → jugador): 0 1→J1, 1 1→J2, 2 1,2→J1,J2, 3 1,2→J2,J1, 4 1,2→J3,J4, 5 1-4→J1-J4 |
 | 13:10 | Vídeo: 0 RGBS, 1 RGsB, 2 YPbPr, 3 Y/C NTSC, 4 Y/C PAL, 5-9 SVGA scandoubler |
 | 14 | Apagar la pantalla de la Pocket |
 | 15 | OSD del core en Analogizer (el framework no lo dibuja) |

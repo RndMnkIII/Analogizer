@@ -62,12 +62,16 @@ initializing, keyboard and controller are frozen.
 
 ## Player assignment
 
+Bits 9:6 of `analogizer.bin`, written by Analogizer Toolbox. The core menu does not repeat this setting.
+
 | Assignment | Effect |
 |---|---|
-| 0 | SNAC controller 1 → player 1 |
-| 1 | SNAC controller 1 → player 2 |
-| 2 | SNAC 1-4 → players 1-4 |
-| 3 | SNAC 1 → player 2, SNAC 2 → player 1 |
+| 0 | SNAC 1 → player 1 |
+| 1 | SNAC 1 → player 2 |
+| 2 | SNAC 1,2 → players 1,2 |
+| 3 | SNAC 1,2 → players 2,1 |
+| 4 | SNAC 1,2 → players 3,4 |
+| 5 | SNAC 1-4 → players 1-4 |
 
 Players without SNAC keep the Pocket/Dock controllers. An analog controller selected in digital mode (and
 digital ones always) use the stick as a d-pad when there are no analog axes.

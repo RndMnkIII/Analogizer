@@ -111,7 +111,7 @@ ES = dict(
     infile_l=["Tipo de salida: RGBS, RGsB, YPbPr, Y/C o SVGA", "Tipo de mando SNAC y asignación de jugadores",
               "Apagar la pantalla de la Pocket"],
     inmenu="En el menú de la Pocket (propio de cada core)",
-    inmenu_l=["Formato: 240p, 480i, 480p o SVGA 640x480", "Giro 90° CW / CCW", "Cambiar la asignación o el mando SNAC"],
+    inmenu_l=["Formato: 240p, 480i, 480p o SVGA 640x480", "Giro 90° CW / CCW", "Mando SNAC: solo SMS y multitap PSX"],
     switches="Interruptores del adaptador: SOG en ON solo para RGsB e YPbPr · A/B en B para mandos PlayStation.")
 
 EN = dict(
@@ -135,7 +135,7 @@ EN = dict(
     infile_l=["Output type: RGBS, RGsB, YPbPr, Y/C or SVGA", "SNAC controller type and player assignment",
               "Blank the Pocket screen"],
     inmenu="In the Pocket menu (each core's own)",
-    inmenu_l=["Format: 240p, 480i, 480p or SVGA 640x480", "Rotate 90° CW / CCW", "Override player assignment or SNAC type"],
+    inmenu_l=["Format: 240p, 480i, 480p or SVGA 640x480", "Rotate 90° CW / CCW", "SNAC type: only SMS and PSX multitap"],
     switches="Adapter switches: SOG ON only for RGsB and YPbPr · A/B on B for PlayStation controllers.")
 
 if __name__ == "__main__":

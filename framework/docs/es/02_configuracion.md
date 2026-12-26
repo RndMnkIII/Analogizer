@@ -98,7 +98,6 @@ La Toolbox ofrece también la opción JVS, que el framework no soporta.
 |---|---|---|
 | `F7000004` | Analog format | 0 nativo, 1 480i, 2 480p, 3 SVGA 640x480 (o la resolución HD) |
 | `F7000008` | Analog rotate | 0 no, 1 90° CW, 2 90° CCW |
-| `F700000C` | SNAC players | 0 según fichero, 1-4 = asignaciones 0-3 |
 | `F7000010` | SNAC override | solo si hay SMS o multitap PSX (códigos que el Configurator no conoce) |
 
 El **tipo** de salida (RGBS, YPbPr, Y/C…) sale de `analogizer.bin`; el **formato** (240p, 480i…) del menú:

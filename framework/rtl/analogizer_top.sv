@@ -10,7 +10,7 @@
 //   +00 analogizer.bin
 //   +04 format   (0 native, 1 480i, 2 480p, 3 SVGA/VESA)
 //   +08 rotation (0 off, 1 90 CW, 2 90 CCW)
-//   +0C controller assignment (0 = the file's, 1..4 = modes 0..3)
+//   +0C unused: the controller assignment only comes from analogizer.bin (Toolbox)
 //   +10 SNAC type (0 = the file's; any other value overrides it)
 `default_nettype none
 module analogizer_top #(
@@ -130,13 +130,11 @@ module analogizer_top #(
     wire [31:0] menu_d = bridge_endian_little ? {bridge_wr_data[7:0], bridge_wr_data[15:8],
                                                  bridge_wr_data[23:16], bridge_wr_data[31:24]} : bridge_wr_data;
     reg [1:0] m_fmt = 2'd0, m_rot = 2'd0;
-    reg [2:0] m_assign = 3'd0;
     reg [4:0] m_snac = 5'd0;
     always @(posedge clk_74a)
         if (bridge_wr && cfg_hit) case (bridge_addr[23:0])
             24'h04: m_fmt    <= menu_d[1:0];
             24'h08: m_rot    <= menu_d[1:0];
-            24'h0C: m_assign <= menu_d[2:0];
             24'h10: m_snac   <= menu_d[4:0];
             default: ;
         endcase
@@ -147,7 +145,6 @@ module analogizer_top #(
         case (bridge_addr[23:0])
             24'h04: menu_q <= {30'd0, m_fmt};
             24'h08: menu_q <= {30'd0, m_rot};
-            24'h0C: menu_q <= {29'd0, m_assign};
             24'h10: menu_q <= {27'd0, m_snac};
             default: menu_q <= 32'd0;
         endcase
@@ -156,11 +153,10 @@ module analogizer_top #(
                                                              : menu_q) : cfg_q;
 
     wire [1:0] fmt_s, rot_s;
-    wire [2:0] assign_s;
     wire [4:0] snac_s;
-    analogizer_sync #(.WIDTH(12)) u_ms (.clk(clk), .i({m_fmt, m_rot, m_assign, m_snac}), .o({fmt_s, rot_s, assign_s, snac_s}));
+    analogizer_sync #(.WIDTH(9)) u_ms (.clk(clk), .i({m_fmt, m_rot, m_snac}), .o({fmt_s, rot_s, snac_s}));
     wire [4:0] snac_type = snac_s != 5'd0 ? snac_s : cfg_snac;
-    wire [3:0] assignment = assign_s != 3'd0 ? {1'b0, assign_s} - 4'd1 : cfg_assign;
+    wire [3:0] assignment = cfg_assign;
 
     // ================================================================ reset
     wire rn_s, lk_s;
@@ -330,21 +326,29 @@ module analogizer_top #(
         p1_key <= cont1_key; p2_key <= cont2_key; p3_key <= cont3_key; p4_key <= cont4_key;
         p1_joy <= cont1_joy; p2_joy <= cont2_joy; p3_joy <= cont3_joy; p4_joy <= cont4_joy;
         p5_key <= en_s ? k5s : 16'd0;
+        // assignments as Analogizer Toolbox lists them (SNAC port -> Pocket player)
         if (en_s) case (as_s)
-            4'd1: begin
+            4'd1: begin                                                 // 1 -> P2
                 p2_key <= word(cont2_key, s1); if (st_s) p2_joy <= joy_of(j1s);
             end
-            4'd2: begin
+            4'd2: begin                                                 // 1,2 -> P1,P2
+                p1_key <= word(cont1_key, s1); p2_key <= word(cont2_key, s2);
+                if (st_s) begin p1_joy <= joy_of(j1s); p2_joy <= joy_of(j2s); end
+            end
+            4'd3: begin                                                 // 1,2 -> P2,P1
+                p1_key <= word(cont1_key, s2); p2_key <= word(cont2_key, s1);
+                if (st_s) begin p1_joy <= joy_of(j2s); p2_joy <= joy_of(j1s); end
+            end
+            4'd4: begin                                                 // 1,2 -> P3,P4
+                p3_key <= word(cont3_key, s1); p4_key <= word(cont4_key, s2);
+                if (st_s) begin p3_joy <= joy_of(j1s); p4_joy <= joy_of(j2s); end
+            end
+            4'd5: begin                                                 // 1-4 -> P1-P4
                 p1_key <= word(cont1_key, s1); p2_key <= word(cont2_key, s2);
                 p3_key <= word(cont3_key, s3); p4_key <= word(cont4_key, s4);
                 if (st_s) begin p1_joy <= joy_of(j1s); p2_joy <= joy_of(j2s); p3_joy <= joy_of(j3s); p4_joy <= joy_of(j4s); end
             end
-            4'd3: begin
-                p1_key <= word(cont1_key, s2); p2_key <= word(cont2_key, s1);
-                p3_key <= word(cont3_key, s3); p4_key <= word(cont4_key, s4);
-                if (st_s) begin p1_joy <= joy_of(j2s); p2_joy <= joy_of(j1s); p3_joy <= joy_of(j3s); p4_joy <= joy_of(j4s); end
-            end
-            default: begin
+            default: begin                                              // 0: 1 -> P1
                 p1_key <= word(cont1_key, s1); if (st_s) p1_joy <= joy_of(j1s);
             end
         endcase

@@ -111,6 +111,6 @@
 <text x="628" y="655" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="15" fill="#3ddc97" font-weight="700" text-anchor="start">In the Pocket menu (each core&#x27;s own)</text>
 <text x="628" y="681" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">Format: 240p, 480i, 480p or SVGA 640x480</text>
 <text x="628" y="704" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">Rotate 90° CW / CCW</text>
-<text x="628" y="727" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">Override player assignment or SNAC type</text>
+<text x="628" y="727" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">SNAC type: only SMS and PSX multitap</text>
 <text x="30" y="778" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#ffb300" font-weight="400" text-anchor="start">Adapter switches: SOG ON only for RGsB and YPbPr · A/B on B for PlayStation controllers.</text>
 </svg>

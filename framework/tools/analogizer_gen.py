@@ -420,10 +420,6 @@ def gen_interact(p):
         out.append(lst("Analog format", 200, base + 4, fmts))
     if p["rot"]:
         out.append(lst("Analog rotate", 201, base + 8, [(0, "Off"), (1, "90 CW"), (2, "90 CCW")]))
-    if p["devs"]:
-        out.append(lst("SNAC players", 202, base + 12,
-                       [(0, "analogizer.bin"), (1, "P1 -> P1"), (2, "P1 -> P2"),
-                        (3, "P1-P4 direct"), (4, "P1/P2 swapped")]))
     extra = []
     if "sms" in p["devs"]:
         extra.append((p["codes"][0], "SMS (switch A)"))

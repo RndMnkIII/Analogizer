@@ -111,6 +111,6 @@
 <text x="628" y="655" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="15" fill="#3ddc97" font-weight="700" text-anchor="start">En el menú de la Pocket (propio de cada core)</text>
 <text x="628" y="681" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">Formato: 240p, 480i, 480p o SVGA 640x480</text>
 <text x="628" y="704" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">Giro 90° CW / CCW</text>
-<text x="628" y="727" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">Cambiar la asignación o el mando SNAC</text>
+<text x="628" y="727" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#e8edf4" font-weight="400" text-anchor="start">Mando SNAC: solo SMS y multitap PSX</text>
 <text x="30" y="778" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="13" fill="#ffb300" font-weight="400" text-anchor="start">Interruptores del adaptador: SOG en ON solo para RGsB e YPbPr · A/B en B para mandos PlayStation.</text>
 </svg>

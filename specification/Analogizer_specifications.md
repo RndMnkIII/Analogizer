@@ -90,7 +90,7 @@ Settings are read from `analogizer.bin` (4 bytes, little endian) at bridge addre
 |---|---|
 | 4:0 | SNAC controller |
 | 5 | Analogizer enabled |
-| 9:6 | Player assignment |
+| 9:6 | Player assignment (SNAC port → player): 0 1→P1, 1 1→P2, 2 1,2→P1,P2, 3 1,2→P2,P1, 4 1,2→P3,P4, 5 1-4→P1-P4 |
 | 13:10 | Video: 0 RGBS, 1 RGsB, 2 YPbPr, 3 Y/C NTSC, 4 Y/C PAL, 5-9 SVGA scandoubler |
 | 14 | Blank the Pocket screen |
 | 15 | Core OSD on Analogizer (not drawn by the framework) |

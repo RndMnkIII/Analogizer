@@ -16,8 +16,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--video", choices=VIDEO, default="rgbs")
     ap.add_argument("--snac", choices=SNAC, default="none")
-    ap.add_argument("--assign", type=int, choices=range(4), default=0,
-                    help="0: P1->P1, 1: P1->P2, 2: P1..P4 direct, 3: P1/P2 swapped")
+    ap.add_argument("--assign", type=int, choices=range(6), default=0,
+                    help="SNAC port -> player: 0: 1->P1, 1: 1->P2, 2: 1,2->P1,P2, 3: 1,2->P2,P1, "
+                         "4: 1,2->P3,P4, 5: 1-4->P1-P4 (the values of Analogizer Toolbox)")
     ap.add_argument("--blank-pocket", action="store_true")
     ap.add_argument("-o", "--out", default="analogizer.bin")
     a = ap.parse_args()

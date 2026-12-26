@@ -62,12 +62,16 @@ se inicializa se congelan teclado y mando.
 
 ## Reparto a jugadores
 
+Bits 9:6 de `analogizer.bin`, que escribe Analogizer Toolbox. El menú del core no repite este ajuste.
+
 | Asignación | Efecto |
 |---|---|
-| 0 | mando SNAC 1 → jugador 1 |
-| 1 | mando SNAC 1 → jugador 2 |
-| 2 | SNAC 1-4 → jugadores 1-4 |
-| 3 | SNAC 1 → jugador 2, SNAC 2 → jugador 1 |
+| 0 | SNAC 1 → jugador 1 |
+| 1 | SNAC 1 → jugador 2 |
+| 2 | SNAC 1,2 → jugadores 1,2 |
+| 3 | SNAC 1,2 → jugadores 2,1 |
+| 4 | SNAC 1,2 → jugadores 3,4 |
+| 5 | SNAC 1-4 → jugadores 1-4 |
 
 Los jugadores sin SNAC conservan los mandos de la Pocket/Dock. Un mando analógico seleccionado en modo
 digital (y siempre los digitales) usa su stick como cruceta cuando no hay ejes analógicos.
