@@ -67,6 +67,7 @@ jobs:
           python3 tools/site/build.py --discover > new.txt
           [ -s new.txt ] || exit 0
           while read -r repo; do
+            [ -n "$repo" ] || continue
             title="New core to list: $repo"
             found=$(gh issue list --state all --search "\"$title\" in:title" --json title --jq "map(select(.title == \"$title\")) | length")
             [ "$found" = 0 ] || continue
