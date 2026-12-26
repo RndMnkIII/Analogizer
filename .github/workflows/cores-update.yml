@@ -1,0 +1,74 @@
+# Refreshes versions and release dates and regenerates every core list.
+# See tools/site/README.md.
+name: Update cores
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/data/cores.json', 'tools/site/**', '.github/workflows/cores-update.yml']
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: cores-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch releases and build
+        run: python3 tools/site/build.py --fetch
+
+      - name: Commit if something changed
+        id: commit
+        run: |
+          git add docs wiki
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update core releases"
+          git push
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN do not start other builds, so ask for them here.
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == '1' && github.ref == 'refs/heads/main'
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+
+      - name: Publish the wiki table
+        if: steps.commit.outputs.changed == '1' && github.ref == 'refs/heads/main'
+        run: |
+          page=Supported-Cores-and-How-to-Configure-Them.md
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki-repo
+          cp "wiki/$page" wiki-repo/
+          cd wiki-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update core table"
+          git push
+
+      - name: Report repositories not listed yet
+        if: github.ref == 'refs/heads/main'
+        run: |
+          python3 tools/site/build.py --discover > new.txt
+          [ -s new.txt ] || exit 0
+          while read -r repo; do
+            title="New core to list: $repo"
+            found=$(gh issue list --state all --search "\"$title\" in:title" --json title --jq "map(select(.title == \"$title\")) | length")
+            [ "$found" = 0 ] || continue
+            gh issue create --title "$title" --body "\`$repo\` has the \`analogizer\` topic but is not in docs/data/cores.json. Add an entry there, or add it to \`exclude\`."
+          done < new.txt

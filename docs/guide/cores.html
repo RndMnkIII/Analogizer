@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/css/site.css?v=20261226a">
 <script src="assets/js/i18n.js?v=20261220a"></script>
-<script src="assets/js/i18n-es.js?v=20261226c"></script>
+<script src="assets/js/i18n-es.js?v=20261226e"></script>
 </head>
 <body data-page="cores">
 <header class="topbar" id="site-header"></header>
@@ -27,22 +27,24 @@
     <div class="toolbar">
       <input id="f-q" type="search" placeholder="Search cores…" aria-label="Search cores">
       <select id="f-snac" aria-label="Controller"><option value="">Any controller</option></select>
+      <select id="f-sort" aria-label="Sort"></select>
       <select id="f-cfg" aria-label="Configuration"><option value="">Any configuration</option></select>
       <span class="muted mono" id="f-count" style="align-self:center"></span>
     </div>
     <div class="tablewrap"><table>
-      <thead><tr><th>Core</th><th>Version</th><th>Settings in</th><th>Controllers</th><th>Notes</th></tr></thead>
+      <thead><tr><th>Core</th><th>Version</th><th>Released</th><th>Settings in</th><th>Controllers</th><th>Notes</th></tr></thead>
       <tbody id="cores-body"></tbody>
     </table></div>
-    <div class="note"><b>Snapshot</b> This list mirrors the wiki table “Supported Cores and How to Configure Them” and can lag behind new releases. Core names link to their releases where the wiki gives one. Per-core video exceptions: ScummVM is RGBHV only, Alpha Mission has no Y/C, SpaceFish (Taito F3) is RGBS and RGsB only.</div>
+    <div class="note"><b>Automatic</b> Versions and dates come from the GitHub releases of each core. Per-core video exceptions: ScummVM is RGBHV only, Alpha Mission has no Y/C, SpaceFish (Taito F3) is RGBS and RGsB only.</div>
     <div class="note blue"><b>New</b> This week: Ikari Warriors / Victory Road, Toaplan 68k Multicore, Game Boy / Game Boy Color 1.4.2, Alpha Mission 1.4, PlayStation 0.6.5 (set up with Analogizer Toolbox, real memory cards), the Amiga 0.4.0 pre-releases with PS/2 keyboard and mouse, and Mortal Kombat II (pre-release). See <a href="news.html">News</a>.</div>
   </div>
 </main>
 
 <footer id="site-footer"></footer>
 <script src="assets/js/jr.js?v=20261220a"></script>
-<script src="assets/js/kb.js?v=20261226d"></script>
+<script src="assets/js/cores-data.js?v=14dce0c8"></script>
+<script src="assets/js/kb.js?v=20261226e"></script>
 <script src="assets/js/assistant.js?v=20261220a"></script>
-<script src="assets/js/site.js?v=20261220a"></script>
+<script src="assets/js/site.js?v=20261226e"></script>
 </body>
 </html>

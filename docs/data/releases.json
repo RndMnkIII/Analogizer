@@ -1,0 +1,247 @@
+{
+  "GuardianSoul/openfpga-PlayStation": {
+    "first": "2026-10-15",
+    "latest": "2026-12-25",
+    "prerelease": false,
+    "url": "https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.5",
+    "version": "0.6.5"
+  },
+  "RndMnkIII/Analogizer-Amiga": {
+    "first": "2025-01-31",
+    "latest": "2026-12-22",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.4.0-pre6",
+    "version": "0.4.0-pre6"
+  },
+  "RndMnkIII/Analogizer-Pocket-Alpha-Mission": {
+    "first": "2024-03-12",
+    "latest": "2026-12-26",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer-Pocket-Alpha-Mission/releases/tag/1.4",
+    "version": "1.4"
+  },
+  "RndMnkIII/Analogizer-openFPGA-AtariSystem1": {
+    "first": "2024-07-13",
+    "latest": "2024-11-12",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer-openFPGA-AtariSystem1/releases/tag/1.0.2",
+    "version": "1.0.2"
+  },
+  "RndMnkIII/Analogizer-openfpga-AtariLynx": {
+    "first": "2024-11-29",
+    "latest": "2024-12-01",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer-openfpga-AtariLynx/releases/tag/1.0.1",
+    "version": "1.0.1"
+  },
+  "RndMnkIII/Analogizer_BAZSET_Toaplan68K": {
+    "first": "2026-12-26",
+    "latest": "2026-12-26",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer_BAZSET_Toaplan68K/releases/tag/1.0.0",
+    "version": "1.0.0"
+  },
+  "RndMnkIII/Analogizer_Mazamars312_Neogeo_0.8.1": {
+    "first": "2024-03-13",
+    "latest": "2025-02-04",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer_Mazamars312_Neogeo_0.8.1/releases/tag/1.1.3",
+    "version": "1.1.3"
+  },
+  "RndMnkIII/Analogizer_arcade-slapfight": {
+    "first": "2024-11-12",
+    "latest": "2024-11-27",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer_arcade-slapfight/releases/tag/1.0.1",
+    "version": "1.0.1"
+  },
+  "RndMnkIII/Analogizer_openFPGA-Gauntlet": {
+    "first": "2024-06-12",
+    "latest": "2024-07-19",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer_openFPGA-Gauntlet/releases/tag/1.0.2",
+    "version": "1.0.2"
+  },
+  "RndMnkIII/Analogizer_openFPGA-Genesis": {
+    "first": "2024-06-22",
+    "latest": "2025-08-03",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer_openFPGA-Genesis/releases/tag/1.0.4",
+    "version": "1.0.4"
+  },
+  "RndMnkIII/Analogizer_openFPGA-XaindSleena": {
+    "first": "2025-06-22",
+    "latest": "2026-12-20",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena/releases/tag/v0.2.1",
+    "version": "0.2.1"
+  },
+  "RndMnkIII/Analogizer_openfpga-GBC": {
+    "first": "2024-11-26",
+    "latest": "2026-12-26",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.2",
+    "version": "1.4.2"
+  },
+  "RndMnkIII/Analogizer_openfpga-pcengine": {
+    "first": "2024-05-01",
+    "latest": "2025-01-02",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer_openfpga-pcengine/releases/tag/1.1.1",
+    "version": "1.1.1"
+  },
+  "RndMnkIII/Analogizer_openfpga-tecmo": {
+    "first": "2025-02-13",
+    "latest": "2025-02-13",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Analogizer_openfpga-tecmo/releases/tag/2.1",
+    "version": "2.1"
+  },
+  "RndMnkIII/IkariWarriors_Pocket": {
+    "first": "2026-12-24",
+    "latest": "2026-12-26",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/tag/1.2.1",
+    "version": "1.2.1"
+  },
+  "RndMnkIII/MiraxPocket": {
+    "first": "2026-09-26",
+    "latest": "2026-09-26",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/MiraxPocket/releases/tag/0.3",
+    "version": "0.3"
+  },
+  "RndMnkIII/SpaceFish": {
+    "first": "2026-12-20",
+    "latest": "2026-12-20",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/SpaceFish/releases/tag/v1.2.1-analogizer.3",
+    "version": "1.2.1-analogizer.3"
+  },
+  "RndMnkIII/World-Rally-2-Pocket": {
+    "first": "2026-12-20",
+    "latest": "2026-12-20",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.0-analogizer.1",
+    "version": "1.0.0-analogizer.1"
+  },
+  "RndMnkIII/World-Rally-Pocket": {
+    "first": "2026-12-20",
+    "latest": "2026-12-20",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.1-analogizer.1",
+    "version": "1.0.1-analogizer.1"
+  },
+  "RndMnkIII/arcade-irem_m72_Analogizer": {
+    "first": "2025-05-06",
+    "latest": "2025-05-26",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/arcade-irem_m72_Analogizer/releases/tag/0.2.8",
+    "version": "0.2.8"
+  },
+  "RndMnkIII/arcade-irem_m92_Analogizer": {
+    "first": "2024-05-19",
+    "latest": "2024-06-04",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/arcade-irem_m92_Analogizer/releases/tag/1.0.2",
+    "version": "1.0.2"
+  },
+  "RndMnkIII/computer-msx": {
+    "first": "2026-08-21",
+    "latest": "2026-08-21",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/computer-msx/releases/tag/0.9.1",
+    "version": "0.9.1"
+  },
+  "RndMnkIII/openFPGA-SegaXBoard": {
+    "first": "2026-12-16",
+    "latest": "2026-12-16",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/openFPGA-SegaXBoard/releases/tag/v0.1.2-analogizer.1",
+    "version": "0.1.2-analogizer.1"
+  },
+  "RndMnkIII/openfpga-NES-Analogizer": {
+    "first": "2024-03-30",
+    "latest": "2025-03-22",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/openfpga-NES-Analogizer/releases/tag/1.1.0",
+    "version": "1.1.0"
+  },
+  "RndMnkIII/openfpga-SMS": {
+    "first": "2026-07-16",
+    "latest": "2026-12-26",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/openfpga-SMS/releases/tag/v1.6.3",
+    "version": "1.6.3"
+  },
+  "RndMnkIII/openfpga-SNES-Analogizer": {
+    "first": "2024-04-07",
+    "latest": "2025-01-01",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/openfpga-SNES-Analogizer/releases/tag/1.0.2",
+    "version": "1.0.2"
+  },
+  "RndMnkIII/openfpga-mortalkombat2": {
+    "first": "2026-12-20",
+    "latest": "2026-12-21",
+    "prerelease": true,
+    "url": "https://github.com/RndMnkIII/openFPGA-MortalKombat2/releases/tag/v0.1.0-analogizer.3",
+    "version": "0.1.0-analogizer.3"
+  },
+  "RndMnkIII/openfpga-pcengine-cd_Analogizer": {
+    "first": "2024-05-18",
+    "latest": "2025-01-04",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/openfpga-pcengine-cd_Analogizer/releases/tag/1.0.3",
+    "version": "1.0.3"
+  },
+  "obsidian-dot-dev/PocketTyrian": {
+    "first": "2026-03-15",
+    "latest": "2026-03-28",
+    "prerelease": false,
+    "url": "https://github.com/obsidian-dot-dev/PocketTyrian/releases/tag/v0.9.3",
+    "version": "0.9.3"
+  },
+  "openfpgaOS/ScummVM": {
+    "first": "2026-06-28",
+    "latest": "2026-12-13",
+    "prerelease": false,
+    "url": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.0.12",
+    "version": "1.0.12"
+  },
+  "plasticbugs/analogue-pocket-msx2": {
+    "first": "2026-08-12",
+    "latest": "2026-10-28",
+    "prerelease": false,
+    "url": "https://github.com/plasticbugs/analogue-pocket-msx2/releases/tag/v0.5.5",
+    "version": "0.5.5"
+  },
+  "thinkelastic/PocketDoom": {
+    "first": "2026-03-08",
+    "latest": "2026-04-04",
+    "prerelease": false,
+    "url": "https://github.com/thinkelastic/PocketDoom/releases/tag/v1.2.3",
+    "version": "1.2.3"
+  },
+  "thinkelastic/PocketQuake": {
+    "first": "2026-02-19",
+    "latest": "2026-03-07",
+    "prerelease": false,
+    "url": "https://github.com/thinkelastic/PocketQuake/releases/tag/v2.0.0",
+    "version": "2.0.0"
+  },
+  "tortugaveloz/MIRLO64": {
+    "first": "2026-10-10",
+    "latest": "2026-11-28",
+    "prerelease": false,
+    "url": "https://github.com/tortugaveloz/MIRLO64/releases/tag/v1.0.2",
+    "version": "1.0.2"
+  },
+  "vieira-fpga/openFPGA-RallyX": {
+    "first": "2026-07-25",
+    "latest": "2026-11-22",
+    "prerelease": false,
+    "url": "https://github.com/vieira-openfpga/openFPGA-RallyX/releases/tag/v1.5.7",
+    "version": "1.5.7"
+  }
+}

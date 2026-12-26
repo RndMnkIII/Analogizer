@@ -30,8 +30,7 @@ To test locally: `python3 -m http.server 8000` in this folder, then open http://
 
 ## Keep it up to date
 
-- **Cores, controllers, guns, news, FAQ:** edit `assets/js/kb.js` only. The tables, the kit builder and Analogizer Jr.’s answers all read from it. Text fields are `{en, es}`.
-- **Add a core:** one entry in `cores` (`n` name, `v` version, `c` category, `s` SNAC ids, `u` release link, optional `note`).
+- **Cores:** edit `../data/cores.json` (see `tools/site/README.md`). **Controllers, guns, news, FAQ:** edit `assets/js/kb.js`. The tables, the kit builder and Analogizer Jr.’s answers all read from it. Text fields are `{en, es}`.
 - **Add a news item:** one entry in `news` (`kind`: `press`, `core` or `tool`; `date` as `YYYY-MM-DD`, `YYYY-MM` or empty).
 - **Anything the wiki does not document** should be written as such (“not documented”), as the existing entries do. Analogizer Jr. repeats exactly what is in `kb.js`.
 
@@ -49,7 +48,6 @@ The header has an **EN | ES** switch. The whole page, the tables, the kit builde
 - `assets/img/logo.svg` and `favicon.svg` use the Analogizer symbol with the same outline as the Toolbox core (`tools/logo_shape.py` in AnalogizerToolbox), cut widened a little for small sizes. Colour: `#00aefc`.
 - The font (Space Grotesk, SIL OFL) loads from Google Fonts. To self-host it, download the files into `assets/fonts/` and swap the `<link>` for an `@font-face`.
 - The Mega Drive Justifier entry comes from the author’s notes, not the public wiki. Confirm or remove it.
-- The cores list is a snapshot of the wiki’s “Supported Cores” page; newer cores need adding.
 
 ## About Analogizer Jr.
 

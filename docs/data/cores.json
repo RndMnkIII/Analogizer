@@ -1,0 +1,1309 @@
+{
+  "exclude": [
+    "RndMnkIII/OpenFPGA_BAZSET"
+  ],
+  "cores": [
+    {
+      "name": "PlayStation",
+      "repo": "GuardianSoul/openfpga-PlayStation",
+      "category": "consoles",
+      "config": "file",
+      "snac": [
+        "psx",
+        "guncon"
+      ],
+      "version": "0.6.5",
+      "note": {
+        "en": "Native SNAC support: digital pads, DualShock (rumble), NeGcon, mouse and Multitap (up to 8 players), and the G-Con45 (needs a sync cable). Since 0.6.5 it is set up with Analogizer Toolbox; the core menu adds Analogizer Options: real memory cards or PocketStation in the adapter’s card slot, and YPbPr 480p. Wheels and the Justifier should work but are untested.",
+        "es": "Soporte SNAC nativo: mandos digitales, DualShock (con vibración), NeGcon, ratón y Multitap (hasta 8 jugadores), y la G-Con45 (necesita cable de sincronismo). Desde la 0.6.5 se configura con Analogizer Toolbox; el menú del core añade Analogizer Options: memory cards reales o PocketStation en la ranura del adaptador, e YPbPr 480p. Volantes y la Justifier deberían funcionar, pero no se han probado."
+      },
+      "page": {
+        "en": {
+          "name": "PlayStation",
+          "snac": "Digital pads, DualShock, NeGcon, mouse, Multitap (PSX)",
+          "gun": "GunCon",
+          "note": "Real memory cards and PocketStation in the adapter (0.6.5)."
+        },
+        "es": {
+          "name": "PlayStation",
+          "snac": "Mandos digitales, DualShock, NeGcon, ratón, Multitap (PSX)",
+          "gun": "GunCon",
+          "note": "Memory cards reales y PocketStation en el adaptador (0.6.5)."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.5",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "PSX (native): digital, DualShock (rumble), NeGcon, mouse, Multitap (up to 8 players); real memory cards / PocketStation; G-Con45 needs [sync cable](https://analogizer-fpga.com/products/analogizer-psx-snac-sync-cable)",
+        "video": "RGBS,RGsB,YPbPr (480p option),Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "MIRLO64",
+      "repo": "tortugaveloz/MIRLO64",
+      "category": "consoles",
+      "config": "pocket",
+      "snac": [
+        "n64"
+      ],
+      "version": "1.0.1",
+      "note": {
+        "en": "Native SNAC support for N64 pads, with cable harness.",
+        "es": "Soporte SNAC nativo para mandos N64, con arnés de cable."
+      },
+      "page": {
+        "en": {
+          "name": "Nintendo 64",
+          "snac": "N64 controllers, up to 4 players",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Nintendo 64",
+          "snac": "Mandos N64, hasta 4 jugadores",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/tortugaveloz/MIRLO64/releases",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "N64 (native) needs a [N64 cable harness](https://analogizer-fpga.com/en/products/n64-snac-cable-harness-for-analogizer)",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "NES",
+      "repo": "RndMnkIII/openfpga-NES-Analogizer",
+      "category": "consoles",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "zapper"
+      ],
+      "version": "1.1.0",
+      "note": {
+        "en": "Zapper with native SNAC support.",
+        "es": "Zapper con soporte SNAC nativo."
+      },
+      "page": {
+        "en": {
+          "name": "NES",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "Zapper",
+          "note": ""
+        },
+        "es": {
+          "name": "NES",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "Zapper",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/openfpga-NES-Analogizer",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES/Zapper,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "SNES",
+      "repo": "RndMnkIII/openfpga-SNES-Analogizer",
+      "category": "consoles",
+      "config": "pocket",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "1.0.2",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "SNES",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "SNES",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/openfpga-SNES-Analogizer",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "SMS",
+      "repo": "RndMnkIII/openfpga-SMS",
+      "category": "consoles",
+      "config": "file",
+      "snac": [
+        "genesis",
+        "phaser",
+        "justifier"
+      ],
+      "version": "1.5.0",
+      "note": {
+        "en": "Native SNAC support for SMS pads and the Light Phaser; also includes Genesis. Set up in the SEGA SNAC menu. Mega Drive light gun per the author (not yet in the wiki).",
+        "es": "Soporte SNAC nativo para mandos SMS y la Light Phaser; incluye también Genesis. Se ajusta en el menú SEGA SNAC. Pistola de Mega Drive según el autor (aún no está en la wiki)."
+      },
+      "page": {
+        "en": {
+          "name": "Master System",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, Master System, Mega Drive",
+          "gun": "Light Phaser",
+          "note": ""
+        },
+        "es": {
+          "name": "Master System",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, Master System, Mega Drive",
+          "gun": "Light Phaser",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/openfpga-SMS/releases/tag/1.5.0",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)*",
+        "snac": "DB15,NES,SNES,PCEngine,PSX,SEGA SMS, Light Phaser & Genesis",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "Genesis",
+      "repo": "RndMnkIII/Analogizer_openFPGA-Genesis",
+      "category": "consoles",
+      "config": "pocket",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "1.0.3",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "Mega Drive / Genesis",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": "Genesis 3 and 6-button pads with the Genesis harness."
+        },
+        "es": {
+          "name": "Mega Drive / Genesis",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": "Mandos Genesis de 3 y 6 botones con el arnés Genesis."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer_openFPGA-Genesis",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "PC Engine",
+      "repo": "RndMnkIII/Analogizer_openfpga-pcengine",
+      "category": "consoles",
+      "config": "pocket",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "1.1.1",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "PC Engine / TurboGrafx-16",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "PC Engine / TurboGrafx-16",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer_openfpga-pcengine",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "PC Engine CD",
+      "repo": "RndMnkIII/openfpga-pcengine-cd_Analogizer",
+      "category": "consoles",
+      "config": "pocket",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "1.0.3",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "PC Engine CD",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "PC Engine CD",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/openfpga-pcengine-cd_Analogizer",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "Neo Geo",
+      "repo": "RndMnkIII/Analogizer_Mazamars312_Neogeo_0.8.1",
+      "category": "consoles",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "1.1.3",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "Neo Geo",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Neo Geo",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer_Mazamars312_Neogeo_0.8.1",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "Atari Lynx",
+      "repo": "RndMnkIII/Analogizer-openfpga-AtariLynx",
+      "category": "consoles",
+      "config": "pocket",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "1.0.1",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "Atari Lynx",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Atari Lynx",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer-openfpga-AtariLynx",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "Game Boy / Game Boy Color",
+      "repo": "RndMnkIII/Analogizer_openfpga-GBC",
+      "category": "consoles",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "psx",
+        "n64",
+        "pce"
+      ],
+      "version": "1.4.2",
+      "note": {
+        "en": "Based on budude2’s 1.4.0, as new cores GB_Analogizer and GBC_Analogizer. CRT picture 240p 1x / 1.5x / 5:3, 480i 3x, 480p / VGA 3x. Link port works between Pockets. PC Engine only with a multitap, for SGB games. No cartridge support.",
+        "es": "Basado en la 1.4.0 de budude2, como cores nuevos GB_Analogizer y GBC_Analogizer. Imagen en CRT 240p 1x / 1,5x / 5:3, 480i 3x, 480p / VGA 3x. El puerto link funciona entre Pockets. PC Engine solo con multitap, para juegos SGB. Sin soporte de cartuchos."
+      },
+      "page": {
+        "en": {
+          "name": "Game Boy / Game Boy Color",
+          "snac": "DB15, NES, SNES, PSX, N64",
+          "gun": "",
+          "note": "New GB and GBC cores (1.4.2): picture sized for the CRT, link port between Pockets."
+        },
+        "es": {
+          "name": "Game Boy / Game Boy Color",
+          "snac": "DB15, NES, SNES, PSX, N64",
+          "gun": "",
+          "note": "Cores GB y GBC nuevos (1.4.2): imagen ajustada al CRT, puerto link entre Pockets."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.2",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "DB15,NES,SNES,PSX,N64,PCEngine (multitap, SGB)",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV (240p 1x/1.5x/5:3, 480i 3x, 480p/VGA 3x)"
+      }
+    },
+    {
+      "name": "Amiga",
+      "repo": "RndMnkIII/Analogizer-Amiga",
+      "category": "computers",
+      "config": "file",
+      "snac": [
+        "ps2kb",
+        "db15",
+        "nes",
+        "snes",
+        "pce"
+      ],
+      "version": "0.4.0-pre6",
+      "note": {
+        "en": "Pre-release from the latest upstream core. PS/2 keyboard and mouse with a NES, SNES or DB15 pad on the pass-through. RGBS, RGsB, YPbPr and SVGA (native 31 kHz modes passed through); no Y/C. OSD also on the CRT.",
+        "es": "Pre-release a partir del core upstream más reciente. Teclado y ratón PS/2 con un mando NES, SNES o DB15 en el pass-through. RGBS, RGsB, YPbPr y SVGA (los modos nativos de 31 kHz pasan tal cual); sin Y/C. OSD también en el CRT."
+      },
+      "page": {
+        "en": {
+          "name": "Amiga",
+          "snac": "PS/2 keyboard and mouse, DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": "Pre-release 0.4.0: OSD on the CRT, SVGA with native 31 kHz modes."
+        },
+        "es": {
+          "name": "Amiga",
+          "snac": "Teclado y ratón PS/2, DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": "Pre-release 0.4.0: OSD en el CRT, SVGA con los modos nativos de 31 kHz."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer-Amiga/releases",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "PS/2 Keyb. & Mouse,DB15,NES,SNES,PCEngine",
+        "video": "RGBS,RGsB,YPbPr,RGBHV (SVGA, native 31 kHz modes passed through)"
+      }
+    },
+    {
+      "name": "computer-msx",
+      "repo": "RndMnkIII/computer-msx",
+      "category": "computers",
+      "config": "file",
+      "snac": [
+        "ps2kb",
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "0.9.1",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "MSX",
+          "snac": "PS/2 keyboard, DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "MSX",
+          "snac": "Teclado PS/2, DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/computer-msx/releases/tag/0.9.1",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "MSX2",
+      "repo": "plasticbugs/analogue-pocket-msx2",
+      "category": "computers",
+      "config": "file",
+      "snac": [
+        "ps2kb",
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "0.5.5",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "MSX2",
+          "snac": "PS/2 keyboard, DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "MSX2",
+          "snac": "Teclado PS/2, DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/plasticbugs/analogue-pocket-msx2/releases/tag/v0.5.5",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "JT cores (jtcores)",
+      "repo": "jotego/jtcores",
+      "category": "arcade",
+      "config": "jt",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce"
+      ],
+      "version": "check online",
+      "note": {
+        "en": "Configured with crtcfg.bin.",
+        "es": "Se configuran con crtcfg.bin."
+      },
+      "page": {
+        "en": {
+          "name": "JT cores (Jotego)",
+          "snac": "DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": "Configured with Pupdate."
+        },
+        "es": {
+          "name": "Cores JT (Jotego)",
+          "snac": "DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": "Se configura con Pupdate."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/jotego/jtcores",
+        "config": "[JT Config File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#jt-config-file)",
+        "snac": "DB15,NES,SNES,PCEngine",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      },
+      "track": false
+    },
+    {
+      "name": "RallyX",
+      "repo": "vieira-fpga/openFPGA-RallyX",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "1.5.4",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "Rally-X",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Rally-X",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/vieira-fpga/openFPGA-RallyX/releases/tag/v1.5.4",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "XaindSleena",
+      "repo": "RndMnkIII/Analogizer_openFPGA-XaindSleena",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "ps2kb",
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "n64"
+      ],
+      "version": "0.2.1",
+      "note": {
+        "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. 0.2.1 adds 480i/480p NTSC for YPbPr TVs. PS/2 keyboard types 0x0C–0x0F. N64 not tested with real pads in this core yet.",
+        "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. La 0.2.1 añade 480i/480p NTSC para televisores YPbPr. Tipos de teclado PS/2 0x0C–0x0F. N64 aún sin probar con mandos reales en este core."
+      },
+      "page": {
+        "en": {
+          "name": "Xain'd Sleena",
+          "snac": "PS/2 keyboard, DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": "480i/480p for YPbPr TVs."
+        },
+        "es": {
+          "name": "Xain'd Sleena",
+          "snac": "Teclado PS/2, DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": "480i/480p para televisores YPbPr."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena/releases/latest",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX,N64",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV (480i/480p for YPbPr TVs)"
+      }
+    },
+    {
+      "name": "Slapfight",
+      "repo": "RndMnkIII/Analogizer_arcade-slapfight",
+      "category": "arcade",
+      "config": "pocket",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "1.0.1",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "Slapfight",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Slapfight",
+          "snac": "DB15, NES, SNES, PC Engine, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer_arcade-slapfight",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "Atari System 1",
+      "repo": "RndMnkIII/Analogizer-openFPGA-AtariSystem1",
+      "category": "arcade",
+      "config": "pocket",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce"
+      ],
+      "version": "1.0.1",
+      "note": {
+        "en": "No PSX pads.",
+        "es": "Sin mandos PSX."
+      },
+      "page": {
+        "en": {
+          "name": "Atari System 1",
+          "snac": "DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Atari System 1",
+          "snac": "DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer-openFPGA-AtariSystem1",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "Gauntlet",
+      "repo": "RndMnkIII/Analogizer_openFPGA-Gauntlet",
+      "category": "arcade",
+      "config": "pocket",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce"
+      ],
+      "version": "1.0.2",
+      "note": {
+        "en": "No PSX pads.",
+        "es": "Sin mandos PSX."
+      },
+      "page": {
+        "en": {
+          "name": "Gauntlet",
+          "snac": "DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Gauntlet",
+          "snac": "DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer_openFPGA-Gauntlet",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "irem_m92",
+      "repo": "RndMnkIII/arcade-irem_m92_Analogizer",
+      "category": "arcade",
+      "config": "pocket",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce"
+      ],
+      "version": "1.0.2",
+      "note": {
+        "en": "YPbPr is marked with an asterisk in the wiki, without explanation.",
+        "es": "YPbPr aparece con asterisco en la wiki, sin explicación."
+      },
+      "page": {
+        "en": {
+          "name": "Irem M92",
+          "snac": "DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": "YPbPr has a caveat in the compatibility list; see the wiki."
+        },
+        "es": {
+          "name": "Irem M92",
+          "snac": "DB15, NES, SNES, PC Engine",
+          "gun": "",
+          "note": "YPbPr tiene una salvedad en la lista de compatibilidad; mira la wiki."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/arcade-irem_m92_Analogizer",
+        "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine",
+        "video": "RGBS,RGsB,YPbPr*,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "Alpha Mission",
+      "repo": "RndMnkIII/Analogizer-Pocket-Alpha-Mission",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "ps2kb",
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "n64"
+      ],
+      "version": "1.4",
+      "note": {
+        "en": "Every video output; 90° rotation in 480i (RGBS, Y/C), 480i/480p (YPbPr) and VGA 640x480, with Sharp/Smooth filter. Game speed NTSC 59.94 Hz or native. Players assigned in analogizer.bin; the second pad plays player 2’s turn.",
+        "es": "Todas las salidas de vídeo; giro de 90° en 480i (RGBS, Y/C), 480i/480p (YPbPr) y VGA 640x480, con filtro Sharp/Smooth. Velocidad de juego NTSC 59,94 Hz o nativa. Jugadores asignados en analogizer.bin; el segundo mando juega el turno del jugador 2."
+      },
+      "page": {
+        "en": {
+          "name": "Alpha Mission",
+          "snac": "PS/2 keyboard, DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": "90° rotation of the analog output."
+        },
+        "es": {
+          "name": "Alpha Mission",
+          "snac": "Teclado PS/2, DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": "Giro de 90° de la salida analógica."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer-Pocket-Alpha-Mission/releases/tag/1.4",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX,N64",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV + 90° rotation (480i, 480p, SVGA)"
+      }
+    },
+    {
+      "name": "Ikari Warriors / Victory Road",
+      "repo": "RndMnkIII/IkariWarriors_Pocket",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "ps2kb",
+        "db15",
+        "nes",
+        "snes",
+        "psx",
+        "n64"
+      ],
+      "version": "1.2.1",
+      "note": {
+        "en": "Port of RndMnkIII’s MiSTer core. Every video output; 90° rotation in 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) and SVGA 640x480, with Sharp/Smooth filter. ADPCM (Y8950) in Victory Road and Dogou Souken. NES/SNES: two pads, or one (player 1) with the PS/2 keyboard.",
+        "es": "Port del core MiSTer de RndMnkIII. Todas las salidas de vídeo; giro de 90° en 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) y SVGA 640x480, con filtro Sharp/Smooth. ADPCM (Y8950) en Victory Road y Dogou Souken. NES/SNES: dos mandos, o uno (jugador 1) con el teclado PS/2."
+      },
+      "page": {
+        "en": {
+          "name": "Ikari Warriors / Victory Road",
+          "snac": "PS/2 keyboard, DB15, NES, SNES, PSX, N64",
+          "gun": "",
+          "note": "New. 90° rotation of the analog output; ADPCM voices in Victory Road."
+        },
+        "es": {
+          "name": "Ikari Warriors / Victory Road",
+          "snac": "Teclado PS/2, DB15, NES, SNES, PSX, N64",
+          "gun": "",
+          "note": "Nuevo. Giro de 90° de la salida analógica; voces ADPCM en Victory Road."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/latest",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "PS/2 Keyb.,DB15,NES,SNES,PSX,N64",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV + 90° rotation (480i, 480p, SVGA)"
+      }
+    },
+    {
+      "name": "Toaplan 68k Multicore",
+      "repo": "RndMnkIII/Analogizer_BAZSET_Toaplan68K",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "psx",
+        "n64"
+      ],
+      "version": "1.0.0",
+      "note": {
+        "en": "Separate core (Toaplan68K_Analogizer), same ROMs as BAZSET’s original. Every video output at the native refresh; 90° rotation in 480i, 480p and SVGA. N64 and PSX sticks also work as the d-pad. No PS/2 or GunCon.",
+        "es": "Core independiente (Toaplan68K_Analogizer), mismas ROMs que el original de BAZSET. Todas las salidas de vídeo a la frecuencia nativa; giro de 90° en 480i, 480p y SVGA. Los sticks de N64 y PSX también funcionan como cruceta. Sin PS/2 ni GunCon."
+      },
+      "page": {
+        "en": {
+          "name": "Toaplan 68k Multicore",
+          "snac": "DB15, NES, SNES, PSX, N64",
+          "gun": "",
+          "note": "New. 90° rotation of the analog output."
+        },
+        "es": {
+          "name": "Toaplan 68k Multicore",
+          "snac": "DB15, NES, SNES, PSX, N64",
+          "gun": "",
+          "note": "Nuevo. Giro de 90° de la salida analógica."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer_BAZSET_Toaplan68K/releases/tag/1.0.0",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "DB15,NES,SNES,PSX,N64",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV + 90° rotation (480i, 480p, SVGA)"
+      }
+    },
+    {
+      "name": "Sega X Board",
+      "repo": "RndMnkIII/openFPGA-SegaXBoard",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "n64",
+        "guncon"
+      ],
+      "version": "0.1.2-analogizer.1",
+      "note": {
+        "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. PlayStation analog and N64 sticks work as analog axes. One or two GunCon in Line of Fire (PSX adapter plus link-port sync cable, 15 kHz CRT). Line of Fire is the only two-player game.",
+        "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Los sticks analógicos de PlayStation y N64 funcionan como ejes analógicos. Una o dos GunCon en Line of Fire (adaptador PSX más cable de sincronismo en el puerto link, CRT a 15 kHz). Line of Fire es el único juego de dos jugadores."
+      },
+      "page": {
+        "en": {
+          "name": "Sega X Board",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "GunCon",
+          "note": "GunCon in Line of Fire."
+        },
+        "es": {
+          "name": "Sega X Board",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "GunCon",
+          "note": "GunCon en Line of Fire."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/openFPGA-SegaXBoard/releases/tag/v0.1.2-analogizer.1",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX,N64, GunCon (Line of Fire, needs [sync cable](https://analogizer-fpga.com/products/analogizer-psx-snac-sync-cable))",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "World Rally",
+      "repo": "RndMnkIII/World-Rally-Pocket",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "n64"
+      ],
+      "version": "1.0.1-analogizer.1",
+      "note": {
+        "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); PlayStation and N64 sticks steer as a D-pad. Tested on hardware by the author.",
+        "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); los sticks de PlayStation y N64 giran como una cruceta. Probado en hardware por el autor."
+      },
+      "page": {
+        "en": {
+          "name": "World Rally",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "World Rally",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.1-analogizer.1",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX,N64",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "World Rally 2",
+      "repo": "RndMnkIII/World-Rally-2-Pocket",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "n64"
+      ],
+      "version": "1.0.0-analogizer.1",
+      "note": {
+        "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); no gear button (joystick mode). The arcade’s second monitor is not output. Tested on hardware by the author.",
+        "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); sin botón de marcha (modo joystick). No se saca el segundo monitor del arcade. Probado en hardware por el autor."
+      },
+      "page": {
+        "en": {
+          "name": "World Rally 2",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "World Rally 2",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.0-analogizer.1",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX,N64",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "SpaceFish (Taito F3)",
+      "repo": "RndMnkIII/SpaceFish",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "psx"
+      ],
+      "version": "1.2.1-analogizer.3",
+      "note": {
+        "en": "Video: RGBS and RGsB only (15 kHz); Y/C, YPbPr and scandoubler are not in this build. One or two SNAC pads. PlayStation pads are read digitally (no analog sticks); no PC Engine, N64 or GunCon. Vertical games are not rotated on the analog output.",
+        "es": "Vídeo: solo RGBS y RGsB (15 kHz); Y/C, YPbPr y scandoubler no están en esta versión. Uno o dos mandos SNAC. Los mandos PlayStation se leen en digital (sin sticks analógicos); sin PC Engine, N64 ni GunCon. Los juegos verticales no se giran en la salida analógica."
+      },
+      "page": {
+        "en": {
+          "name": "Taito F3 (SpaceFish)",
+          "snac": "DB15, NES, SNES, PSX",
+          "gun": "",
+          "note": "Video: RGBS and RGsB only."
+        },
+        "es": {
+          "name": "Taito F3 (SpaceFish)",
+          "snac": "DB15, NES, SNES, PSX",
+          "gun": "",
+          "note": "Vídeo: solo RGBS y RGsB."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/SpaceFish/releases/tag/v1.2.1-analogizer.3",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "DB15,NES,SNES,PSX",
+        "video": "RGBS,RGsB"
+      }
+    },
+    {
+      "name": "Mortal Kombat II",
+      "repo": "RndMnkIII/openfpga-mortalkombat2",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "n64"
+      ],
+      "version": "0.1.0-analogizer.3",
+      "note": {
+        "en": "Pre-release, not tested on hardware. Separate core (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C and SVGA scandoubler; Video Timing native 54.7 Hz or CRT 57.1 Hz.",
+        "es": "Pre-release, sin probar en hardware. Core independiente (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C y scandoubler SVGA; Video Timing nativo 54,7 Hz o CRT 57,1 Hz."
+      },
+      "page": {
+        "en": {
+          "name": "Mortal Kombat II",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": "Pre-release."
+        },
+        "es": {
+          "name": "Mortal Kombat II",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64",
+          "gun": "",
+          "note": "Pre-release."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/openfpga-mortalkombat2/releases/tag/v0.1.0-analogizer.3",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX,N64",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "MiraxPocket",
+      "repo": "RndMnkIII/MiraxPocket",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "ps2kb",
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "n64"
+      ],
+      "version": "0.1",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/MiraxPocket/releases",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX,N64",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "irem_m72",
+      "repo": "RndMnkIII/arcade-irem_m72_Analogizer",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "0.2.6",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/arcade-irem_m72_Analogizer",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "Tecmo",
+      "repo": "RndMnkIII/Analogizer_openfpga-tecmo",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx"
+      ],
+      "version": "2.1",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/Analogizer_openfpga-tecmo",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "DB15,NES,SNES,PCEngine,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "PocketDoom",
+      "repo": "thinkelastic/PocketDoom",
+      "category": "native",
+      "config": "pocket",
+      "snac": [
+        "snes",
+        "psx"
+      ],
+      "version": "1.0.11",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "Doom",
+          "snac": "SNES, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Doom",
+          "snac": "SNES, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/thinkelastic/PocketDoom",
+        "config": "[Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "SNES,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "PocketQuake",
+      "repo": "thinkelastic/PocketQuake",
+      "category": "native",
+      "config": "pocket",
+      "snac": [
+        "snes",
+        "psx"
+      ],
+      "version": "2.0.0",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "Quake",
+          "snac": "SNES, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Quake",
+          "snac": "SNES, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/thinkelastic/PocketQuake",
+        "config": "[Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "SNES,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "PocketTyrian",
+      "repo": "obsidian-dot-dev/PocketTyrian",
+      "category": "native",
+      "config": "pocket",
+      "snac": [
+        "snes",
+        "psx"
+      ],
+      "version": "0.9.1",
+      "note": {
+        "en": "",
+        "es": ""
+      },
+      "page": {
+        "en": {
+          "name": "Tyrian",
+          "snac": "SNES, PSX",
+          "gun": "",
+          "note": ""
+        },
+        "es": {
+          "name": "Tyrian",
+          "snac": "SNES, PSX",
+          "gun": "",
+          "note": ""
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/obsidian-dot-dev/PocketTyrian",
+        "config": "[Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "SNES,PSX",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "ScummVM",
+      "repo": "openfpgaOS/ScummVM",
+      "category": "native",
+      "config": "pocket",
+      "snac": [
+        "psx"
+      ],
+      "version": "1.0.5",
+      "note": {
+        "en": "RGBHV output only.",
+        "es": "Solo salida RGBHV."
+      },
+      "wiki": {
+        "link": "https://github.com/openfpgaOS/ScummVM",
+        "config": "[Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
+        "snac": "PSX",
+        "video": "RGBHV"
+      }
+    }
+  ]
+}
