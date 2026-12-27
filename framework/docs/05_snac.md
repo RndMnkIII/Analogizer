@@ -43,6 +43,7 @@ TH comes out on `sms_th`.
 
 **PSX multitap (SCPH-1070).** New reader, **simulated only**. It goes in port 1. A controller is needed in
 **slot A** to request the long reply. It polls every 4 ms, alternating request and read.
+In the long read it sends `42h` at the start of each of the four slot blocks (bytes 3, 11, 19 and 27).
 
 **GunCon.** Besides SNAC it needs the sync cable on the link port:
 ```systemverilog
