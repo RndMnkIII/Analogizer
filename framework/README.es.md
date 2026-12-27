@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-**Versión 1.0.1** · [Registro de cambios](CHANGELOG.es.md)
+**Versión 1.0.2** · [Registro de cambios](CHANGELOG.es.md)
 
 ## De un vistazo
 

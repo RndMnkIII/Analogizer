@@ -13,6 +13,13 @@
 The current version is in [`VERSION`](VERSION). Each change to the framework updates `VERSION`, both changelogs and both
 READMEs. A core should record the framework version it was built with.
 
+## 1.0.2 - 2026-12-27
+
+### Fixed
+
+- **PSX multitap:** reverts the 1.0.1 change (`42h` at each slot block). The reader without it was tested on hardware and reads the
+  four controllers; 1.0.1 was never tested on hardware and was not needed.
+
 ## 1.0.1 - 2026-12-27
 
 ### Fixed

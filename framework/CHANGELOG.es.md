@@ -13,6 +13,13 @@
 La versión actual está en [`VERSION`](VERSION). Cada cambio del framework actualiza `VERSION`, los dos registros y los dos
 README. Conviene que cada core anote con qué versión del framework se generó.
 
+## 1.0.2 - 2026-12-27
+
+### Corregido
+
+- **Multitap PSX:** deshace el cambio de la 1.0.1 (`42h` en cada bloque). El lector sin él se ha probado en hardware y lee los
+  cuatro mandos; la 1.0.1 no llegó a probarse en hardware y no hacía falta.
+
 ## 1.0.1 - 2026-12-27
 
 ### Corregido

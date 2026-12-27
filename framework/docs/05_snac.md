@@ -41,9 +41,8 @@ TH comes out on `sms_th`.
 
 **PSX.** 1-2 controllers on the two ports of the adapter. No rumble.
 
-**PSX multitap (SCPH-1070).** New reader, **simulated only**. It goes in port 1. A controller is needed in
+**PSX multitap (SCPH-1070).** New reader, **tested on hardware** with four controllers (System 32 core). It goes in port 1. A controller is needed in
 **slot A** to request the long reply. It polls every 4 ms, alternating request and read.
-In the long read it sends `42h` at the start of each of the four slot blocks (bytes 3, 11, 19 and 27).
 
 **GunCon.** Besides SNAC it needs the sync cable on the link port:
 ```systemverilog
