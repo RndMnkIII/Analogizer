@@ -1031,6 +1031,41 @@
       }
     },
     {
+      "name": "Sega System 32",
+      "repo": "RndMnkIII/openfpga-System32",
+      "category": "arcade",
+      "config": "file",
+      "snac": [
+        "psx",
+        "n64"
+      ],
+      "version": "0.6.0",
+      "note": {
+        "en": "RGBS, RGsB and YPbPr in every game; Y/C and 31 kHz not in all (no Y/C or 31 kHz in Golden Axe, SegaSonic and Spider-Man, no Y/C in Arabian Fight). Up to 4 pads; in those three games N64 or PSX is loaded according to analogizer.bin.",
+        "es": "RGBS, RGsB e YPbPr en todos los juegos; Y/C y 31 kHz no en todos (sin Y/C ni 31 kHz en Golden Axe, SegaSonic y Spider-Man, sin Y/C en Arabian Fight). Hasta 4 mandos; en esos tres juegos se carga N64 o PSX según analogizer.bin."
+      },
+      "page": {
+        "en": {
+          "name": "Sega System 32",
+          "snac": "PSX (multitap), N64, up to 4 players",
+          "gun": "",
+          "note": "Features vary by game."
+        },
+        "es": {
+          "name": "Sega System 32",
+          "snac": "PSX (multitap), N64, hasta 4 jugadores",
+          "gun": "",
+          "note": "Las funciones varían según el juego."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/openfpga-System32/releases/tag/an-0.6.0",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "PSX (multitap),N64",
+        "video": "RGBS,RGsB,YPbPr (Y/C and RGBHV in some games)"
+      }
+    },
+    {
       "name": "SpaceFish (Taito F3)",
       "repo": "RndMnkIII/SpaceFish",
       "category": "arcade",

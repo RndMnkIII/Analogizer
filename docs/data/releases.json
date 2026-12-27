@@ -181,6 +181,13 @@
     "url": "https://github.com/RndMnkIII/openfpga-SNES-Analogizer/releases/tag/1.0.2",
     "version": "1.0.2"
   },
+  "RndMnkIII/openfpga-System32": {
+    "first": "2026-12-27",
+    "latest": "2026-12-27",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/openfpga-System32/releases/tag/an-0.6.0",
+    "version": "0.6.0"
+  },
   "RndMnkIII/openfpga-mortalkombat2": {
     "first": "2026-12-20",
     "latest": "2026-12-21",

@@ -29,7 +29,7 @@ def release_info(releases):
     if not pub:
         return None
     new = pub[-1]
-    return {'version': re.sub(r'^(?:[A-Za-z]+-)?[vV](?=\d)', '', new['tag_name']), 'url': new['html_url'],
+    return {'version': re.sub(r'^(?:(?:[A-Za-z]+-)?[vV]|an-)(?=\d)', '', new['tag_name']), 'url': new['html_url'],
             'latest': new['published_at'][:10], 'first': pub[0]['published_at'][:10],
             'prerelease': bool(new['prerelease'])}
 

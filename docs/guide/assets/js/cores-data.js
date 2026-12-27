@@ -514,6 +514,22 @@ window.AZ_CORES = [
   "first": "2026-12-20"
  },
  {
+  "n": "Sega System 32",
+  "v": "0.6.0",
+  "c": "file",
+  "s": [
+   "psx",
+   "n64"
+  ],
+  "u": "https://github.com/RndMnkIII/openfpga-System32/releases/tag/an-0.6.0",
+  "note": {
+   "en": "RGBS, RGsB and YPbPr in every game; Y/C and 31 kHz not in all (no Y/C or 31 kHz in Golden Axe, SegaSonic and Spider-Man, no Y/C in Arabian Fight). Up to 4 pads; in those three games N64 or PSX is loaded according to analogizer.bin.",
+   "es": "RGBS, RGsB e YPbPr en todos los juegos; Y/C y 31 kHz no en todos (sin Y/C ni 31 kHz en Golden Axe, SegaSonic y Spider-Man, sin Y/C en Arabian Fight). Hasta 4 mandos; en esos tres juegos se carga N64 o PSX según analogizer.bin."
+  },
+  "latest": "2026-12-27",
+  "first": "2026-12-27"
+ },
+ {
   "n": "SpaceFish (Taito F3)",
   "v": "1.2.1-analogizer.3",
   "c": "file",
