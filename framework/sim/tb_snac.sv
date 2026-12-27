@@ -53,7 +53,7 @@ module tb;
     // ---------------- PSX Multitap
     wire sck = p30o, cmd = p31o, att = o1[6];
     reg dat = 1, ack = 1, next_long = 0, is_long = 0;
-    integer nb = 0, bi = 0, nlong = 0, nshort = 0;
+    integer nb = 0, bi = 0, nlong = 0, nshort = 0, nblk = 0;
     reg [7:0] rxm = 0;
     reg [7:0] ans [0:34];
     reg present_tap = 1;
@@ -71,6 +71,10 @@ module tb;
             if (nb == 0 && rxm != 8'h01) begin errors++; $display("  ERR first byte %h", rxm); end
             if (nb == 1 && rxm != 8'h42) begin errors++; $display("  ERR second byte %h", rxm); end
             if (nb == 2 && rxm == 8'h01) next_long = 1;
+            if (is_long && nb >= 3 && (nb - 3) % 8 == 0) begin        // start of each slot block
+                nblk++;
+                if (rxm != 8'h42) begin errors++; $display("  ERR block byte %0d: %h, expected 42", nb, rxm); end
+            end
             bi = 0;
             if (present_tap && nb < (is_long ? 34 : 4)) begin ack <= #8000 1'b0; ack <= #11000 1'b1; end
             nb++;
@@ -122,6 +126,8 @@ module tb;
         check("p2 axes (digital)", j2, 32'h80808080);
         check("sticks present", sticks, 1);
         check("alternates request/read", (nlong > 1 && nshort - nlong >= 0 && nshort - nlong <= 1), 1);
+
+        check("block start bytes checked", nblk >= 8, 1);
 
         $display("no multitap");
         present_tap = 0; dat = 1; run(30);

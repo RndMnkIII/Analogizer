@@ -55,7 +55,11 @@ module snac_psx_multitap #(
                    ~h[7], ~h[4], ~h[6], ~h[5], ~l[5], ~l[7], ~l[6], ~l[4]};
     endfunction
 
+    // In the long read each 8-byte slot block (bytes 3, 11, 19, 27) starts with the
+    // read command 42h. psx-spx PR 218 (measured on an SCPH-1070): with 00h there, one
+    // long reply is followed by garbage on every later access.
     function automatic [7:0] tx_byte(input [5:0] n);
+        if (long_xfer && n[2:0] == 3'd3) return 8'h42;
         case (n)
             6'd0: tx_byte = 8'h01;
             6'd1: tx_byte = 8'h42;

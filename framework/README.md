@@ -2,6 +2,8 @@
 
 **English** · [Español](README.es.md)
 
+**Version 1.0.1** · [Changelog](CHANGELOG.md)
+
 ## At a glance
 
 ![Framework, cartridge port and Analogizer adapter](docs/img/overview-en.svg)

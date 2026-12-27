@@ -43,6 +43,7 @@ TH sale por `sms_th`.
 
 **PSX multitap (SCPH-1070).** Lector nuevo, **solo simulado**. Va en el puerto 1. Para pedir la respuesta
 larga hace falta un mando en la **ranura A**. Sondea cada 4 ms alternando petición y lectura.
+En la lectura larga envía `42h` al empezar cada uno de los cuatro bloques (bytes 3, 11, 19 y 27).
 
 **GunCon.** Además del SNAC hace falta el cable de sync por el puerto link:
 ```systemverilog

@@ -2,6 +2,8 @@
 
 [English](README.md) · **Español**
 
+**Versión 1.0.1** · [Registro de cambios](CHANGELOG.es.md)
+
 ## De un vistazo
 
 ![Framework, puerto de cartuchos y adaptador Analogizer](docs/img/overview-es.svg)
