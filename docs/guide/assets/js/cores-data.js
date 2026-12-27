@@ -204,7 +204,7 @@ window.AZ_CORES = [
  },
  {
   "n": "Amiga",
-  "v": "0.6.0",
+  "v": "0.6.1",
   "c": "file",
   "s": [
    "ps2kb",
@@ -213,12 +213,12 @@ window.AZ_CORES = [
    "snes",
    "pce"
   ],
-  "u": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.6.0",
+  "u": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.6.1",
   "note": {
    "en": "Pre-release from the latest upstream core. PS/2 keyboard and mouse with a NES, SNES or DB15 pad on the pass-through. RGBS, RGsB, YPbPr and SVGA (native 31 kHz modes passed through); no Y/C. OSD also on the CRT.",
    "es": "Pre-release a partir del core upstream más reciente. Teclado y ratón PS/2 con un mando NES, SNES o DB15 en el pass-through. RGBS, RGsB, YPbPr y SVGA (los modos nativos de 31 kHz pasan tal cual); sin Y/C. OSD también en el CRT."
   },
-  "latest": "2026-12-26",
+  "latest": "2026-12-27",
   "first": "2025-01-31"
  },
  {
