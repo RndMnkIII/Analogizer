@@ -676,17 +676,17 @@ window.AZ_CORES = [
  },
  {
   "n": "ScummVM",
-  "v": "1.1.0",
+  "v": "1.1.1",
   "c": "pocket",
   "s": [
    "psx"
   ],
-  "u": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.1.0",
+  "u": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.1.1",
   "note": {
    "en": "RGBHV output only.",
    "es": "Solo salida RGBHV."
   },
-  "latest": "2026-12-26",
+  "latest": "2026-12-28",
   "first": "2026-06-28"
  }
 ];

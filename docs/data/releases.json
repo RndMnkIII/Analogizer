@@ -211,10 +211,10 @@
   },
   "openfpgaOS/ScummVM": {
     "first": "2026-06-28",
-    "latest": "2026-12-26",
+    "latest": "2026-12-28",
     "prerelease": false,
-    "url": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.1.0",
-    "version": "1.1.0"
+    "url": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.1.1",
+    "version": "1.1.1"
   },
   "plasticbugs/analogue-pocket-msx2": {
     "first": "2026-08-12",
