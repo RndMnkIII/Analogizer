@@ -120,17 +120,17 @@
   },
   "RndMnkIII/World-Rally-2-Pocket": {
     "first": "2026-12-20",
-    "latest": "2026-12-26",
-    "prerelease": true,
-    "url": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.1",
-    "version": "1.0.1"
+    "latest": "2026-12-30",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.2",
+    "version": "1.0.2"
   },
   "RndMnkIII/World-Rally-Pocket": {
     "first": "2026-12-20",
-    "latest": "2026-12-26",
-    "prerelease": true,
-    "url": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.2",
-    "version": "1.0.2"
+    "latest": "2026-12-30",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.3",
+    "version": "1.0.3"
   },
   "RndMnkIII/arcade-irem_m72_Analogizer": {
     "first": "2025-05-06",
@@ -190,10 +190,10 @@
   },
   "RndMnkIII/openfpga-mortalkombat2": {
     "first": "2026-12-20",
-    "latest": "2026-12-21",
+    "latest": "2026-12-30",
     "prerelease": true,
-    "url": "https://github.com/RndMnkIII/openFPGA-MortalKombat2/releases/tag/v0.1.0-analogizer.3",
-    "version": "0.1.0-analogizer.3"
+    "url": "https://github.com/RndMnkIII/openFPGA-MortalKombat2/releases/tag/v0.1.0-analogizer.5",
+    "version": "0.1.0-analogizer.5"
   },
   "RndMnkIII/openfpga-pcengine-cd_Analogizer": {
     "first": "2024-05-18",

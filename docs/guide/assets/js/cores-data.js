@@ -475,6 +475,26 @@ window.AZ_CORES = [
  },
  {
   "n": "World Rally",
+  "v": "1.0.3",
+  "c": "file",
+  "s": [
+   "db15",
+   "nes",
+   "snes",
+   "pce",
+   "psx",
+   "n64"
+  ],
+  "u": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.3",
+  "note": {
+   "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); PlayStation and N64 sticks steer as a D-pad. Tested on hardware by the author.",
+   "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); los sticks de PlayStation y N64 giran como una cruceta. Probado en hardware por el autor."
+  },
+  "latest": "2026-12-30",
+  "first": "2026-12-20"
+ },
+ {
+  "n": "World Rally 2",
   "v": "1.0.2",
   "c": "file",
   "s": [
@@ -485,32 +505,12 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.2",
-  "note": {
-   "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); PlayStation and N64 sticks steer as a D-pad. Tested on hardware by the author.",
-   "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); los sticks de PlayStation y N64 giran como una cruceta. Probado en hardware por el autor."
-  },
-  "latest": "2026-12-26",
-  "first": "2026-12-20"
- },
- {
-  "n": "World Rally 2",
-  "v": "1.0.1",
-  "c": "file",
-  "s": [
-   "db15",
-   "nes",
-   "snes",
-   "pce",
-   "psx",
-   "n64"
-  ],
-  "u": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.1",
+  "u": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.2",
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); no gear button (joystick mode). The arcade’s second monitor is not output. Tested on hardware by the author.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); sin botón de marcha (modo joystick). No se saca el segundo monitor del arcade. Probado en hardware por el autor."
   },
-  "latest": "2026-12-26",
+  "latest": "2026-12-30",
   "first": "2026-12-20"
  },
  {
@@ -549,7 +549,7 @@ window.AZ_CORES = [
  },
  {
   "n": "Mortal Kombat II",
-  "v": "0.1.0-analogizer.3",
+  "v": "0.1.0-analogizer.5",
   "c": "file",
   "s": [
    "db15",
@@ -559,12 +559,12 @@ window.AZ_CORES = [
    "psx",
    "n64"
   ],
-  "u": "https://github.com/RndMnkIII/openFPGA-MortalKombat2/releases/tag/v0.1.0-analogizer.3",
+  "u": "https://github.com/RndMnkIII/openFPGA-MortalKombat2/releases/tag/v0.1.0-analogizer.5",
   "note": {
    "en": "Pre-release, not tested on hardware. Separate core (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C and SVGA scandoubler; Video Timing native 54.7 Hz or CRT 57.1 Hz.",
    "es": "Pre-release, sin probar en hardware. Core independiente (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C y scandoubler SVGA; Video Timing nativo 54,7 Hz o CRT 57,1 Hz."
   },
-  "latest": "2026-12-21",
+  "latest": "2026-12-30",
   "first": "2026-12-20"
  },
  {
