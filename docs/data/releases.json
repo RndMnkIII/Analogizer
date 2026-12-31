@@ -8,10 +8,10 @@
   },
   "RndMnkIII/Analogizer-Amiga": {
     "first": "2025-01-31",
-    "latest": "2026-12-27",
+    "latest": "2026-12-30",
     "prerelease": false,
-    "url": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.6.1",
-    "version": "0.6.1"
+    "url": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.6.3",
+    "version": "0.6.3"
   },
   "RndMnkIII/Analogizer-Pocket-Alpha-Mission": {
     "first": "2024-03-12",
@@ -191,7 +191,7 @@
   "RndMnkIII/openfpga-mortalkombat2": {
     "first": "2026-12-20",
     "latest": "2026-12-30",
-    "prerelease": true,
+    "prerelease": false,
     "url": "https://github.com/RndMnkIII/openFPGA-MortalKombat2/releases/tag/v0.1.0-analogizer.5",
     "version": "0.1.0-analogizer.5"
   },
