@@ -91,10 +91,10 @@ SNAC = {'db15': 'DB15', 'nes': 'NES', 'snes': 'SNES', 'pce': 'PC Engine', 'psx':
 GUN = {'guncon': 'GunCon', 'zapper': 'Zapper', 'phaser': 'Light Phaser'}
 TXT = {
     'en': {'cats': {'consoles': 'Consoles', 'computers': 'Computers', 'arcade': 'Arcade', 'native': 'Native games'},
-           'head': ['Core', 'SNAC controllers', 'Light gun', 'Notes'], 'sort': 'Sort by', 'pre': 'pre-release',
+           'head': ['Core', 'SNAC controllers', 'Light gun', 'Video output', 'Notes'], 'sort': 'Sort by', 'pre': 'pre-release',
            'opts': [('cat', 'Category'), ('az', 'A–Z'), ('latest', 'Latest update'), ('first', 'Newest cores')]},
     'es': {'cats': {'consoles': 'Consolas', 'computers': 'Ordenadores', 'arcade': 'Arcade', 'native': 'Juegos nativos'},
-           'head': ['Core', 'Mandos SNAC', 'Pistola', 'Notas'], 'sort': 'Ordenar por', 'pre': 'pre-release',
+           'head': ['Core', 'Mandos SNAC', 'Pistola', 'Salida de vídeo', 'Notas'], 'sort': 'Ordenar por', 'pre': 'pre-release',
            'opts': [('cat', 'Categoría'), ('az', 'A–Z'), ('latest', 'Última actualización'), ('first', 'Cores más nuevos')]},
 }
 SORT_JS = """<script>
@@ -116,19 +116,23 @@ s.value='cat';
 def esc(s):
     return html.escape(s, quote=True)
 
+def video(c, lang):
+    """Video outputs of a core; page.<lang>.video overrides the wiki text."""
+    return c.get('page', {}).get(lang, {}).get('video') or c.get('wiki', {}).get('video', '')
+
 def product(cores, lang):
     t = TXT[lang]
     head = t['head']
     opts = ''.join(f'<option value="{k}">{v}</option>' for k, v in t['opts'])
     out = [f'\n<p class="lead" style="font-size:14px"><label for="core-sort">{t["sort"]}</label> '
            f'<select id="core-sort" style="background:#13181D;color:#E9EDF0;border:1px solid #3A444D;border-radius:8px;padding:6px 10px;font:inherit">{opts}</select></p>\n'
-           '<div class="t" id="core-table" style="--cols:1.3fr 2.2fr 1fr 2fr;--minw:860px">'
+           '<div class="t" id="core-table" style="--cols:1.2fr 2fr .9fr 1.6fr 1.6fr;--minw:1080px">'
            '<div class="r h">' + ''.join(f'<div>{h}</div>' for h in head) + '</div>']
     for cat, title in t['cats'].items():
         rows = [c for c in cores if c['category'] == cat]
         if not rows:
             continue
-        out.append(f'<div class="r g"><div>{title}</div><div></div><div></div><div></div></div>')
+        out.append(f'<div class="r g"><div>{title}</div><div></div><div></div><div></div><div></div></div>')
         for c in rows:
             p = c.get('page', {}).get(lang, {})
             name = p.get('name') or c['name']
@@ -142,6 +146,7 @@ def product(cores, lang):
             cells = [f'<b><a href="{esc(c["url"])}" target="_blank" rel="noopener">{esc(name)}</a></b>'
                      + (f'<br><span class="m" style="font-size:13px">{esc(rel)}</span>' if c['latest'] else ''),
                      esc(snac), esc(gun) if gun else '<span class="m">—</span>',
+                     esc(video(c, lang).replace(',', ', ')) or '<span class="m">—</span>',
                      f'<span class="m">{note}</span>' if note else '']
             out.append(f'<div class="r " data-name="{esc(name)}" data-latest="{c["latest"]}" data-first="{c["first"]}">'
                        + ''.join(f'<div data-l="{h}">{v}</div>' for h, v in zip(head, cells)) + '</div>')
@@ -205,6 +210,7 @@ def write_data(name, var, source, data):
 # ---------- guide ----------
 def guide(cores):
     data = [{'n': c['name'], 'v': c['version'], 'c': c['config'], 's': c['snac'], 'u': c['url'],
+             'o': {l: video(c, l).replace(',', ', ') for l in ('en', 'es')},
              'note': c['note'], 'latest': c['latest'], 'first': c['first']} for c in cores]
     write_data('cores-data', 'AZ_CORES', 'docs/data/cores.json', data)
 
