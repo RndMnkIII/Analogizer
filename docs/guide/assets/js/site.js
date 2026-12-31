@@ -97,7 +97,7 @@
         n++;
         coresBody.append(h('tr', null, h('td', null, c.u ? h('a', { href: c.u, rel: 'noopener' }, h('b', { text: c.n })) : h('b', { text: c.n })), h('td', { class: 'mono', text: c.v }), h('td', { class: 'mono', text: c.latest || '—' }),
           h('td', { text: tr(AZ.configLabel[c.c], LANG) }),
-          h('td', null, c.s.map(s => h('span', { class: 'tag' + (s === fs.value ? ' amber' : ''), text: SHORT[s] || s }))), h('td', { text: tr(c.note, LANG) })));
+          h('td', null, c.s.map(s => h('span', { class: 'tag' + (s === fs.value ? ' amber' : ''), text: SHORT[s] || s }))), h('td', { text: tr(c.o, LANG) || '—' }), h('td', { text: tr(c.note, LANG) })));
       });
       count.textContent = n + ' / ' + AZ.cores.length + ' cores';
     }

@@ -9,6 +9,10 @@ window.AZ_CORES = [
    "guncon"
   ],
   "u": "https://github.com/GuardianSoul/openfpga-PlayStation/releases/tag/v0.6.5",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr (480p option), Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr (opción 480p), Y/C, RGBHV"
+  },
   "note": {
    "en": "Native SNAC support: digital pads, DualShock (rumble), NeGcon, mouse and Multitap (up to 8 players), and the G-Con45 (needs a sync cable). Since 0.6.5 it is set up with Analogizer Toolbox; the core menu adds Analogizer Options: real memory cards or PocketStation in the adapter’s card slot, and YPbPr 480p. Wheels and the Justifier should work but are untested.",
    "es": "Soporte SNAC nativo: mandos digitales, DualShock (con vibración), NeGcon, ratón y Multitap (hasta 8 jugadores), y la G-Con45 (necesita cable de sincronismo). Desde la 0.6.5 se configura con Analogizer Toolbox; el menú del core añade Analogizer Options: memory cards reales o PocketStation en la ranura del adaptador, e YPbPr 480p. Volantes y la Justifier deberían funcionar, pero no se han probado."
@@ -24,6 +28,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/tortugaveloz/MIRLO64/releases/tag/v1.0.2",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "Native SNAC support for N64 pads, with cable harness.",
    "es": "Soporte SNAC nativo para mandos N64, con arnés de cable."
@@ -44,6 +52,10 @@ window.AZ_CORES = [
    "zapper"
   ],
   "u": "https://github.com/RndMnkIII/openfpga-NES-Analogizer/releases/tag/1.1.0",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "Zapper with native SNAC support.",
    "es": "Zapper con soporte SNAC nativo."
@@ -63,6 +75,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/openfpga-SNES-Analogizer/releases/tag/1.0.2",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -75,11 +91,21 @@ window.AZ_CORES = [
   "v": "1.6.4",
   "c": "file",
   "s": [
+   "db15",
+   "nes",
+   "snes",
+   "pce",
+   "psx",
+   "n64",
    "genesis",
    "phaser",
    "justifier"
   ],
   "u": "https://github.com/RndMnkIII/openfpga-SMS/releases/tag/v1.6.4",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "Native SNAC support for SMS pads and the Light Phaser; also includes Genesis. Set up in the SEGA SNAC menu. Mega Drive light gun per the author (not yet in the wiki).",
    "es": "Soporte SNAC nativo para mandos SMS y la Light Phaser; incluye también Genesis. Se ajusta en el menú SEGA SNAC. Pistola de Mega Drive según el autor (aún no está en la wiki)."
@@ -99,6 +125,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer_openFPGA-Genesis/releases/tag/1.0.4",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -118,6 +148,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer_openfpga-pcengine/releases/tag/1.1.1",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -137,6 +171,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/openfpga-pcengine-cd_Analogizer/releases/tag/1.0.3",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -156,6 +194,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer_Mazamars312_Neogeo_0.8.1/releases/tag/1.1.3",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -175,6 +217,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer-openfpga-AtariLynx/releases/tag/1.0.1",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -195,6 +241,10 @@ window.AZ_CORES = [
    "pce"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer_openfpga-GBC/releases/tag/1.4.3",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV (240p 1x/1.5x/5:3,  480i 3x,  480p/VGA 3x)",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV (240p 1x/1.5x/5:3,  480i 3x,  480p/VGA 3x)"
+  },
   "note": {
    "en": "Based on budude2’s 1.4.0, as new cores GB_Analogizer and GBC_Analogizer. CRT picture 240p 1x / 1.5x / 5:3, 480i 3x, 480p / VGA 3x. Link port works between Pockets. PC Engine only with a multitap, for SGB games. No cartridge support.",
    "es": "Basado en la 1.4.0 de budude2, como cores nuevos GB_Analogizer y GBC_Analogizer. Imagen en CRT 240p 1x / 1,5x / 5:3, 480i 3x, 480p / VGA 3x. El puerto link funciona entre Pockets. PC Engine solo con multitap, para juegos SGB. Sin soporte de cartuchos."
@@ -214,12 +264,42 @@ window.AZ_CORES = [
    "pce"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer-Amiga/releases/tag/v0.6.3",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr; Y/C (separate Amiga_Analogizer_YC core)",
+   "es": "RGBS, RGsB, YPbPr; Y/C (core aparte Amiga_Analogizer_YC)"
+  },
   "note": {
-   "en": "Pre-release from the latest upstream core. PS/2 keyboard and mouse with a NES, SNES or DB15 pad on the pass-through. RGBS, RGsB, YPbPr and SVGA (native 31 kHz modes passed through); no Y/C. OSD also on the CRT.",
-   "es": "Pre-release a partir del core upstream más reciente. Teclado y ratón PS/2 con un mando NES, SNES o DB15 en el pass-through. RGBS, RGsB, YPbPr y SVGA (los modos nativos de 31 kHz pasan tal cual); sin Y/C. OSD también en el CRT."
+   "en": "PS/2 keyboard and mouse with a NES, SNES or DB15 pad on the pass-through. Two cores: Amiga_Analogizer (RGBS, RGsB, YPbPr) and Amiga_Analogizer_YC (Y/C). No SVGA. OSD also on the CRT.",
+   "es": "Teclado y ratón PS/2 con un mando NES, SNES o DB15 en el pass-through. Dos cores: Amiga_Analogizer (RGBS, RGsB, YPbPr) y Amiga_Analogizer_YC (Y/C). Sin SVGA. OSD también en el CRT."
   },
   "latest": "2026-12-30",
   "first": "2025-01-31"
+ },
+ {
+  "n": "Commodore 64",
+  "v": "0.2.8",
+  "c": "file",
+  "s": [
+   "ps2kb",
+   "db15",
+   "nes",
+   "snes",
+   "pce",
+   "psx",
+   "n64",
+   "genesis"
+  ],
+  "u": "https://github.com/RndMnkIII/openfpga-C64/releases/tag/analogizer-v0.2.8",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
+  "note": {
+   "en": "PS/2 keyboard and mouse. PSX and N64 pads use their own bitstreams. Tested on hardware: RGB with PS/2 keyboard and mouse and disk loading; Y/C, VGA and the other pads are not confirmed yet.",
+   "es": "Teclado y ratón PS/2. Los mandos PSX y N64 van en bitstreams propios. Probado en hardware: RGB con teclado y ratón PS/2 y carga de disco; Y/C, VGA y los demás mandos aún sin confirmar."
+  },
+  "latest": "2026-12-31",
+  "first": "2026-12-28"
  },
  {
   "n": "computer-msx",
@@ -234,6 +314,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/computer-msx/releases/tag/0.9.1",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -254,6 +338,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/plasticbugs/analogue-pocket-msx2/releases/tag/v0.5.5",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -272,6 +360,10 @@ window.AZ_CORES = [
    "pce"
   ],
   "u": "https://github.com/jotego/jtcores",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "Configured with crtcfg.bin.",
    "es": "Se configuran con crtcfg.bin."
@@ -291,6 +383,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/vieira-openfpga/openFPGA-RallyX/releases/tag/v1.5.7",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -312,6 +408,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer_openFPGA-XaindSleena/releases/tag/v0.2.1",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV (480i/480p for YPbPr TVs)",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV (480i/480p para televisores YPbPr)"
+  },
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. 0.2.1 adds 480i/480p NTSC for YPbPr TVs. PS/2 keyboard types 0x0C–0x0F. N64 not tested with real pads in this core yet.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. La 0.2.1 añade 480i/480p NTSC para televisores YPbPr. Tipos de teclado PS/2 0x0C–0x0F. N64 aún sin probar con mandos reales en este core."
@@ -331,6 +431,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer_arcade-slapfight/releases/tag/1.0.1",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -349,6 +453,10 @@ window.AZ_CORES = [
    "pce"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer-openFPGA-AtariSystem1/releases/tag/1.0.2",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "No PSX pads.",
    "es": "Sin mandos PSX."
@@ -367,6 +475,10 @@ window.AZ_CORES = [
    "pce"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer_openFPGA-Gauntlet/releases/tag/1.0.2",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "No PSX pads.",
    "es": "Sin mandos PSX."
@@ -385,6 +497,10 @@ window.AZ_CORES = [
    "pce"
   ],
   "u": "https://github.com/RndMnkIII/arcade-irem_m92_Analogizer/releases/tag/1.0.2",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr*, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr*, Y/C, RGBHV"
+  },
   "note": {
    "en": "YPbPr is marked with an asterisk in the wiki, without explanation.",
    "es": "YPbPr aparece con asterisco en la wiki, sin explicación."
@@ -406,6 +522,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer-Pocket-Alpha-Mission/releases/tag/1.4",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV + 90° rotation (480i,  480p,  SVGA)",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV + giro de 90° (480i,  480p,  SVGA)"
+  },
   "note": {
    "en": "Every video output; 90° rotation in 480i (RGBS, Y/C), 480i/480p (YPbPr) and VGA 640x480, with Sharp/Smooth filter. Game speed NTSC 59.94 Hz or native. Players assigned in analogizer.bin; the second pad plays player 2’s turn.",
    "es": "Todas las salidas de vídeo; giro de 90° en 480i (RGBS, Y/C), 480i/480p (YPbPr) y VGA 640x480, con filtro Sharp/Smooth. Velocidad de juego NTSC 59,94 Hz o nativa. Jugadores asignados en analogizer.bin; el segundo mando juega el turno del jugador 2."
@@ -426,6 +546,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/RndMnkIII/IkariWarriors_Pocket/releases/tag/1.2.2",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV + 90° rotation (480i,  480p,  SVGA)",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV + giro de 90° (480i,  480p,  SVGA)"
+  },
   "note": {
    "en": "Port of RndMnkIII’s MiSTer core. Every video output; 90° rotation in 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) and SVGA 640x480, with Sharp/Smooth filter. ADPCM (Y8950) in Victory Road and Dogou Souken. NES/SNES: two pads, or one (player 1) with the PS/2 keyboard.",
    "es": "Port del core MiSTer de RndMnkIII. Todas las salidas de vídeo; giro de 90° en 480i (RGBS, RGsB, Y/C), 480i/480p (YPbPr) y SVGA 640x480, con filtro Sharp/Smooth. ADPCM (Y8950) en Victory Road y Dogou Souken. NES/SNES: dos mandos, o uno (jugador 1) con el teclado PS/2."
@@ -445,6 +569,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer_BAZSET_Toaplan68K/releases/tag/1.0.0",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV + 90° rotation (480i,  480p,  SVGA)",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV + giro de 90° (480i,  480p,  SVGA)"
+  },
   "note": {
    "en": "Separate core (Toaplan68K_Analogizer), same ROMs as BAZSET’s original. Every video output at the native refresh; 90° rotation in 480i, 480p and SVGA. N64 and PSX sticks also work as the d-pad. No PS/2 or GunCon.",
    "es": "Core independiente (Toaplan68K_Analogizer), mismas ROMs que el original de BAZSET. Todas las salidas de vídeo a la frecuencia nativa; giro de 90° en 480i, 480p y SVGA. Los sticks de N64 y PSX también funcionan como cruceta. Sin PS/2 ni GunCon."
@@ -466,6 +594,10 @@ window.AZ_CORES = [
    "guncon"
   ],
   "u": "https://github.com/RndMnkIII/openFPGA-SegaXBoard/releases/tag/v0.1.2-analogizer.1",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. PlayStation analog and N64 sticks work as analog axes. One or two GunCon in Line of Fire (PSX adapter plus link-port sync cable, 15 kHz CRT). Line of Fire is the only two-player game.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Los sticks analógicos de PlayStation y N64 funcionan como ejes analógicos. Una o dos GunCon en Line of Fire (adaptador PSX más cable de sincronismo en el puerto link, CRT a 15 kHz). Line of Fire es el único juego de dos jugadores."
@@ -486,6 +618,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/RndMnkIII/World-Rally-Pocket/releases/tag/v1.0.3",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); PlayStation and N64 sticks steer as a D-pad. Tested on hardware by the author.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); los sticks de PlayStation y N64 giran como una cruceta. Probado en hardware por el autor."
@@ -506,6 +642,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/RndMnkIII/World-Rally-2-Pocket/releases/tag/v1.0.2",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "RGBS, RGsB, YPbPr, Y/C and scandoubler. Two players (SNAC P1/P2); no gear button (joystick mode). The arcade’s second monitor is not output. Tested on hardware by the author.",
    "es": "RGBS, RGsB, YPbPr, Y/C y scandoubler. Dos jugadores (SNAC P1/P2); sin botón de marcha (modo joystick). No se saca el segundo monitor del arcade. Probado en hardware por el autor."
@@ -522,6 +662,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/RndMnkIII/openfpga-System32/releases/tag/an-0.6.0",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr (Y/C and RGBHV in some games)",
+   "es": "RGBS, RGsB, YPbPr (Y/C y RGBHV en algunos juegos)"
+  },
   "note": {
    "en": "RGBS, RGsB and YPbPr in every game; Y/C and 31 kHz not in all (no Y/C or 31 kHz in Golden Axe, SegaSonic and Spider-Man, no Y/C in Arabian Fight). Up to 4 pads; in those three games N64 or PSX is loaded according to analogizer.bin.",
    "es": "RGBS, RGsB e YPbPr en todos los juegos; Y/C y 31 kHz no en todos (sin Y/C ni 31 kHz en Golden Axe, SegaSonic y Spider-Man, sin Y/C en Arabian Fight). Hasta 4 mandos; en esos tres juegos se carga N64 o PSX según analogizer.bin."
@@ -540,6 +684,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/SpaceFish/releases/tag/v1.2.1-analogizer.3",
+  "o": {
+   "en": "RGBS, RGsB",
+   "es": "RGBS, RGsB"
+  },
   "note": {
    "en": "Video: RGBS and RGsB only (15 kHz); Y/C, YPbPr and scandoubler are not in this build. One or two SNAC pads. PlayStation pads are read digitally (no analog sticks); no PC Engine, N64 or GunCon. Vertical games are not rotated on the analog output.",
    "es": "Vídeo: solo RGBS y RGsB (15 kHz); Y/C, YPbPr y scandoubler no están en esta versión. Uno o dos mandos SNAC. Los mandos PlayStation se leen en digital (sin sticks analógicos); sin PC Engine, N64 ni GunCon. Los juegos verticales no se giran en la salida analógica."
@@ -560,6 +708,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/RndMnkIII/openFPGA-MortalKombat2/releases/tag/v0.1.0-analogizer.5",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "Pre-release, not tested on hardware. Separate core (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C and SVGA scandoubler; Video Timing native 54.7 Hz or CRT 57.1 Hz.",
    "es": "Pre-release, sin probar en hardware. Core independiente (MK2_Analogizer). RGBS, RGsB, YPbPr, Y/C y scandoubler SVGA; Video Timing nativo 54,7 Hz o CRT 57,1 Hz."
@@ -581,6 +733,10 @@ window.AZ_CORES = [
    "n64"
   ],
   "u": "https://github.com/RndMnkIII/MiraxPocket/releases/tag/0.3",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -600,6 +756,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/arcade-irem_m72_Analogizer/releases/tag/0.2.8",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -619,6 +779,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/RndMnkIII/Analogizer_openfpga-tecmo/releases/tag/2.1",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -635,6 +799,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/thinkelastic/PocketDoom/releases/tag/v1.2.3",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -651,6 +819,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/thinkelastic/PocketQuake/releases/tag/v2.0.0",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -667,6 +839,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/obsidian-dot-dev/PocketTyrian/releases/tag/v0.9.3",
+  "o": {
+   "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
+   "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
+  },
   "note": {
    "en": "",
    "es": ""
@@ -682,6 +858,10 @@ window.AZ_CORES = [
    "psx"
   ],
   "u": "https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.1.3",
+  "o": {
+   "en": "RGBHV",
+   "es": "RGBHV"
+  },
   "note": {
    "en": "RGBHV output only.",
    "es": "Solo salida RGBHV."

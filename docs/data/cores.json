@@ -28,7 +28,8 @@
           "name": "PlayStation",
           "snac": "Mandos digitales, DualShock, NeGcon, ratón, Multitap (PSX)",
           "gun": "GunCon",
-          "note": "Memory cards reales y PocketStation en el adaptador (0.6.5)."
+          "note": "Memory cards reales y PocketStation en el adaptador (0.6.5).",
+          "video": "RGBS,RGsB,YPbPr (opción 480p),Y/C,RGBHV"
         }
       },
       "wiki": {
@@ -155,6 +156,12 @@
       "category": "consoles",
       "config": "file",
       "snac": [
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "n64",
         "genesis",
         "phaser",
         "justifier"
@@ -167,13 +174,13 @@
       "page": {
         "en": {
           "name": "Master System",
-          "snac": "DB15, NES, SNES, PC Engine, PSX, Master System, Mega Drive",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64, Master System, Mega Drive",
           "gun": "Light Phaser",
           "note": ""
         },
         "es": {
           "name": "Master System",
-          "snac": "DB15, NES, SNES, PC Engine, PSX, Master System, Mega Drive",
+          "snac": "DB15, NES, SNES, PC Engine, PSX, N64, Master System, Mega Drive",
           "gun": "Light Phaser",
           "note": ""
         }
@@ -181,7 +188,7 @@
       "wiki": {
         "link": "https://github.com/RndMnkIII/openfpga-SMS/releases/tag/1.5.0",
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)*",
-        "snac": "DB15,NES,SNES,PCEngine,PSX,SEGA SMS, Light Phaser & Genesis",
+        "snac": "DB15,NES,SNES,PCEngine,PSX,N64,SEGA SMS, Light Phaser & Genesis",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
       }
     },
@@ -398,13 +405,13 @@
           "name": "Game Boy / Game Boy Color",
           "snac": "DB15, NES, SNES, PSX, N64",
           "gun": "",
-          "note": "New GB and GBC cores (1.4.2): picture sized for the CRT, link port between Pockets."
+          "note": "Separate GB and GBC cores: picture sized for the CRT, link port between Pockets."
         },
         "es": {
           "name": "Game Boy / Game Boy Color",
           "snac": "DB15, NES, SNES, PSX, N64",
           "gun": "",
-          "note": "Cores GB y GBC nuevos (1.4.2): imagen ajustada al CRT, puerto link entre Pockets."
+          "note": "Cores GB y GBC aparte: imagen ajustada al CRT, puerto link entre Pockets."
         }
       },
       "wiki": {
@@ -428,28 +435,70 @@
       ],
       "version": "0.4.0-pre6",
       "note": {
-        "en": "Pre-release from the latest upstream core. PS/2 keyboard and mouse with a NES, SNES or DB15 pad on the pass-through. RGBS, RGsB, YPbPr and SVGA (native 31 kHz modes passed through); no Y/C. OSD also on the CRT.",
-        "es": "Pre-release a partir del core upstream más reciente. Teclado y ratón PS/2 con un mando NES, SNES o DB15 en el pass-through. RGBS, RGsB, YPbPr y SVGA (los modos nativos de 31 kHz pasan tal cual); sin Y/C. OSD también en el CRT."
+        "en": "PS/2 keyboard and mouse with a NES, SNES or DB15 pad on the pass-through. Two cores: Amiga_Analogizer (RGBS, RGsB, YPbPr) and Amiga_Analogizer_YC (Y/C). No SVGA. OSD also on the CRT.",
+        "es": "Teclado y ratón PS/2 con un mando NES, SNES o DB15 en el pass-through. Dos cores: Amiga_Analogizer (RGBS, RGsB, YPbPr) y Amiga_Analogizer_YC (Y/C). Sin SVGA. OSD también en el CRT."
       },
       "page": {
         "en": {
           "name": "Amiga",
           "snac": "PS/2 keyboard and mouse, DB15, NES, SNES, PC Engine",
           "gun": "",
-          "note": "Pre-release 0.4.0: OSD on the CRT, SVGA with native 31 kHz modes."
+          "note": "Two cores: one for RGB and YPbPr, another (_YC) for Y/C. No SVGA."
         },
         "es": {
           "name": "Amiga",
           "snac": "Teclado y ratón PS/2, DB15, NES, SNES, PC Engine",
           "gun": "",
-          "note": "Pre-release 0.4.0: OSD en el CRT, SVGA con los modos nativos de 31 kHz."
+          "note": "Dos cores: uno para RGB e YPbPr y otro (_YC) para Y/C. Sin SVGA.",
+          "video": "RGBS,RGsB,YPbPr; Y/C (core aparte Amiga_Analogizer_YC)"
         }
       },
       "wiki": {
         "link": "https://github.com/RndMnkIII/Analogizer-Amiga/releases",
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "PS/2 Keyb. & Mouse,DB15,NES,SNES,PCEngine",
-        "video": "RGBS,RGsB,YPbPr,RGBHV (SVGA, native 31 kHz modes passed through)"
+        "video": "RGBS,RGsB,YPbPr; Y/C (separate Amiga_Analogizer_YC core)"
+      }
+    },
+    {
+      "name": "Commodore 64",
+      "repo": "RndMnkIII/openfpga-C64",
+      "category": "computers",
+      "config": "file",
+      "snac": [
+        "ps2kb",
+        "db15",
+        "nes",
+        "snes",
+        "pce",
+        "psx",
+        "n64",
+        "genesis"
+      ],
+      "version": "0.2.8",
+      "note": {
+        "en": "PS/2 keyboard and mouse. PSX and N64 pads use their own bitstreams. Tested on hardware: RGB with PS/2 keyboard and mouse and disk loading; Y/C, VGA and the other pads are not confirmed yet.",
+        "es": "Teclado y ratón PS/2. Los mandos PSX y N64 van en bitstreams propios. Probado en hardware: RGB con teclado y ratón PS/2 y carga de disco; Y/C, VGA y los demás mandos aún sin confirmar."
+      },
+      "page": {
+        "en": {
+          "name": "Commodore 64",
+          "snac": "PS/2 keyboard and mouse, DB15, NES, SNES, PC Engine, PSX, N64, Mega Drive",
+          "gun": "",
+          "note": "Y/C, VGA and most pads not yet confirmed on hardware."
+        },
+        "es": {
+          "name": "Commodore 64",
+          "snac": "Teclado y ratón PS/2, DB15, NES, SNES, PC Engine, PSX, N64, Mega Drive",
+          "gun": "",
+          "note": "Y/C, VGA y la mayoría de mandos aún sin confirmar en hardware."
+        }
+      },
+      "wiki": {
+        "link": "https://github.com/RndMnkIII/openfpga-C64/releases/latest",
+        "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
+        "snac": "PS/2 Keyb. & Mouse,DB15,NES,SNES,PCEngine,PSX,N64,SEGA",
+        "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
       }
     },
     {
@@ -636,7 +685,8 @@
           "name": "Xain'd Sleena",
           "snac": "Teclado PS/2, DB15, NES, SNES, PC Engine, PSX, N64",
           "gun": "",
-          "note": "480i/480p para televisores YPbPr."
+          "note": "480i/480p para televisores YPbPr.",
+          "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV (480i/480p para televisores YPbPr)"
         }
       },
       "wiki": {
@@ -825,7 +875,8 @@
           "name": "Alpha Mission",
           "snac": "Teclado PS/2, DB15, NES, SNES, PC Engine, PSX, N64",
           "gun": "",
-          "note": "Giro de 90° de la salida analógica."
+          "note": "Giro de 90° de la salida analógica.",
+          "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV + giro de 90° (480i, 480p, SVGA)"
         }
       },
       "wiki": {
@@ -864,7 +915,8 @@
           "name": "Ikari Warriors / Victory Road",
           "snac": "Teclado PS/2, DB15, NES, SNES, PSX, N64",
           "gun": "",
-          "note": "Nuevo. Giro de 90° de la salida analógica; voces ADPCM en Victory Road."
+          "note": "Nuevo. Giro de 90° de la salida analógica; voces ADPCM en Victory Road.",
+          "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV + giro de 90° (480i, 480p, SVGA)"
         }
       },
       "wiki": {
@@ -902,7 +954,8 @@
           "name": "Toaplan 68k Multicore",
           "snac": "DB15, NES, SNES, PSX, N64",
           "gun": "",
-          "note": "Nuevo. Giro de 90° de la salida analógica."
+          "note": "Nuevo. Giro de 90° de la salida analógica.",
+          "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV + giro de 90° (480i, 480p, SVGA)"
         }
       },
       "wiki": {
@@ -1055,7 +1108,8 @@
           "name": "Sega System 32",
           "snac": "PSX (multitap), N64, hasta 4 jugadores",
           "gun": "",
-          "note": "Las funciones varían según el juego."
+          "note": "Las funciones varían según el juego.",
+          "video": "RGBS,RGsB,YPbPr (Y/C y RGBHV en algunos juegos)"
         }
       },
       "wiki": {
