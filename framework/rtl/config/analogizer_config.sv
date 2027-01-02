@@ -4,12 +4,16 @@
 //   [4:0] SNAC   [5] enabled   [9:6] assignment   [13:10] video
 //   [14] blank the Pocket screen   [15] OSD   [18:16] region
 //   [21:20] lines   [23:22] rotation   [25:24] refresh rate
+// The profile of this core (core_<name>.bin) has a word with the same format at
+// PROFILE_OFS. If its bit 5 is set it replaces the whole word of analogizer.bin.
 // With HONOR_ENABLE = 0 (as in the Ikari core) the output is always on and
 // without a file you get RGBS with no SNAC controller.
 `default_nettype none
 module analogizer_config #(
     parameter [7:0] CONFIG_ADDR  = 8'hF7,
-    parameter       HONOR_ENABLE = 1'b0
+    parameter       HONOR_ENABLE = 1'b0,
+    parameter       EN_PROFILE   = 1'b1,
+    parameter [23:0] PROFILE_OFS = 24'h000280
 )(
     input  wire        clk_74a,
     input  wire        bridge_endian_little,
@@ -34,11 +38,13 @@ module analogizer_config #(
         swap = bridge_endian_little ? d : {d[7:0], d[15:8], d[23:16], d[31:24]};
     endfunction
 
-    reg [31:0] cfg = 32'd0;
+    reg  [31:0] shared = 32'd0, profile = 32'd0;
+    wire [31:0] cfg = (EN_PROFILE && profile[5]) ? profile : shared;
     assign bridge_rd_hit = bridge_addr[31:24] == CONFIG_ADDR;
 
     always @(posedge clk_74a) begin
-        if (bridge_wr && bridge_rd_hit && bridge_addr[23:0] == 24'd0) cfg <= swap(bridge_wr_data);
+        if (bridge_wr && bridge_rd_hit && bridge_addr[23:0] == 24'd0) shared <= swap(bridge_wr_data);
+        if (EN_PROFILE && bridge_wr && bridge_rd_hit && bridge_addr[23:0] == PROFILE_OFS) profile <= swap(bridge_wr_data);
         if (bridge_rd && bridge_rd_hit) bridge_rd_data <= bridge_addr[23:0] == 24'd0 ? swap(cfg) : 32'd0;
     end
 

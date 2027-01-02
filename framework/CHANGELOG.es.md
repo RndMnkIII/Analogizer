@@ -13,6 +13,21 @@
 La versión actual está en [`VERSION`](VERSION). Cada cambio del framework actualiza `VERSION`, los dos registros y los dos
 README. Conviene que cada core anote con qué versión del framework se generó.
 
+## 2.1.0 - 2027-01-02
+
+### Añadido
+
+- **Mapeo de botones** de los mandos SNAC (A, B, X, Y, L1, R1, L2, R2) desde `analogizer_map.bin`, común a todos los cores.
+- **Perfiles por core:** `core_<nombre>.bin`, con mapeo, ajustes y nombre propios. Se activa con `profile` en `[analogizer]`.
+- `tools/make_analogizer_map.py` y `sim/run_map.sh`.
+
+### Cambiado
+
+- El generador escribe `data_slots.json` (una lista) en lugar de `data_slot.json`.
+
+**Para actualizar un core:** ponle `profile`, vuelve a generarlo y añade a `data.json` los slots 11 y 12. Sin esos archivos
+en la tarjeta, todo funciona igual que con la 2.0.0. Verificado en simulación, no en Quartus ni en hardware.
+
 ## 2.0.0 - 2027-01-02
 
 Las líneas, el giro y la frecuencia de refresco se configuran desde `analogizer.bin`, con el

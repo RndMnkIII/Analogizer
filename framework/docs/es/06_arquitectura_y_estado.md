@@ -32,6 +32,7 @@ sim/lint.sh            # Verilator lint de los 4 ejemplos
 sim/run_video.py       # frame buffer píxel a píxel (ejemplos 03 y 04)
 sim/run_sync.sh        # sincronismo 480i / 480p
 sim/run_snac.sh        # SNES, SMS, multitap PSX
+sim/run_map.sh         # mapeo de botones y perfiles
 sim/run_file.sh        # analogizer.bin: líneas, giro y frecuencia
 sim/run_top.sh         # módulo completo del ejemplo 03
 sim/run_top_hd.sh      # módulo completo del ejemplo 04 (perfil HD)
@@ -44,6 +45,7 @@ sim/run_top_hd.sh      # módulo completo del ejemplo 04 (perfil HD)
 | 480i: 6 + 6 + 6 pulsos verticales y 262,5 líneas por campo | correcto |
 | Módulo completo: cambio de modos, mando SNES, asignación, apagado de pantalla | correcto |
 | SNES, SMS, multitap PSX con modelos de mando | correcto |
+| Mapeo: 256 combinaciones de botones en 4 jugadores, 10 tablas; perfil con y sin ajustes propios | correcto |
 | `analogizer.bin`: líneas, giro y frecuencia, con los 112 ejemplos del formato | correcto |
 
 **No comprobado:**

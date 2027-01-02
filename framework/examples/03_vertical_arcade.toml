@@ -20,3 +20,4 @@ n64_players = 2
 
 [analogizer]
 menu = true             # VGA 640x480 is only reachable from the core menu
+profile = "vertical_arcade"   # Assets/analogizer/common/core_vertical_arcade.bin

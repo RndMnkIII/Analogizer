@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md)
 
-**Version 2.0.0** · [Changelog](CHANGELOG.md)
+**Version 2.1.0** · [Changelog](CHANGELOG.md)
 
 ## At a glance
 
@@ -37,6 +37,7 @@ Details in [docs/06](docs/06_architecture_and_status.md).
   and, as a separate bitstream, 800x600, 1024x768 and 720p.
 - **90° rotation** CW/CCW from 480i up.
 - **Lines, rotation and refresh rate** from `analogizer.bin`, with no options in the core menu. The core applies the rate.
+- **Button map** for the SNAC controllers and **core profiles**.
 
 ## Documentation
 
@@ -47,6 +48,7 @@ Details in [docs/06](docs/06_architecture_and_status.md).
 5. [SNAC controllers](docs/05_snac.md)
 6. [Architecture, verification and limits](docs/06_architecture_and_status.md)
 7. [Licenses and sources](docs/07_licenses_and_sources.md)
+8. [Button map and core profiles](docs/08_button_map_and_profiles.md)
 
 License: GPL-3.0-or-later. Some files in `rtl/vendor/` have other terms; `dualshock_controller.v` is free for
 non-commercial use only.

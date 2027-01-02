@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-**Versión 2.0.0** · [Registro de cambios](CHANGELOG.es.md)
+**Versión 2.1.0** · [Registro de cambios](CHANGELOG.es.md)
 
 ## De un vistazo
 
@@ -36,6 +36,7 @@ Detalle en [docs/06](docs/es/06_arquitectura_y_estado.md).
   y, en un bitstream aparte, 800x600, 1024x768 y 720p.
 - **Giro** de 90° CW/CCW a partir de 480i.
 - **Líneas, giro y frecuencia de refresco** de `analogizer.bin`, sin opciones en el menú del core. La frecuencia la aplica el core.
+- **Mapeo de botones** de los mandos SNAC y **perfiles por core**.
 
 ## Documentación
 
@@ -46,3 +47,4 @@ Detalle en [docs/06](docs/es/06_arquitectura_y_estado.md).
 5. [Mandos SNAC](docs/es/05_snac.md)
 6. [Arquitectura, verificación y límites](docs/es/06_arquitectura_y_estado.md)
 7. [Licencias y fuentes](docs/es/07_licencias_y_fuentes.md)
+8. [Mapeo de botones y perfiles por core](docs/es/08_mapeo_y_perfiles.md)

@@ -41,7 +41,7 @@ Si tu core ya usa una PSRAM, deja en `modes` solo los caminos nativos (`rgbs`, `
 6. APF:
    - `interact.json`: añade a `"variables"` los elementos de `interact_variables.json` (usa los ids
      200-203; cambia los que te choquen).
-   - `data.json`: añade a `"data_slots"` el objeto de `data_slot.json`.
+   - `data.json`: añade a `"data_slots"` los objetos de `data_slots.json`.
    - `core.json`: `"cartridge_adapter": 0` (con `-1` el puerto queda sin alimentación).
    - `core.json`: añade `"analogizer"` como **segundo** elemento de `platform_ids`, por ejemplo
      `["mi_plataforma", "analogizer"]`. El slot lo necesita para leer `Assets/analogizer/common/analogizer.bin`,

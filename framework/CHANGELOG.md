@@ -13,6 +13,22 @@
 The current version is in [`VERSION`](VERSION). Each change to the framework updates `VERSION`, both changelogs and both
 READMEs. A core should record the framework version it was built with.
 
+## 2.1.0 - 2027-01-02
+
+### Added
+
+- **Button map** for the SNAC controllers (A, B, X, Y, L1, R1, L2, R2) from `analogizer_map.bin`, common to all cores.
+- **Core profiles:** `core_<name>.bin`, with its own button map, settings and name. Turned on with `profile` in
+  `[analogizer]`.
+- `tools/make_analogizer_map.py` and `sim/run_map.sh`.
+
+### Changed
+
+- The generator writes `data_slots.json` (a list) instead of `data_slot.json`.
+
+**Updating a core:** give it a `profile`, generate it again and add slots 11 and 12 to `data.json`. Without those files on
+the card, everything works as in 2.0.0. Verified in simulation, not in Quartus or on hardware.
+
 ## 2.0.0 - 2027-01-02
 
 Lines, rotation and refresh rate are configured from `analogizer.bin`, with the
