@@ -674,6 +674,25 @@ window.AZ_CORES = [
   "first": "2026-12-27"
  },
  {
+  "n": "Sega Model 1",
+  "v": "",
+  "c": "fixed",
+  "s": [
+   "snes"
+  ],
+  "u": "https://github.com/RndMnkIII/Analogizer_openfpga-model1",
+  "o": {
+   "en": "RGBS (480i)",
+   "es": "RGBS (480i)"
+  },
+  "note": {
+   "en": "Test build, not tried on hardware yet and no release. Always RGBS, 480i at 15.12 kHz (some TVs may not lock), and two SNES pads. Does not read analogizer.bin.",
+   "es": "Build de prueba, sin probar en hardware y sin release. Siempre RGBS, 480i a 15,12 kHz (algunas teles pueden no engancharla), y dos mandos SNES. No lee analogizer.bin."
+  },
+  "latest": "",
+  "first": ""
+ },
+ {
   "n": "SpaceFish (Taito F3)",
   "v": "1.2.1-analogizer.3",
   "c": "file",
@@ -829,6 +848,25 @@ window.AZ_CORES = [
   },
   "latest": "2026-03-07",
   "first": "2026-02-19"
+ },
+ {
+  "n": "Quake II (PS/2 Lite)",
+  "v": "1.0.1",
+  "c": "pocket",
+  "s": [
+   "ps2kb"
+  ],
+  "u": "https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite",
+  "o": {
+   "en": "RGBS (240p)",
+   "es": "RGBS (240p)"
+  },
+  "note": {
+   "en": "Demo with reduced support: always RGBS 240p, PS/2 keyboard and mouse only (needs the blue212 level converter), no gamepads. Does not read analogizer.bin: set Analogizer PS/2 Lite to On in the core menu.",
+   "es": "Demo con soporte reducido: siempre RGBS 240p, solo teclado y ratón PS/2 (necesita el conversor de niveles blue212), sin mandos. No lee analogizer.bin: pon Analogizer PS/2 Lite en On en el menú del core."
+  },
+  "latest": "",
+  "first": ""
  },
  {
   "n": "PocketTyrian",

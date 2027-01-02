@@ -215,14 +215,15 @@ window.AZ = (function () {
 
   /* ---------- cores ----------
      Generated: edit docs/data/cores.json, not this file (tools/site/build.py writes cores-data.js).
-     c: 'pocket' = settings in the Pocket menu · 'file' = analogizer.bin · 'jt' = crtcfg.bin
+     c: 'pocket' = settings in the Pocket menu · 'file' = analogizer.bin · 'jt' = crtcfg.bin · 'fixed' = nothing to configure
      s: SNAC controller ids supported                                                        */
   const cores = window.AZ_CORES || [];
 
   const configLabel = {
     pocket: { en: 'Pocket menu', es: 'Menú de la Pocket' },
     file: { en: 'analogizer.bin', es: 'analogizer.bin' },
-    jt: { en: 'crtcfg.bin', es: 'crtcfg.bin' }
+    jt: { en: 'crtcfg.bin', es: 'crtcfg.bin' },
+    fixed: { en: 'Nothing to configure', es: 'Sin configuración' }
   };
 
   /* ---------- FAQ for the assistant ----------

@@ -1120,6 +1120,39 @@
       }
     },
     {
+      "name": "Sega Model 1",
+      "repo": "RndMnkIII/Analogizer_openfpga-model1",
+      "category": "arcade",
+      "config": "fixed",
+      "snac": [
+        "snes"
+      ],
+      "version": "",
+      "note": {
+        "en": "Test build, not tried on hardware yet and no release. Always RGBS, 480i at 15.12 kHz (some TVs may not lock), and two SNES pads. Does not read analogizer.bin.",
+        "es": "Build de prueba, sin probar en hardware y sin release. Siempre RGBS, 480i a 15,12 kHz (algunas teles pueden no engancharla), y dos mandos SNES. No lee analogizer.bin."
+      },
+      "page": {
+        "en": {
+          "name": "Sega Model 1",
+          "snac": "SNES, 2 players",
+          "gun": "",
+          "note": "Test build, not tried on hardware. Nothing to configure."
+        },
+        "es": {
+          "name": "Sega Model 1",
+          "snac": "SNES, 2 jugadores",
+          "gun": "",
+          "note": "Build de prueba, sin probar en hardware. No hay nada que configurar.",
+          "video": "RGBS (480i)"
+        }
+      },
+      "wiki": {
+        "snac": "SNES (test build)",
+        "video": "RGBS (480i)"
+      }
+    },
+    {
       "name": "SpaceFish (Taito F3)",
       "repo": "RndMnkIII/SpaceFish",
       "category": "arcade",
@@ -1337,6 +1370,39 @@
         "config": "[Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "SNES,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      }
+    },
+    {
+      "name": "Quake II (PS/2 Lite)",
+      "repo": "RndMnkIII/Quake2-Analogizer-PS2Lite",
+      "category": "native",
+      "config": "pocket",
+      "snac": [
+        "ps2kb"
+      ],
+      "version": "1.0.1",
+      "note": {
+        "en": "Demo with reduced support: always RGBS 240p, PS/2 keyboard and mouse only (needs the blue212 level converter), no gamepads. Does not read analogizer.bin: set Analogizer PS/2 Lite to On in the core menu.",
+        "es": "Demo con soporte reducido: siempre RGBS 240p, solo teclado y ratón PS/2 (necesita el conversor de niveles blue212), sin mandos. No lee analogizer.bin: pon Analogizer PS/2 Lite en On en el menú del core."
+      },
+      "page": {
+        "en": {
+          "name": "Quake II (PS/2 Lite)",
+          "snac": "PS/2 keyboard and mouse",
+          "gun": "",
+          "note": "Demo with reduced Analogizer support."
+        },
+        "es": {
+          "name": "Quake II (PS/2 Lite)",
+          "snac": "Teclado y ratón PS/2",
+          "gun": "",
+          "note": "Demo con soporte reducido de Analogizer.",
+          "video": "RGBS (240p)"
+        }
+      },
+      "wiki": {
+        "snac": "PS/2 keyboard and mouse",
+        "video": "RGBS (240p)"
       }
     },
     {
