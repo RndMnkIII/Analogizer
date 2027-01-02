@@ -73,7 +73,7 @@ def merge(cfg, rel):
         r = rel.get(c['repo'], {})
         base = f"https://github.com/{c['repo']}"
         cores.append(dict(c, version=c.get('pin_version') or r.get('version') or c.get('version', ''),
-                          url=c.get('url') or r.get('url') or (base if c.get('track') is False else base + '/releases'),
+                          url=c.get('url') or r.get('url') or (base + '/releases' if r else base),
                           latest=r.get('latest', ''), first=r.get('first', '')))
     return cores
 
@@ -154,7 +154,8 @@ def product(cores, lang):
     return ''.join(out)
 
 # ---------- wiki ----------
-CFG = {'pocket': ('Pocket Menu', 'pocket-menu'), 'file': ('Analogizer File', 'analogizer-file'), 'jt': ('JT Config File', 'jt-config-file')}
+CFG = {'pocket': ('Pocket Menu', 'pocket-menu'), 'file': ('Analogizer File', 'analogizer-file'), 'jt': ('JT Config File', 'jt-config-file'),
+       'fixed': ('Nothing to configure', '')}
 PAGE = 'https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them'
 
 def wiki(cores):
@@ -163,8 +164,9 @@ def wiki(cores):
     for c in cores:
         w = c.get('wiki', {})
         label, anchor = CFG[c['config']]
+        default = f'[{label}]({PAGE}#{anchor})' if anchor else label
         link = c['url'] if c['latest'] else w.get('link', c['url'])
-        config = w.get('config') or f'[{label}]({PAGE}#{anchor})'
+        config = w.get('config') or default
         snac = w.get('snac') or ', '.join(SNAC.get(x, GUN.get(x, x)) for x in c['snac'])
         out.append(f"| {link} | {c['version']} | {config} | {snac} | {w.get('video', '')} |")
     return '\n'.join(out) + '\n'

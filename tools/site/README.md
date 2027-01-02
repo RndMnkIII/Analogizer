@@ -14,7 +14,7 @@ Add an entry to `cores.json` and push to `main`:
   "snac": ["db15", "nes", "snes", "psx"], "note": { "en": "", "es": "" } }
 ```
 
-`category`: consoles, computers, arcade, native. `config`: pocket, file, jt.
+`category`: consoles, computers, arcade, native. `config`: pocket, file, jt, fixed (nothing to configure).
 Optional: `pin_version`, `url`, `"track": false` (do not read releases), `page` and `wiki` (own texts).
 
 Give your repos the `analogizer` topic: the Action opens an issue for any that is not listed.
