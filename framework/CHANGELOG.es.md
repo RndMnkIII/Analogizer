@@ -13,6 +13,33 @@
 La versión actual está en [`VERSION`](VERSION). Cada cambio del framework actualiza `VERSION`, los dos registros y los dos
 README. Conviene que cada core anote con qué versión del framework se generó.
 
+## 2.0.0 - 2027-01-02
+
+Las líneas, el giro y la frecuencia de refresco se configuran desde `analogizer.bin`, con el
+[formato](https://github.com/RndMnkIII/AnalogizerToolbox/blob/main/docs/analogizer-bin.es.md) de Analogizer Toolbox 1.2.0.
+
+### Añadido
+
+- **Líneas** (bits 21:20) y **giro** (23:22), sin opciones en el menú del core. 480p sale ahora también por RGBS y RGsB.
+- **Frecuencia de refresco** (25:24): salida `refresh_std` para que el core elija su reloj. El framework no cambia la
+  frecuencia por sí mismo.
+- `make_analogizer_bin.py`: opciones `--lines`, `--rotation` y `--refresh`.
+- `sim/run_file.sh`: los 112 ejemplos publicados con el formato, más el valor reservado 3.
+
+### Cambiado
+
+- El menú *Analog format* / *Analog rotate* solo se genera con `menu = true` en `[analogizer]`. Su valor 0 es ahora «lo que
+  diga `analogizer.bin`»; con un archivo anterior da lo mismo que antes.
+- VGA 640x480 necesita `menu = true`, porque no tiene código en el archivo. El generador avisa.
+
+### Corregido
+
+- Documentación: la tabla de bits daba mal las asignaciones 2 y 3.
+
+**Para actualizar un core:** vuelve a generarlo con `tools/analogizer_gen.py` y quita de `interact.json` las opciones 200 y
+201, o pon `menu = true` para conservarlas. `refresh_std` es un puerto nuevo; sin conectar, la frecuencia es la original.
+Verificado en simulación, no en Quartus ni en hardware.
+
 ## 1.0.1 - 2026-12-27
 
 ### Corregido

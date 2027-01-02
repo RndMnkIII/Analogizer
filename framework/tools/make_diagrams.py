@@ -58,7 +58,7 @@ def overview(L):
     s.card(30, 230, 150, 180, L("Tu juego", "Your game"), ["RGB, HS, VS", "blanking, ce_pix", L("jugadores", "players")])
     s.box(230, 100, 380, 470, BLUE)
     s.txt(420, 126, "framework  ·  analogizer_top", 15, BLUE, True, anchor="middle")
-    s.card(255, 145, 330, 62, "analogizer_config", [L("analogizer.bin + menú del core", "analogizer.bin + core menu")])
+    s.card(255, 145, 330, 62, "analogizer_config", [L("analogizer.bin (+ menú opcional)", "analogizer.bin (+ optional menu)")])
     s.card(255, 240, 330, 130, L("Vídeo", "Video"),
            ["mode_select · timing", L("framebuffer (PSRAM): 480i, 480p, VGA, giro", "framebuffer (PSRAM): 480i, 480p, VGA, rotation"),
             "video_out: RGBS, RGsB, YPbPr, Y/C,", "scandoubler"], AMBER)
@@ -103,14 +103,14 @@ def overview(L):
 
 def video(L):
     s = Svg(1200, 620, L("Del core al monitor: la salida de vídeo", "From the core to the screen: video output"),
-            L("El tipo de salida viene de analogizer.bin; el formato y el giro, del menú del core.",
-              "The output type comes from analogizer.bin; format and rotation from the core menu."))
+            L("La salida, las líneas y el giro vienen de analogizer.bin, que escribe Analogizer Toolbox.",
+              "Output, lines and rotation come from analogizer.bin, written by Analogizer Toolbox."))
     s.card(30, 250, 140, 100, L("Tu core", "Your core"), ["RGB + sync", "240p"])
     s.card(215, 250, 160, 100, "mode_select", [L("elige el camino", "picks the path")], BLUE)
     s.card(425, 110, 260, 90, L("Nativo", "Native"), ["240p, 15 kHz", "RGBS · RGsB · YPbPr · Y/C"], AMBER)
     s.card(425, 255, 260, 90, "Scandoubler", [L("31 kHz, scanlines, HQ2x", "31 kHz, scanlines, HQ2x"), L("sin giro", "no rotation")], AMBER)
     s.card(425, 400, 260, 120, "Frame buffer (PSRAM)",
-           ["480i (RGBS, RGsB, YPbPr, Y/C)", "480p (YPbPr) · VGA 640x480", L("giro 90° CW / CCW", "rotate 90° CW / CCW")], AMBER)
+           ["480i (RGBS, RGsB, YPbPr, Y/C)", "480p (RGBS, RGsB, YPbPr) · VGA", L("giro 90° CW / CCW", "rotate 90° CW / CCW")], AMBER)
     s.card(740, 250, 150, 100, "video_out", [L("codifica", "encodes"), L("6 bits por canal", "6 bits per channel")], BLUE)
     s.card(935, 250, 110, 100, "DAC", ["bank3", "bank2 + bank1"], AMBER)
     for y, a, b in ((105, "RGBS", L("SCART / CRT RGB", "SCART / RGB CRT")), (207, "RGsB · YPbPr", L("interruptor SOG en ON", "SOG switch ON")),

@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-**Versión 1.0.1** · [Registro de cambios](CHANGELOG.es.md)
+**Versión 2.0.0** · [Registro de cambios](CHANGELOG.es.md)
 
 ## De un vistazo
 
@@ -32,9 +32,10 @@ Detalle en [docs/06](docs/es/06_arquitectura_y_estado.md).
 
 - **Mandos SNAC:** DB15, NES, SNES, PC Engine y multitap (5), Master System, PSX (2, o 4 con multitap,
   digital/analógico, GunCon), N64 (4), teclado y ratón PS/2.
-- **Vídeo:** RGBS y RGsB (240p, 480i), YPbPr (240p, 480i, 480p), Y/C NTSC/PAL60, scandoubler, VGA 640x480
+- **Vídeo:** RGBS, RGsB e YPbPr (240p, 480i, 480p), Y/C NTSC/PAL60, scandoubler, VGA 640x480
   y, en un bitstream aparte, 800x600, 1024x768 y 720p.
 - **Giro** de 90° CW/CCW a partir de 480i.
+- **Líneas, giro y frecuencia de refresco** de `analogizer.bin`, sin opciones en el menú del core. La frecuencia la aplica el core.
 
 ## Documentación
 

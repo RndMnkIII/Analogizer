@@ -66,7 +66,7 @@ Qué hace el framework:
 |---|---|
 | 240p nativo | `csync = XNOR(hs, vs)`: durante VS quedan los HS invertidos. Serrado sencillo, sin igualaciones (como la mayoría de consolas y placas). Los anchos son los de tu core. |
 | 480i | Completo: igualación + serrado a media línea + igualación (generado por el framework). |
-| 480p (YPbPr) | 525 líneas, 6 líneas de VS con serrado a ritmo de línea, sync de dos niveles. |
+| 480p (RGBS, RGsB, YPbPr) | 525 líneas, 6 líneas de VS con serrado a ritmo de línea, sync de dos niveles. |
 | VGA/SVGA/720p | HS y VS separados con polaridad VESA; no hay serrado. |
 
 ## NTSC y PAL

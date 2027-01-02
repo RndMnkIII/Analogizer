@@ -17,3 +17,6 @@ rotation = true
 [snac]
 devices = ["db15", "nes", "snes", "psx", "guncon", "n64", "ps2"]
 n64_players = 2
+
+[analogizer]
+menu = true             # VGA 640x480 is only reachable from the core menu

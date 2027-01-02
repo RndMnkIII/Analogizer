@@ -3,6 +3,7 @@
 // Format (compatible with Analogizer Toolbox):
 //   [4:0] SNAC   [5] enabled   [9:6] assignment   [13:10] video
 //   [14] blank the Pocket screen   [15] OSD   [18:16] region
+//   [21:20] lines   [23:22] rotation   [25:24] refresh rate
 // With HONOR_ENABLE = 0 (as in the Ikari core) the output is always on and
 // without a file you get RGBS with no SNAC controller.
 `default_nettype none
@@ -24,7 +25,10 @@ module analogizer_config #(
     output wire [4:0]  snac_type,
     output wire [3:0]  assignment,
     output wire [3:0]  video_type,
-    output wire        blank_screen
+    output wire        blank_screen,
+    output wire [1:0]  lines, rotation, refresh,   // as written; see analogizer_file_video
+    // in clk_74a, for a core that changes clk itself to reach the refresh rate
+    output wire [31:0] cfg_74a
 );
     function automatic [31:0] swap(input [31:0] d);
         swap = bridge_endian_little ? d : {d[7:0], d[15:8], d[23:16], d[31:24]};
@@ -46,5 +50,9 @@ module analogizer_config #(
     assign assignment   = s[9:6];
     assign video_type   = s[13:10];
     assign blank_screen = s[14] & ena;
+    assign lines        = s[21:20];
+    assign rotation     = s[23:22];
+    assign refresh      = s[25:24];
+    assign cfg_74a      = cfg;
 endmodule
 `default_nettype wire

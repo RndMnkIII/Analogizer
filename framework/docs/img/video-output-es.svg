@@ -2,7 +2,7 @@
 <title>Del core al monitor: la salida de vídeo</title>
 <rect width="1200" height="620" fill="#0a0d12"/>
 <text x="30" y="46" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="27" fill="#e8edf4" font-weight="700" text-anchor="start">Del core al monitor: la salida de vídeo</text>
-<text x="30" y="73" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#8d99ab" font-weight="400" text-anchor="start">El tipo de salida viene de analogizer.bin; el formato y el giro, del menú del core.</text>
+<text x="30" y="73" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#8d99ab" font-weight="400" text-anchor="start">La salida, las líneas y el giro vienen de analogizer.bin, que escribe Analogizer Toolbox.</text>
 <rect x="30" y="250" width="140" height="100" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
 <text x="100.0" y="287.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">Tu core</text>
 <text x="100.0" y="306.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">RGB + sync</text>
@@ -21,7 +21,7 @@
 <rect x="425" y="400" width="260" height="120" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
 <text x="555.0" y="438.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">Frame buffer (PSRAM)</text>
 <text x="555.0" y="457.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">480i (RGBS, RGsB, YPbPr, Y/C)</text>
-<text x="555.0" y="474.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">480p (YPbPr) · VGA 640x480</text>
+<text x="555.0" y="474.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">480p (RGBS, RGsB, YPbPr) · VGA</text>
 <text x="555.0" y="491.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">giro 90° CW / CCW</text>
 <rect x="740" y="250" width="150" height="100" rx="9" fill="#121820" stroke="#2f6bff" stroke-width="1.5"/>
 <text x="815.0" y="287.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#2f6bff" font-weight="700" text-anchor="middle">video_out</text>
