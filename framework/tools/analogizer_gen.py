@@ -66,7 +66,7 @@ def load(path):
         "core": {"name", "sys_clock_hz", "video_clock_hz"},
         "game": {"width", "height", "pixel_clock_hz", "refresh_hz", "aspect", "vertical"},
         "video": {"modes", "hd", "rotation", "overscan_percent", "colorburst"},
-        "snac": {"devices", "n64_players", "n64_stick_dpad", "stick_dpad", "code_sms", "code_psx_multitap",
+        "snac": {"devices", "n64_players", "n64_stick_dpad", "stick_dpad", "analog", "code_sms", "code_psx_multitap",
                  "code_psx_multitap_analog", "gun_x_org", "gun_y_org", "button_map"},
         "analogizer": {"honor_enable", "config_address", "menu", "profile"},
     }
@@ -276,6 +276,8 @@ def build(c):
     axes = snac.get("stick_dpad", [])
     need(isinstance(axes, list) and set(axes) <= {"lx", "ly", "rx", "ry"}, "snac.stick_dpad is a list of lx, ly, rx, ry")
     stick = sum(1 << i for i, x in enumerate(("lx", "ly", "rx", "ry")) if x in axes)
+    analog = bool(snac.get("analog", False))
+    need(not (analog and axes), "snac.analog = true: the game uses the axes as such, leave stick_dpad out")
     profile = an.get("profile", "")
     need(isinstance(profile, str) and re.fullmatch(r"[a-z0-9_]{0,22}", profile),
          "analogizer.profile: lower case letters, digits and _, 22 at most (the Pocket allows 31 in a file name)")
@@ -289,7 +291,7 @@ def build(c):
         n64dpad=bool(snac.get("n64_stick_dpad", False)), gunx=int(snac.get("gun_x_org", 82)),
         guny=int(snac.get("gun_y_org", 21)), honor=bool(an.get("honor_enable", False)), cfg_addr=cfg_addr,
         menu=menu, rate_ok=rate_ok, bmap=bool(snac.get("button_map", bool(devs))),
-        profile=profile, stick=stick,
+        profile=profile, stick=stick, analog=analog,
         ntsc_inc=round(FSC_NTSC * 2 ** 40 / f_vo), pal_inc=round(FSC_PAL * 2 ** 40 / f_vo),
         line_length=w,
     )
@@ -476,7 +478,7 @@ def gen_hook(p):
         "bridge_rd_hit": "analogizer_rd_hit", "bridge_rd_data": "analogizer_rd_data",
         "ce_pix": "core_ce_pix", "r": "core_r", "g": "core_g", "b": "core_b", "hs": "core_hs",
         "vs": "core_vs", "hblank": "core_hblank", "vblank": "core_vblank",
-        "gun_game": "1'b0", "gun_cal_btn": "1'b0", "gun_adj_btn": "5'd0",
+        "stick_analog": "1'b1" if p["analog"] else "1'b0", "gun_game": "1'b0", "gun_cal_btn": "1'b0", "gun_adj_btn": "5'd0",
         "cram0_ce_n": "cram0_ce0_n", "cram1_ce_n": "cram1_ce0_n",
     }
     for i in range(1, 5):

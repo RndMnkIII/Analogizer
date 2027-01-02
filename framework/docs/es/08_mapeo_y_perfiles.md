@@ -39,7 +39,9 @@ reservados y dejan el botón como está. `76543210` es «sin cambios» dicho a p
 
 ### Sticks
 
-Qué ejes mueven **además** la cruceta. Al core le siguen llegando como ejes analógicos.
+Qué ejes mueven la cruceta, para juegos de control digital. **Mientras el juego usa los ejes como analógicos** (entrada
+`stick_analog` a 1), ninguno se convierte en cruceta, diga lo que diga esta entrada. Así un mapa común no estropea un juego
+de volante o de palanca analógica.
 
 | Bit | 7 | 3 | 2 | 1 | 0 |
 |---|---|---|---|---|---|
@@ -70,11 +72,14 @@ perfil no puede apagar Analogizer solo para ese core: el bit 5 a 0 significa «s
 ```toml
 [snac]
 button_map = true        # por defecto, si hay mandos
+# analog = true         # el juego usa los ejes como tales: nunca pasan a la cruceta
 stick_dpad = ["lx"]      # ejes que mueven la cruceta en los mandos analógicos si el usuario no dice nada
 
 [analogizer]
 profile = "mi_core"      # core_mi_core.bin; minúsculas, cifras y _, hasta 22
 ```
+
+Si el juego puede leer los ejes o la cruceta según una opción del menú, conecta esa opción a `stick_analog`.
 
 Elige un nombre único y no lo cambies entre versiones: los usuarios perderían su perfil. Añade a `data.json` todos los
 elementos de `data_slots.json`.

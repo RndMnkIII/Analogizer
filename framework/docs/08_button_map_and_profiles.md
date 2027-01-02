@@ -39,7 +39,9 @@ and leave the button as it is. `76543210` is "no change" on purpose: in a profil
 
 ### Sticks
 
-Which axes **also** move the d-pad. The core still gets them as analog axes.
+Which axes move the d-pad, for games with digital controls. **While the game uses the axes as analog** (input `stick_analog`
+at 1) none of them turns into the d-pad, whatever this entry says. A common map therefore cannot spoil a game with a
+steering wheel or an analog lever.
 
 | Bit | 7 | 3 | 2 | 1 | 0 |
 |---|---|---|---|---|---|
@@ -71,11 +73,14 @@ matter. A profile cannot turn Analogizer off for one core only: bit 5 at 0 means
 ```toml
 [snac]
 button_map = true        # the default, if there are controllers
+# analog = true         # the game uses the axes as such: they never become the d-pad
 stick_dpad = ["lx"]      # axes that move the d-pad on analog controllers if the user says nothing
 
 [analogizer]
 profile = "my_core"      # core_my_core.bin; lower case, digits and _, up to 22
 ```
+
+If the game can read the axes or the d-pad depending on a menu option, connect that option to `stick_analog`.
 
 Choose a unique name and keep it from one version to the next, or users lose their profile. Add every item of
 `data_slots.json` to `data.json`.

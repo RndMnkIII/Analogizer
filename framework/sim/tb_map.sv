@@ -10,10 +10,11 @@ module tb;
     wire [31:0] p1, p2, p3, p4;
     wire [15:0] p5;
     reg [31:0] pocket = 32'h1000_0000;
+    reg        analog = 0;
     analogizer dut (.clk(clk), .clk_vo(clk), .clk_74a(clk74), .reset_n(1'b1), .pll_locked(1'b1),
                     .bridge_endian_little(1'b0), .bridge_addr(addr), .bridge_rd(1'b0), .bridge_wr(wr), .bridge_wr_data(wdata),
                     .cont1_key(pocket), .cont2_key(pocket), .cont3_key(pocket), .cont4_key(pocket),
-                    .p1_key(p1), .p2_key(p2), .p3_key(p3), .p4_key(p4), .p5_key(p5), .video_type(vt), .refresh_std(rate));
+                    .stick_analog(analog), .p1_key(p1), .p2_key(p2), .p3_key(p3), .p4_key(p4), .p5_key(p5), .video_type(vt), .refresh_std(rate));
 
     reg [7:0]  file [0:255];
     wire [3:0] vt;
@@ -109,7 +110,13 @@ module tb;
         settings(5'h15, 5); sticks("N64, common file: as World Rally", 4'b0001);
         settings(5'h11, 5); sticks("PSX digital, common file: none", 4'b0000);
         settings(5'h13, 5); sticks("PSX analog, not in the common file", 4'b0000);
+        analog = 1;
+        settings(5'h15, 5); sticks("N64, file says LX, analog game", 4'b0000);
+        settings(5'h13, 5); sticks("PSX analog, analog game", 4'b0000);
+        settings(5'h11, 5); sticks("PSX digital, file says none, analog game", 4'b0000);
         load("build/map_core.hex", 32'hF7000200, 64);
+        settings(5'h13, 5); sticks("PSX analog, file says RX RY, analog game", 4'b0000);
+        analog = 0; repeat (200) @(posedge clk74);
         sticks("PSX analog, this core: right stick", 4'b1100);
         settings(5'h03, 5); core_snes = table_[3]; sweep("SNES in both files: the one of this core", table_[3]);
         load("build/map_common.hex", 32'hF7000100, 64);              // now in the other order

@@ -19,6 +19,7 @@ README. Conviene que cada core anote con qué versión del framework se generó.
 
 - **Mapeo de botones** de los mandos SNAC (A, B, X, Y, L1, R1, L2, R2) desde `analogizer_map.bin`, común a todos los cores. Un mapa por tipo de mando, siempre uno a uno.
 - **Sticks:** qué ejes mueven la cruceta, también por tipo de mando. `stick_dpad` en `[snac]` da el valor del core.
+  Con `stick_analog` a 1 (el juego usa los ejes como tales) ninguno pasa a la cruceta.
 - **Perfiles por core:** `core_<nombre>.bin`, con mapeo, ajustes y nombre propios. Se activa con `profile` en `[analogizer]`.
 - `tools/make_analogizer_map.py` y `sim/run_map.sh`.
 

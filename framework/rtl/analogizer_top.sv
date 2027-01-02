@@ -66,6 +66,7 @@ module analogizer_top #(
     // controllers: Pocket ones in, merged ones out (clk_74a)
     input  wire [31:0] cont1_key, cont2_key, cont3_key, cont4_key,
     input  wire [31:0] cont1_joy, cont2_joy, cont3_joy, cont4_joy,
+    input  wire        stick_analog,          // 1: the game is using the sticks as analog axes (quasi-static, any clock)
     output reg  [31:0] p1_key, p2_key, p3_key, p4_key,
     output reg  [31:0] p1_joy, p2_joy, p3_joy, p4_joy,
     output reg  [15:0] p5_key,                // PC Engine multitap
@@ -335,12 +336,15 @@ module analogizer_top #(
     function automatic [31:0] joy_of(input [31:0] j);
         joy_of = n64_s ? {16'h8080, n64_axis(j[15:8]), n64_axis(j[7:0])} : j;
     endfunction
-    // stick -> d-pad, axis by axis: what the user chose for this controller; otherwise, both axes of
-    // the left stick in digital mode and the axes the core chose (STICK_DPAD) in analog mode
+    // stick -> d-pad, axis by axis. Never while the game uses the axes as such. Otherwise, what the
+    // user chose for this controller; if nothing, both axes of the left stick in digital mode and
+    // the axes the core chose (STICK_DPAD) in analog mode
+    wire an_s;
+    analogizer_sync u_an (.clk(clk_74a), .i(stick_analog), .o(an_s));
     function automatic [15:0] pad_of(input [15:0] k, input [31:0] j, input [4:0] a);
         reg [3:0] m;
         begin
-            m = a[4] ? a[3:0] : !st_s ? 4'b0011 : STICK_DPAD | {2'b00, {2{n64_s && N64_STICK_DPAD}}};
+            m = (an_s && st_s) ? 4'b0000 : a[4] ? a[3:0] : !st_s ? 4'b0011 : STICK_DPAD | {2'b00, {2{n64_s && N64_STICK_DPAD}}};
             pad_of = k | {12'd0, (m[0] && j[7:0]   > 8'hC0) || (m[2] && j[23:16] > 8'hC0),
                                  (m[0] && j[7:0]   < 8'h40) || (m[2] && j[23:16] < 8'h40),
                                  (m[1] && j[15:8]  > 8'hC0) || (m[3] && j[31:24] > 8'hC0),
