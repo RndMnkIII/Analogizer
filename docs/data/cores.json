@@ -1,4 +1,5 @@
 {
+  "caps_version": 1,
   "exclude": [
     "RndMnkIII/OpenFPGA_BAZSET"
   ],
@@ -37,7 +38,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "PSX (native): digital, DualShock (rumble), NeGcon, mouse, Multitap (up to 8 players); real memory cards / PocketStation; G-Con45 needs [sync cable](https://analogizer-fpga.com/products/analogizer-psx-snac-sync-cable)",
         "video": "RGBS,RGsB,YPbPr (480p option),Y/C,RGBHV"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "MIRLO64",
@@ -71,7 +73,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "N64 (native) needs a [N64 cable harness](https://analogizer-fpga.com/en/products/n64-snac-cable-harness-for-analogizer)",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "NES",
@@ -110,7 +113,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES/Zapper,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "SNES",
@@ -148,7 +152,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "SMS",
@@ -190,7 +195,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)*",
         "snac": "DB15,NES,SNES,PCEngine,PSX,N64,SEGA SMS, Light Phaser & Genesis",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "Genesis",
@@ -228,7 +234,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "PC Engine",
@@ -266,7 +273,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "PC Engine CD",
@@ -304,7 +312,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "Neo Geo",
@@ -342,6 +351,24 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "neogeo",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd",
+          "hq2x"
+        ],
+        "picture": {
+          "ypbpr": [
+            "480i",
+            "480p"
+          ]
+        }
       }
     },
     {
@@ -380,7 +407,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "Game Boy / Game Boy Color",
@@ -419,7 +447,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "DB15,NES,SNES,PSX,N64,PCEngine (multitap, SGB)",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV (240p 1x/1.5x/5:3, 480i 3x, 480p/VGA 3x)"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "Amiga",
@@ -458,7 +487,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "PS/2 Keyb. & Mouse,DB15,NES,SNES,PCEngine",
         "video": "RGBS,RGsB,YPbPr; Y/C (separate Amiga_Analogizer_YC core)"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "Commodore 64",
@@ -499,7 +529,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "PS/2 Keyb. & Mouse,DB15,NES,SNES,PCEngine,PSX,N64,SEGA",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "computer-msx",
@@ -538,7 +569,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "MSX2",
@@ -577,7 +609,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "JT cores (jtcores)",
@@ -615,7 +648,8 @@
         "snac": "DB15,NES,SNES,PCEngine",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
       },
-      "track": false
+      "track": false,
+      "reads": "none"
     },
     {
       "name": "RallyX",
@@ -653,7 +687,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "XaindSleena",
@@ -694,6 +729,24 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX,N64",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV (480i/480p for YPbPr TVs)"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "xaindsleena",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd",
+          "hq2x"
+        ],
+        "picture": {
+          "ypbpr": [
+            "480i",
+            "480p"
+          ]
+        }
       }
     },
     {
@@ -732,7 +785,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "Atari System 1",
@@ -769,7 +823,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "Gauntlet",
@@ -806,7 +861,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "irem_m92",
@@ -843,7 +899,8 @@
         "config": "[Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine",
         "video": "RGBS,RGsB,YPbPr*,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "Alpha Mission",
@@ -884,6 +941,27 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX,N64",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV + 90° rotation (480i, 480p, SVGA)"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "alphamission",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd",
+          "hq2x"
+        ],
+        "picture": {
+          "rgbs": [
+            "480i+rot"
+          ],
+          "ypbpr": [
+            "480i+rot",
+            "480p+rot"
+          ]
+        }
       }
     },
     {
@@ -924,6 +1002,30 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "PS/2 Keyb.,DB15,NES,SNES,PSX,N64",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV + 90° rotation (480i, 480p, SVGA)"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "ikariwarriors",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd",
+          "hq2x"
+        ],
+        "picture": {
+          "rgbs": [
+            "480i+rot"
+          ],
+          "rgsb": [
+            "480i+rot"
+          ],
+          "ypbpr": [
+            "480i+rot",
+            "480p+rot"
+          ]
+        }
       }
     },
     {
@@ -963,6 +1065,34 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "DB15,NES,SNES,PSX,N64",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV + 90° rotation (480i, 480p, SVGA)"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "toaplan68k",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd",
+          "hq2x"
+        ],
+        "picture": {
+          "rgbs": [
+            "480i",
+            "480i+rot"
+          ],
+          "rgsb": [
+            "480i",
+            "480i+rot"
+          ],
+          "ypbpr": [
+            "480i",
+            "480p",
+            "480i+rot",
+            "480p+rot"
+          ]
+        }
       }
     },
     {
@@ -1003,6 +1133,19 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "DB15,NES,SNES,PCEngine,PSX,N64, GunCon (Line of Fire, needs [sync cable](https://analogizer-fpga.com/products/analogizer-psx-snac-sync-cable))",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "segaxboard",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd",
+          "hq2x"
+        ],
+        "picture": {}
       }
     },
     {
@@ -1042,6 +1185,24 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "DB15,NES,SNES,PCEngine,PSX,N64",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "worldrally",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd",
+          "hq2x"
+        ],
+        "picture": {
+          "ypbpr": [
+            "480i",
+            "480p"
+          ]
+        }
       }
     },
     {
@@ -1081,6 +1242,24 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "DB15,NES,SNES,PCEngine,PSX,N64",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "worldrally2",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd",
+          "hq2x"
+        ],
+        "picture": {
+          "ypbpr": [
+            "480i",
+            "480p"
+          ]
+        }
       }
     },
     {
@@ -1117,6 +1296,27 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "PSX (multitap),N64",
         "video": "RGBS,RGsB,YPbPr (Y/C and RGBHV in some games)"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "system32",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd"
+        ],
+        "picture": {
+          "ypbpr": [
+            "480p"
+          ]
+        },
+        "some_games": [
+          "yc",
+          "sd",
+          "480p"
+        ]
       }
     },
     {
@@ -1150,7 +1350,8 @@
       "wiki": {
         "snac": "SNES (test build)",
         "video": "RGBS (480i)"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "SpaceFish (Taito F3)",
@@ -1187,6 +1388,16 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "DB15,NES,SNES,PSX",
         "video": "RGBS,RGsB"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "spacefish",
+        "video": [
+          "rgbs",
+          "rgsb"
+        ],
+        "picture": {},
+        "sticks": false
       }
     },
     {
@@ -1226,6 +1437,23 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#analogizer-file)",
         "snac": "DB15,NES,SNES,PCEngine,PSX,N64",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "mk2",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd"
+        ],
+        "picture": {
+          "ypbpr": [
+            "480i",
+            "480p"
+          ]
+        }
       }
     },
     {
@@ -1252,6 +1480,19 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "PS/2 Keyb.,DB15,NES,SNES,PCEngine,PSX,N64",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
+      },
+      "reads": "settings",
+      "caps": {
+        "id": "mirax",
+        "video": [
+          "rgbs",
+          "rgsb",
+          "ypbpr",
+          "yc",
+          "sd",
+          "hq2x"
+        ],
+        "picture": {}
       }
     },
     {
@@ -1276,7 +1517,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "Tecmo",
@@ -1300,7 +1542,8 @@
         "config": "[Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "DB15,NES,SNES,PCEngine,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "settings"
     },
     {
       "name": "PocketDoom",
@@ -1335,7 +1578,8 @@
         "config": "[Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "SNES,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "PocketQuake",
@@ -1370,7 +1614,8 @@
         "config": "[Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "SNES,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "Quake II (PS/2 Lite)",
@@ -1403,7 +1648,8 @@
       "wiki": {
         "snac": "PS/2 keyboard and mouse",
         "video": "RGBS (240p)"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "PocketTyrian",
@@ -1438,7 +1684,8 @@
         "config": "[Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "SNES,PSX",
         "video": "RGBS,RGsB,YPbPr,Y/C,RGBHV"
-      }
+      },
+      "reads": "none"
     },
     {
       "name": "ScummVM",
@@ -1458,7 +1705,8 @@
         "config": "[Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu)",
         "snac": "PSX",
         "video": "RGBHV"
-      }
+      },
+      "reads": "none"
     }
   ]
 }

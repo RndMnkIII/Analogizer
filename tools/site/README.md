@@ -20,6 +20,23 @@ Optional: `pin_version`, `url`, `"track": false` (do not read releases), `page` 
 Give your repos the `analogizer` topic: the Action opens an issue for any that is not listed.
 Repos in `exclude` never show up.
 
+## What a core can do
+
+`reads` is required. `caps` is for the cores Analogizer Toolbox offers in its profiles: it only lets the user choose what is
+listed here, so put only what the core really does. If you do not know, leave it out.
+
+New fields and values may be added at any time: a program that reads this file leaves alone what it does not know.
+`caps_version` only changes if the meaning of something that exists changes.
+
+| Field | Value |
+|---|---|
+| `reads` | `none`: does not read `analogizer.bin`. `settings`: video, SNAC and assignment. `lines`: also lines, rotation and rate (framework 2.0). `profile`: also button maps and profiles (framework 2.1) |
+| `caps.id` | name of its profile: `core_<id>.bin`. Do not change it |
+| `caps.video` | `rgbs`, `rgsb`, `ypbpr`, `yc`, `sd` (scandoubler 0-75 %), `hq2x` |
+| `caps.picture` | for `rgbs`, `rgsb` and `ypbpr`: `480i`, `480p`, `480i+rot`, `480p+rot`. Native is always there |
+| `caps.some_games` | the ones only some games have |
+| `caps.sticks` | `false` if it does not read the sticks of the controllers |
+
 ## New releases
 
 The Action **Update cores** runs every 6 hours, or by hand from the Actions tab.
