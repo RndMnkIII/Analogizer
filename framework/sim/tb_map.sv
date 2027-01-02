@@ -20,6 +20,7 @@ module tb;
     wire       rate;
     reg [31:0] table_ [0:31];
     integer errors = 0, tests = 0, t0, lat;
+    reg [31:0] common_n64, core_snes;
     string nm [0:7] = '{"A", "B", "X", "Y", "L1", "R1", "L2", "R2"};
 
     task put(input [31:0] a, input [31:0] file_bytes);       // first byte of the file in [31:24]
@@ -43,7 +44,7 @@ module tb;
     function automatic [7:0] model(input [31:0] w, input [7:0] k);
         for (int d = 0; d < 8; d++) begin
             reg [3:0] f; f = w[4*d +: 4];
-            model[d] = w == 0 || f > 8 ? k[d] : f == 8 ? 1'b0 : k[f[2:0]];
+            model[d] = w == 0 || f > 7 ? k[d] : k[f[2:0]];
         end
     endfunction
     task eq(input string what, input [31:0] got, input [31:0] want);
@@ -75,25 +76,45 @@ module tb;
         $display("       controller %-2s -> core%s", nm[b], s == "" ? " nothing" : s);
     endtask
 
+    // one axis at a time, both ways: which ones move the d-pad. want = {RY, RX, LY, LX}
+    task sticks(input string what, input [3:0] want);
+        integer e0; e0 = errors;
+        force dut.u_top.k1 = 16'h0;
+        for (int a = 0; a < 4; a++) for (int s = 0; s < 2; s++) begin
+            reg [31:0] j;
+            j = 32'h80808080; j[8*a +: 8] = s ? 8'hF0 : 8'h10;
+            force dut.u_top.j1 = j; repeat (90) @(posedge clk74);
+            eq({what, " axis"}, p1[3:0], !want[a] ? 4'h0 : a & 1 ? (s ? 4'h2 : 4'h1) : (s ? 4'h8 : 4'h4));
+        end
+        force dut.u_top.j1 = 32'h80808080;
+        $display("  %s sticks, %-38s LX %0d LY %0d RX %0d RY %0d", errors == e0 ? "ok " : "ERR", what, want[0], want[1], want[2], want[3]);
+    endtask
+
     initial begin
         force dut.u_top.j1 = 32'h80808080; force dut.u_top.j2 = 32'h80808080;
         force dut.u_top.j3 = 32'h80808080; force dut.u_top.j4 = 32'h80808080;
         force dut.u_top.k5 = 16'h0;
+        settings(5'h15, 5); sticks("N64, no file: the core reads them", 4'b0000);
+        settings(5'h11, 5); sticks("PSX digital, no file", 4'b0011);
         settings(5'h03, 5);
         sweep("no file", 32'h0);
-        load("build/map_common.hex", 32'hF7000100, 31);
+        load("build/map_common.hex", 32'hF7000100, 63);
         sweep("file cut short: ignored", 32'h0);
-        load("build/map_common.hex", 32'hF7000100, 32);
+        load("build/map_common.hex", 32'hF7000100, 64);
         sweep("common file, SNES", table_[3]);
         for (int b = 0; b < 8; b++) press(b);
-        settings(5'h15, 5); sweep("common file, N64", table_[21]);
+        settings(5'h15, 5); common_n64 = table_[21]; sweep("common file, N64", table_[21]);
         settings(5'h01, 5); sweep("common file, DB15 (not in the file)", table_[1]);
         settings(5'h13, 5); sweep("reserved values", table_[19]);
+        settings(5'h15, 5); sticks("N64, common file: as World Rally", 4'b0001);
+        settings(5'h11, 5); sticks("PSX digital, common file: none", 4'b0000);
+        settings(5'h13, 5); sticks("PSX analog, not in the common file", 4'b0000);
         load("build/map_core.hex", 32'hF7000200, 64);
-        settings(5'h03, 5); sweep("SNES in both files: the one of this core", table_[3]);
-        load("build/map_common.hex", 32'hF7000100, 32);              // now in the other order
-        settings(5'h03, 5); sweep("  the same, loaded in the other order", 32'h76450123);
-        settings(5'h15, 5); sweep("N64 only in the common file", table_[21]);
+        sticks("PSX analog, this core: right stick", 4'b1100);
+        settings(5'h03, 5); core_snes = table_[3]; sweep("SNES in both files: the one of this core", table_[3]);
+        load("build/map_common.hex", 32'hF7000100, 64);              // now in the other order
+        settings(5'h03, 5); sweep("  the same, loaded in the other order", core_snes);
+        settings(5'h15, 5); sweep("N64 only in the common file", common_n64);
         settings(5'h13, 5); sweep("PSX: this core asks for no change", 32'h0);
         eq("profile without settings: video of analogizer.bin", vt, 0);
         eq("profile without settings: assignment 5", dut.u_top.cfg_assign, 5);
@@ -104,7 +125,7 @@ module tb;
         eq("profile with settings: 480i", dut.u_top.file_lines, 1);
         eq("profile with settings: standard rate", rate, 1);
         eq("profile with settings: controller N64", dut.u_top.snac_type, 5'h15);
-        sweep("  N64 of the profile, map of the common file", 32'h67542310);
+        sweep("  N64 of the profile, map of the common file", common_n64);
         put(32'hF7000280, 32'h0); repeat (200) @(posedge clk74);       // settings of the profile off
         eq("back to analogizer.bin: video", vt, 0);
         eq("back to analogizer.bin: controller", dut.u_top.snac_type, 5'h03);

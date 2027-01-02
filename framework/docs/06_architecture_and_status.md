@@ -45,7 +45,7 @@ sim/run_top_hd.sh      # complete module of example 04 (HD profile)
 | 480i: 6 + 6 + 6 vertical pulses and 262.5 lines per field | correct |
 | Complete module: mode changes, SNES pad, assignment, screen blanking | correct |
 | SNES, SMS, PSX multitap with controller models | correct |
-| Button map: 256 button combinations on 4 players, 10 tables; profile with and without its own settings | correct |
+| Button map: 256 button combinations on 4 players, 11 tables; stick axes; profile with and without its own settings | correct |
 | `analogizer.bin`: lines, rotation and rate, with the 112 examples of the format | correct |
 
 **Not checked:**

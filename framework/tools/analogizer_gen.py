@@ -66,7 +66,7 @@ def load(path):
         "core": {"name", "sys_clock_hz", "video_clock_hz"},
         "game": {"width", "height", "pixel_clock_hz", "refresh_hz", "aspect", "vertical"},
         "video": {"modes", "hd", "rotation", "overscan_percent", "colorburst"},
-        "snac": {"devices", "n64_players", "n64_stick_dpad", "code_sms", "code_psx_multitap",
+        "snac": {"devices", "n64_players", "n64_stick_dpad", "stick_dpad", "code_sms", "code_psx_multitap",
                  "code_psx_multitap_analog", "gun_x_org", "gun_y_org", "button_map"},
         "analogizer": {"honor_enable", "config_address", "menu", "profile"},
     }
@@ -273,6 +273,9 @@ def build(c):
         warn.append(f"the game runs at {fps:g} Hz: connect refresh_std and change the clock to reach 59.94 Hz. "
                     "If you leave it unconnected, say in your documentation that the rate is always the original.")
 
+    axes = snac.get("stick_dpad", [])
+    need(isinstance(axes, list) and set(axes) <= {"lx", "ly", "rx", "ry"}, "snac.stick_dpad is a list of lx, ly, rx, ry")
+    stick = sum(1 << i for i, x in enumerate(("lx", "ly", "rx", "ry")) if x in axes)
     profile = an.get("profile", "")
     need(isinstance(profile, str) and re.fullmatch(r"[a-z0-9_]{0,22}", profile),
          "analogizer.profile: lower case letters, digits and _, 22 at most (the Pocket allows 31 in a file name)")
@@ -286,7 +289,7 @@ def build(c):
         n64dpad=bool(snac.get("n64_stick_dpad", False)), gunx=int(snac.get("gun_x_org", 82)),
         guny=int(snac.get("gun_y_org", 21)), honor=bool(an.get("honor_enable", False)), cfg_addr=cfg_addr,
         menu=menu, rate_ok=rate_ok, bmap=bool(snac.get("button_map", bool(devs))),
-        profile=profile,
+        profile=profile, stick=stick,
         ntsc_inc=round(FSC_NTSC * 2 ** 40 / f_vo), pal_inc=round(FSC_PAL * 2 ** 40 / f_vo),
         line_length=w,
     )
@@ -338,7 +341,7 @@ def parameters(p):
            ("PAL_PHASE_INC", f"40'd{p['pal_inc']}"),
            ("COLORBURST_RANGE", "{7'd%d, 10'd%d, 10'd%d}" % tuple(p["cb"]))]
     pr += [(k, b(v)) for k, v in p["sen"].items()]
-    pr += [("N64_PADS", p["n64p"]), ("N64_STICK_DPAD", b(p["n64dpad"])), ("EN_MAP", b(p["bmap"])), ("EN_PROFILE", b(p["profile"])),
+    pr += [("N64_PADS", p["n64p"]), ("N64_STICK_DPAD", b(p["n64dpad"])), ("STICK_DPAD", f"4'b{p['stick']:04b}"), ("EN_MAP", b(p["bmap"])), ("EN_PROFILE", b(p["profile"])),
            ("CODE_SMS", f"5'h{p['codes'][0]:02X}"), ("CODE_PSXM", f"5'h{p['codes'][1]:02X}"),
            ("CODE_PSXM_A", f"5'h{p['codes'][2]:02X}"), ("GUN_X_ORG", p["gunx"]), ("GUN_Y_ORG", p["guny"])]
     return pr

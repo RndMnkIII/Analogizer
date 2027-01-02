@@ -45,7 +45,7 @@ sim/run_top_hd.sh      # módulo completo del ejemplo 04 (perfil HD)
 | 480i: 6 + 6 + 6 pulsos verticales y 262,5 líneas por campo | correcto |
 | Módulo completo: cambio de modos, mando SNES, asignación, apagado de pantalla | correcto |
 | SNES, SMS, multitap PSX con modelos de mando | correcto |
-| Mapeo: 256 combinaciones de botones en 4 jugadores, 10 tablas; perfil con y sin ajustes propios | correcto |
+| Mapeo: 256 combinaciones de botones en 4 jugadores, 11 tablas; ejes de los sticks; perfil con y sin ajustes propios | correcto |
 | `analogizer.bin`: líneas, giro y frecuencia, con los 112 ejemplos del formato | correcto |
 
 **No comprobado:**

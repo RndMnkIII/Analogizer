@@ -17,7 +17,8 @@ READMEs. A core should record the framework version it was built with.
 
 ### Added
 
-- **Button map** for the SNAC controllers (A, B, X, Y, L1, R1, L2, R2) from `analogizer_map.bin`, common to all cores.
+- **Button map** for the SNAC controllers (A, B, X, Y, L1, R1, L2, R2) from `analogizer_map.bin`, common to all cores. One map per controller type, always one to one.
+- **Sticks:** which axes move the d-pad, also per controller type. `stick_dpad` in `[snac]` is the default of the core.
 - **Core profiles:** `core_<name>.bin`, with its own button map, settings and name. Turned on with `profile` in
   `[analogizer]`.
 - `tools/make_analogizer_map.py` and `sim/run_map.sh`.
