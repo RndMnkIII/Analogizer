@@ -111,6 +111,13 @@
     "url": "https://github.com/RndMnkIII/MiraxPocket/releases/tag/0.3",
     "version": "0.3"
   },
+  "RndMnkIII/Quake2-Analogizer-PS2Lite": {
+    "first": "2026-12-30",
+    "latest": "2026-12-31",
+    "prerelease": false,
+    "url": "https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite/releases/tag/v1.0.1",
+    "version": "1.0.1"
+  },
   "RndMnkIII/SpaceFish": {
     "first": "2026-12-20",
     "latest": "2026-12-20",

@@ -856,7 +856,7 @@ window.AZ_CORES = [
   "s": [
    "ps2kb"
   ],
-  "u": "https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite",
+  "u": "https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite/releases/tag/v1.0.1",
   "o": {
    "en": "RGBS (240p)",
    "es": "RGBS (240p)"
@@ -865,8 +865,8 @@ window.AZ_CORES = [
    "en": "Demo with reduced support: always RGBS 240p, PS/2 keyboard and mouse only (needs the blue212 level converter), no gamepads. Does not read analogizer.bin: set Analogizer PS/2 Lite to On in the core menu.",
    "es": "Demo con soporte reducido: siempre RGBS 240p, solo teclado y ratón PS/2 (necesita el conversor de niveles blue212), sin mandos. No lee analogizer.bin: pon Analogizer PS/2 Lite en On en el menú del core."
   },
-  "latest": "",
-  "first": ""
+  "latest": "2026-12-31",
+  "first": "2026-12-30"
  },
  {
   "n": "PocketTyrian",

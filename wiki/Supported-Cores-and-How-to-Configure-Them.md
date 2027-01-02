@@ -38,7 +38,7 @@
 | https://github.com/RndMnkIII/Analogizer_openfpga-tecmo/releases/tag/2.1 | 2.1 | [Analogizer File](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | DB15,NES,SNES,PCEngine,PSX | RGBS,RGsB,YPbPr,Y/C,RGBHV |
 | https://github.com/thinkelastic/PocketDoom/releases/tag/v1.2.3 | 1.2.3 | [Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | SNES,PSX | RGBS,RGsB,YPbPr,Y/C,RGBHV |
 | https://github.com/thinkelastic/PocketQuake/releases/tag/v2.0.0 | 2.0.0 | [Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | SNES,PSX | RGBS,RGsB,YPbPr,Y/C,RGBHV |
-| https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite | 1.0.1 | [Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | PS/2 keyboard and mouse | RGBS (240p) |
+| https://github.com/RndMnkIII/Quake2-Analogizer-PS2Lite/releases/tag/v1.0.1 | 1.0.1 | [Pocket Menu](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | PS/2 keyboard and mouse | RGBS (240p) |
 | https://github.com/obsidian-dot-dev/PocketTyrian/releases/tag/v0.9.3 | 0.9.3 | [Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | SNES,PSX | RGBS,RGsB,YPbPr,Y/C,RGBHV |
 | https://github.com/openfpgaOS/ScummVM/releases/tag/scummvm-v1.2.0 | 1.2.0 | [Pocket Menu ](https://github.com/RndMnkIII/Analogizer/wiki/Supported-Cores-and-How-to-Configure-Them#pocket-menu) | PSX | RGBHV |
 <!-- /cores:table -->
