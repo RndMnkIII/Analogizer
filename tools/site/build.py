@@ -216,7 +216,35 @@ def guide(cores):
              'note': c['note'], 'latest': c['latest'], 'first': c['first']} for c in cores]
     write_data('cores-data', 'AZ_CORES', 'docs/data/cores.json', data)
 
+# ---------- what each core can do (read by Analogizer Toolbox too) ----------
+READS = ('none', 'settings', 'lines', 'profile')
+CAP_VIDEO = ('rgbs', 'rgsb', 'ypbpr', 'yc', 'sd', 'hq2x')
+CAP_PICTURE = ('480i', '480p', '480i+rot', '480p+rot')
+
+def check_caps(cores):
+    """Stops on a value nobody would understand: these fields decide what a user may choose."""
+    errors, ids = [], set()
+    for c in cores:
+        if c.get('reads') not in READS:
+            errors.append(f'{c["name"]}: "reads" must be one of {", ".join(READS)}')
+        k = c.get('caps')
+        if k is None:
+            continue
+        if not re.fullmatch(r'[a-z0-9_]{1,22}', k.get('id', '')) or k['id'] in ids:
+            errors.append(f'{c["name"]}: caps.id must be unique, lower case letters, digits and _, 22 at most')
+        ids.add(k.get('id'))
+        if not k.get('video') or not set(k['video']) <= set(CAP_VIDEO):
+            errors.append(f'{c["name"]}: caps.video is a list of {", ".join(CAP_VIDEO)}')
+        for v, modes in k.get('picture', {}).items():
+            if v not in CAP_VIDEO[:3] or v not in k.get('video', []) or not set(modes) <= set(CAP_PICTURE):
+                errors.append(f'{c["name"]}: caps.picture.{v} must belong to an output of the core and list {", ".join(CAP_PICTURE)}')
+        if not set(k.get('some_games', [])) <= set(CAP_VIDEO) | set(CAP_PICTURE):
+            errors.append(f'{c["name"]}: caps.some_games has an unknown value')
+    if errors:
+        sys.exit('cores.json\n' + '\n'.join(errors))
+
 def build(cfg, rel):
+    check_caps(cfg['cores'])
     cores = merge(cfg, rel)
     count = f'{len(cores) // 5 * 5}+'
     for lang, f in (('en', 'docs/index.html'), ('es', 'docs/es/index.html')):
