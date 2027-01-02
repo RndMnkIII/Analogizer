@@ -25,6 +25,9 @@ Repos in `exclude` never show up.
 `reads` is required. `caps` is for the cores Analogizer Toolbox offers in its profiles: it only lets the user choose what is
 listed here, so put only what the core really does. If you do not know, leave it out.
 
+New fields and values may be added at any time: a program that reads this file leaves alone what it does not know.
+`caps_version` only changes if the meaning of something that exists changes.
+
 | Field | Value |
 |---|---|
 | `reads` | `none`: does not read `analogizer.bin`. `settings`: video, SNAC and assignment. `lines`: also lines, rotation and rate (framework 2.0). `profile`: also button maps and profiles (framework 2.1) |

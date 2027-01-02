@@ -1,4 +1,5 @@
 {
+  "caps_version": 1,
   "exclude": [
     "RndMnkIII/OpenFPGA_BAZSET"
   ],
