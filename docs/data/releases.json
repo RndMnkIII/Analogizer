@@ -162,10 +162,10 @@
   },
   "RndMnkIII/openfpga-C64": {
     "first": "2026-12-28",
-    "latest": "2026-12-31",
+    "latest": "2027-01-01",
     "prerelease": false,
-    "url": "https://github.com/RndMnkIII/openfpga-C64/releases/tag/analogizer-v0.2.8",
-    "version": "0.2.8"
+    "url": "https://github.com/RndMnkIII/openfpga-C64/releases/tag/analogizer-v0.2.9",
+    "version": "0.2.9"
   },
   "RndMnkIII/openfpga-NES-Analogizer": {
     "first": "2024-03-30",

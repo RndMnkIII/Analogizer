@@ -277,7 +277,7 @@ window.AZ_CORES = [
  },
  {
   "n": "Commodore 64",
-  "v": "0.2.8",
+  "v": "0.2.9",
   "c": "file",
   "s": [
    "ps2kb",
@@ -289,7 +289,7 @@ window.AZ_CORES = [
    "n64",
    "genesis"
   ],
-  "u": "https://github.com/RndMnkIII/openfpga-C64/releases/tag/analogizer-v0.2.8",
+  "u": "https://github.com/RndMnkIII/openfpga-C64/releases/tag/analogizer-v0.2.9",
   "o": {
    "en": "RGBS, RGsB, YPbPr, Y/C, RGBHV",
    "es": "RGBS, RGsB, YPbPr, Y/C, RGBHV"
@@ -298,7 +298,7 @@ window.AZ_CORES = [
    "en": "PS/2 keyboard and mouse. PSX and N64 pads use their own bitstreams. Tested on hardware: RGB with PS/2 keyboard and mouse and disk loading; Y/C, VGA and the other pads are not confirmed yet.",
    "es": "Teclado y ratón PS/2. Los mandos PSX y N64 van en bitstreams propios. Probado en hardware: RGB con teclado y ratón PS/2 y carga de disco; Y/C, VGA y los demás mandos aún sin confirmar."
   },
-  "latest": "2026-12-31",
+  "latest": "2027-01-01",
   "first": "2026-12-28"
  },
  {
