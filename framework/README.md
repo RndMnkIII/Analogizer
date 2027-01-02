@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md)
 
-**Version 1.0.1** · [Changelog](CHANGELOG.md)
+**Version 2.0.0** · [Changelog](CHANGELOG.md)
 
 ## At a glance
 
@@ -33,9 +33,10 @@ Details in [docs/06](docs/06_architecture_and_status.md).
 
 - **SNAC controllers:** DB15, NES, SNES, PC Engine and multitap (5), Master System, PSX (2, or 4 with multitap,
   digital/analog, GunCon), N64 (4), PS/2 keyboard and mouse.
-- **Video:** RGBS and RGsB (240p, 480i), YPbPr (240p, 480i, 480p), Y/C NTSC/PAL60, scandoubler, VGA 640x480
+- **Video:** RGBS, RGsB and YPbPr (240p, 480i, 480p), Y/C NTSC/PAL60, scandoubler, VGA 640x480
   and, as a separate bitstream, 800x600, 1024x768 and 720p.
 - **90° rotation** CW/CCW from 480i up.
+- **Lines, rotation and refresh rate** from `analogizer.bin`, with no options in the core menu. The core applies the rate.
 
 ## Documentation
 

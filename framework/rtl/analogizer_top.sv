@@ -8,8 +8,8 @@
 //
 // Bridge registers (CONFIG_ADDR = F7):
 //   +00 analogizer.bin
-//   +04 format   (0 native, 1 480i, 2 480p, 3 SVGA/VESA)
-//   +08 rotation (0 off, 1 90 CW, 2 90 CCW)
+//   +04 format   (0 = the file's, 1 480i, 2 480p, 3 SVGA/VESA); optional core menu
+//   +08 rotation (0 = the file's, 1 90 CW, 2 90 CCW);           optional core menu
 //   +0C unused: the controller assignment only comes from analogizer.bin (Toolbox)
 //   +10 SNAC type (0 = the file's; any other value overrides it)
 `default_nettype none
@@ -20,6 +20,7 @@ module analogizer_top #(
     // video
     parameter EN_NATIVE = 1'b1, EN_DOUBLER = 1'b1, EN_YPBPR = 1'b1, EN_YC = 1'b1,
     parameter EN_FB = 1'b1, EN_ROTATE = 1'b1,
+    parameter RATE_IN_RANGE = 1'b1,            // the game runs from 57 to below 62 Hz
     parameter [2:0] EN_MODES = 3'b111,
     parameter integer SRC_W = 320, SRC_H = 240, PSRAM_LAT = 4, LINE_LENGTH = 320,
     parameter [39:0] NTSC_PHASE_INC = 40'd0, PAL_PHASE_INC = 40'd0,
@@ -55,6 +56,7 @@ module analogizer_top #(
     output wire        pocket_blank_screen,
     output wire [3:0]  video_type,
     output wire        fb_active,
+    output wire        refresh_std,            // clk_74a: run the game at 59.94 Hz. Latch it at start-up
 
     // controllers: Pocket ones in, merged ones out (clk_74a)
     input  wire [31:0] cont1_key, cont2_key, cont3_key, cont4_key,
@@ -110,6 +112,8 @@ module analogizer_top #(
     wire [4:0] cfg_snac;
     wire [3:0] cfg_assign, cfg_vtype;
     wire       cfg_blank;
+    wire [1:0] cfg_lines, cfg_rot;
+    wire [31:0] cfg_74a;
     wire       cfg_hit;
     wire [31:0] cfg_q;
     analogizer_config #(.CONFIG_ADDR(CONFIG_ADDR), .HONOR_ENABLE(HONOR_ENABLE)) u_cfg (
@@ -117,7 +121,8 @@ module analogizer_top #(
         .bridge_rd(bridge_rd), .bridge_wr(bridge_wr), .bridge_wr_data(bridge_wr_data),
         .bridge_rd_hit(cfg_hit), .bridge_rd_data(cfg_q),
         .clk(clk), .ena(cfg_ena), .snac_type(cfg_snac), .assignment(cfg_assign),
-        .video_type(cfg_vtype), .blank_screen(cfg_blank)
+        .video_type(cfg_vtype), .blank_screen(cfg_blank),
+        .lines(cfg_lines), .rotation(cfg_rot), .refresh(), .cfg_74a(cfg_74a)
     );
     assign bridge_rd_hit = cfg_hit;
 
@@ -170,10 +175,24 @@ module analogizer_top #(
     assign pocket_blank_screen = cfg_blank;
 
     // ================================================================ video
+    localparam [1:0] EN_LINES = EN_FB ? EN_MODES[1:0] : 2'b00;
+    wire [1:0] file_lines, file_rot;
+    analogizer_file_video #(.EN_ROTATE(EN_ROTATE), .EN_LINES(EN_LINES)) u_fv (
+        .ena(cfg_ena), .video_type(vtype), .lines_raw(cfg_lines), .rotation_raw(cfg_rot), .refresh_raw(2'd0),
+        .lines(file_lines), .rotation(file_rot), .refresh_std()
+    );
+    // The rate is worked out in clk_74a: the core may have to stop and change clk for it
+    wire rate_std;
+    analogizer_file_video #(.EN_ROTATE(1'b0), .EN_LINES(EN_LINES)) u_fr (
+        .ena(cfg_74a[5]), .video_type(cfg_74a[13:10]), .lines_raw(cfg_74a[21:20]), .rotation_raw(2'd0),
+        .refresh_raw(cfg_74a[25:24]), .lines(), .rotation(), .refresh_std(rate_std)
+    );
+    assign refresh_std = RATE_IN_RANGE && !VESA_ONLY && rate_std;
+
     wire [1:0] path, mode, rot;
     analogizer_mode_select #(.EN_NATIVE(EN_NATIVE), .EN_DOUBLER(EN_DOUBLER), .EN_FB(EN_FB),
                        .EN_ROTATE(EN_ROTATE), .EN_MODES(EN_MODES)) u_sel (
-        .video_type(vtype), .fmt_menu(fmt_s), .rot_menu(rot_s), .path(path), .mode(mode), .rot(rot)
+        .video_type(vtype), .file_lines(file_lines), .file_rot(file_rot), .fmt_menu(fmt_s), .rot_menu(rot_s), .path(path), .mode(mode), .rot(rot)
     );
 
     wire [23:0] fb_rgb;

@@ -54,6 +54,7 @@ Si tu core ya usa una PSRAM, deja en `modes` solo los caminos nativos (`rgbs`, `
 | Bridge | `bridge_*`, `bridge_rd_hit`, `bridge_rd_data` | `clk_74a` |
 | Vídeo | `ce_pix r g b hs vs hblank vblank` | `clk` |
 | Estado | `video_type`, `pocket_blank_screen`, `fb_active` | `clk` |
+| Frecuencia | `refresh_std` ([cómo usarla](02_configuracion.md#frecuencia-de-refresco)) | `clk_74a` |
 | Mandos | `contN_*` → `pN_key`, `pN_joy` (N = 1..4), `p5_key` | `clk_74a` |
 | Teclado/ratón | `kbd_*`, `mouse_*` | `clk` |
 | SMS | `sms_th` | reloj de vídeo |

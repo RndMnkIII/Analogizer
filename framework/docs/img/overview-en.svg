@@ -12,7 +12,7 @@
 <text x="420" y="126" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="15" fill="#2f6bff" font-weight="700" text-anchor="middle">framework  ·  analogizer_top</text>
 <rect x="255" y="145" width="330" height="62" rx="9" fill="#121820" stroke="#243040" stroke-width="1.5"/>
 <text x="420.0" y="172.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#e8edf4" font-weight="700" text-anchor="middle">analogizer_config</text>
-<text x="420.0" y="191.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">analogizer.bin + core menu</text>
+<text x="420.0" y="191.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">analogizer.bin (+ optional menu)</text>
 <rect x="255" y="240" width="330" height="130" rx="9" fill="#121820" stroke="#ffb300" stroke-width="1.5"/>
 <text x="420.0" y="274.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="14" fill="#ffb300" font-weight="700" text-anchor="middle">Video</text>
 <text x="420.0" y="293.0" font-family="'Space Grotesk','Segoe UI',Roboto,Arial,sans-serif" font-size="12" fill="#8d99ab" font-weight="400" text-anchor="middle">mode_select · timing</text>

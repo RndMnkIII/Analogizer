@@ -67,7 +67,7 @@ def load(path):
         "video": {"modes", "hd", "rotation", "overscan_percent", "colorburst"},
         "snac": {"devices", "n64_players", "n64_stick_dpad", "code_sms", "code_psx_multitap",
                  "code_psx_multitap_analog", "gun_x_org", "gun_y_org"},
-        "analogizer": {"honor_enable", "config_address"},
+        "analogizer": {"honor_enable", "config_address", "menu"},
     }
     for s, k in keys.items():
         extra = set(c.get(s, {})) - k
@@ -262,12 +262,23 @@ def build(c):
     if "n64" in devs:
         warn.append("N64: do not connect N64 pads to cores that do not support them.")
 
+    menu = bool(an.get("menu", False))
+    need(not menu or en["EN_FB"], "analogizer.menu = true needs 480i, 480p or vga in video.modes")
+    if en["EN_VESA"] and not hd and modes != ["vga"] and not menu:
+        warn.append("VGA 640x480 has no code in analogizer.bin: set analogizer.menu = true to offer it in the core "
+                    "menu, or drop \"vga\" from video.modes to save logic.")
+    rate_ok = 57 <= fps < 62
+    if rate_ok and abs(fps - 60000 / 1001) > 0.005:
+        warn.append(f"the game runs at {fps:g} Hz: connect refresh_std and change the clock to reach 59.94 Hz. "
+                    "If you leave it unconnected, say in your documentation that the rate is always the original.")
+
     cfg_addr = int(an.get("config_address", 0xF7))
     return dict(
         name=core.get("name", "core"), f_sys=f_sys, f_vo=f_vo, lat=lat, w=w, h=h, en=en, sen=sen,
         devs=devs, modes=modes, hd=hd, rot=rot, table=table, cb=cb, warn=warn, codes=codes, n64p=n64p,
         n64dpad=bool(snac.get("n64_stick_dpad", False)), gunx=int(snac.get("gun_x_org", 82)),
         guny=int(snac.get("gun_y_org", 21)), honor=bool(an.get("honor_enable", False)), cfg_addr=cfg_addr,
+        menu=menu, rate_ok=rate_ok,
         ntsc_inc=round(FSC_NTSC * 2 ** 40 / f_vo), pal_inc=round(FSC_PAL * 2 ** 40 / f_vo),
         line_length=w,
     )
@@ -314,7 +325,7 @@ def parameters(p):
     modes_mask = f"3'b{int(e['EN_VESA'])}{int(e['EN_480P'])}{int(e['EN_480I'])}"
     pr = [("CLK_HZ", p["f_sys"]), ("CONFIG_ADDR", f"8'h{p['cfg_addr']:02X}"), ("HONOR_ENABLE", b(p["honor"]))]
     pr += [(k, b(e[k])) for k in ("EN_NATIVE", "EN_DOUBLER", "EN_YPBPR", "EN_YC", "EN_FB", "EN_ROTATE")]
-    pr += [("EN_MODES", modes_mask), ("SRC_W", p["w"]), ("SRC_H", p["h"]), ("PSRAM_LAT", p["lat"]),
+    pr += [("RATE_IN_RANGE", b(p["rate_ok"])), ("EN_MODES", modes_mask), ("SRC_W", p["w"]), ("SRC_H", p["h"]), ("PSRAM_LAT", p["lat"]),
            ("LINE_LENGTH", p["line_length"]), ("NTSC_PHASE_INC", f"40'd{p['ntsc_inc']}"),
            ("PAL_PHASE_INC", f"40'd{p['pal_inc']}"),
            ("COLORBURST_RANGE", "{7'd%d, 10'd%d, 10'd%d}" % tuple(p["cb"]))]
@@ -363,7 +374,8 @@ def gen_wrapper(p):
 
 def files_for(p):
     e, s = p["en"], p["sen"]
-    f = ["rtl/common/analogizer_sync.sv", "rtl/config/analogizer_config.sv", "rtl/analogizer_top.sv",
+    f = ["rtl/common/analogizer_sync.sv", "rtl/config/analogizer_config.sv",
+         "rtl/config/analogizer_file_video.sv", "rtl/analogizer_top.sv",
          "rtl/video/analogizer_mode_select.sv", "rtl/video/analogizer_video_out.sv", "rtl/vendor/sync_fix.v",
          "rtl/snac/analogizer_snac.sv", "rtl/vendor/clock_divider_fract.v"]
     opt = [
@@ -409,17 +421,17 @@ def lst(name, i, addr, options):
 def gen_interact(p):
     base = p["cfg_addr"] << 24
     out = []
-    fmts = [(0, "Native 240p")]
+    fmts = [(0, "Analogizer.bin")]
     if "480i" in p["table"]:
         fmts.append((1, "480i"))
     if "480p" in p["table"]:
         fmts.append((2, "480p (YPbPr)"))
     if "vga" in p["table"]:
         fmts.append((3, "SVGA 640x480"))
-    if not p["hd"] and len(fmts) > 1:
+    if p["menu"] and not p["hd"] and len(fmts) > 1:
         out.append(lst("Analog format", 200, base + 4, fmts))
-    if p["rot"]:
-        out.append(lst("Analog rotate", 201, base + 8, [(0, "Off"), (1, "90 CW"), (2, "90 CCW")]))
+    if p["rot"] and (p["menu"] or p["hd"]):
+        out.append(lst("Analog rotate", 201, base + 8, [(0, "Off" if p["hd"] else "Analogizer.bin"), (1, "90 CW"), (2, "90 CCW")]))
     extra = []
     if "sms" in p["devs"]:
         extra.append((p["codes"][0], "SMS (switch A)"))
@@ -481,6 +493,8 @@ assign cram1_ub_n = 1'b0; assign cram1_lb_n = 1'b0;
 // 5) GunCon (optional): the gun sync goes out on port_tran_so as open drain:
 //      assign port_tran_so     = gun_sync_low ? 1'b0 : 1'bz;
 //      assign port_tran_so_dir = gun_sync_low;
+// 6) Refresh rate (optional, clk_74a): refresh_std = 1 asks for 59.94 Hz. Latch it once the data slots
+//    are loaded, with the game in reset, and choose the PLL setting with it.
 """
 
 

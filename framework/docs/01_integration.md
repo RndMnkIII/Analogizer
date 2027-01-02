@@ -54,6 +54,7 @@ If your core already uses a PSRAM, keep only the native paths in `modes` (`rgbs`
 | Bridge | `bridge_*`, `bridge_rd_hit`, `bridge_rd_data` | `clk_74a` |
 | Video | `ce_pix r g b hs vs hblank vblank` | `clk` |
 | Status | `video_type`, `pocket_blank_screen`, `fb_active` | `clk` |
+| Refresh rate | `refresh_std` ([how to use it](02_configuration.md#refresh-rate)) | `clk_74a` |
 | Controllers | `contN_*` → `pN_key`, `pN_joy` (N = 1..4), `p5_key` | `clk_74a` |
 | Keyboard/mouse | `kbd_*`, `mouse_*` | `clk` |
 | SMS | `sms_th` | video clock |

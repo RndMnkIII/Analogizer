@@ -24,7 +24,7 @@ module tb;
     reg [31:0] addr = 0, wdata = 0;
     reg wr = 0, rd = 0;
     wire [31:0] rdata, p1, p2;
-    wire hit, fb_active, blank;
+    wire hit, fb_active, blank, rate;
     wire [21:16] a0, a1;
     wire [15:0] dq0, dq1;
     wire adv0, ce0, oe0, we0, adv1, ce1, oe1, we1;
@@ -37,7 +37,7 @@ module tb;
         .bridge_endian_little(1'b0), .bridge_addr(addr), .bridge_rd(rd), .bridge_wr(wr), .bridge_wr_data(wdata),
         .bridge_rd_hit(hit), .bridge_rd_data(rdata),
         .ce_pix(ce), .r(8'hFF), .g(8'h80), .b(8'h40), .hs(hs), .vs(vs), .hblank(hb), .vblank(vb),
-        .pocket_blank_screen(blank), .video_type(), .fb_active(fb_active),
+        .pocket_blank_screen(blank), .video_type(), .fb_active(fb_active), .refresh_std(rate),
         .cont1_key(32'h10000000), .cont2_key(32'h0), .cont3_key(32'h0), .cont4_key(32'h0),
         .cont1_joy(32'h0), .cont2_joy(32'h0), .cont3_joy(32'h0), .cont4_joy(32'h0),
         .p1_key(p1), .p2_key(p2), .p3_key(), .p4_key(), .p1_joy(), .p2_joy(), .p3_joy(), .p4_joy(),
@@ -88,6 +88,14 @@ module tb;
         frames(5);
     endtask
 
+    // everything from analogizer.bin, menu untouched
+    task setf(input integer vtype, input integer lines, input integer rot, input integer refresh);
+        write(32'hF7000004, 0);
+        write(32'hF7000008, 0);
+        cfg(32'h23 | (vtype << 10) | (lines << 20) | (rot << 22) | (refresh << 24));
+        frames(5);
+    endtask
+
     initial begin
         setv(0, 0, 0);
         check("RGBS 240p: HS pulses per frame", e31, 258, 265);
@@ -114,6 +122,33 @@ module tb;
         check("VGA 640x480 rotated: VS per frame", e30, 1, 1);
         setv(3, 0, 0);
         check("Y/C NTSC: composite sync", e31, 255, 270);
+        // the same paths, asked for by analogizer.bin
+        setf(0, 0, 0, 0);
+        check("file, RGBS native: HS per frame", e31, 258, 265);
+        check("file, RGBS native: original rate", rate, 0, 0);
+        setf(0, 1, 0, 0);
+        check("file, RGBS 480i: pulses per field", e31, 268, 276);
+        check("file, RGBS 480i: standard rate", rate, 1, 1);
+        setf(0, 2, 1, 1);
+        check("file, RGBS 480p rotated: pulses per frame", e31, 520, 530);
+        check("file, RGBS 480p, original rate", rate, 0, 0);
+        setf(2, 1, 2, 0);
+        check("file, YPbPr 480i rotated: SOG pulses", e30, 268, 276);
+        setf(2, 2, 0, 0);
+        check("file, YPbPr 480p: SOG pulses", e30, 520, 530);
+        setf(2, 0, 1, 0);
+        check("file, YPbPr native ignores rotation", fb_active, 0, 0);
+        check("file, YPbPr native: standard rate", rate, 1, 1);
+        setf(3, 2, 1, 0);
+        check("file, Y/C ignores lines and rotation", fb_active, 0, 0);
+        check("file, Y/C: original rate", rate, 0, 0);
+        setf(5, 1, 1, 0);
+        check("file, scandoubler ignores lines", e31, 515, 532);
+        setf(0, 2, 0, 0);
+        write(32'hF7000004, 1);                              // the core menu, if any, wins
+        frames(5);
+        check("menu 480i over file 480p", e31, 268, 276);
+        write(32'hF7000004, 0);
         cfg(32'h23 | (3 << 10) | (1 << 6));                  // assignment 1: pad 1 -> player 2
         frames(2);
         check("assignment P1->P2: p2 = A", p2[15:0], 16'h0010, 16'h0010);

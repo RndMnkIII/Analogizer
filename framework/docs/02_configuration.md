@@ -49,6 +49,7 @@ n64_stick_dpad = false          # true: the N64 stick also drives the d-pad
 [analogizer]
 honor_enable = false            # true: the "enabled" bit of the file turns the port off
 config_address = 0xF7
+menu = false                    # true: the core menu also offers format and rotation
 ```
 
 Only what you ask for is synthesized: dropping controllers and modes saves logic and memory.
@@ -76,16 +77,24 @@ Toolbox.
 |---|---|
 | 4:0 | SNAC type |
 | 5 | Analogizer enabled |
-| 9:6 | Assignment: 0 P1→P1, 1 P1→P2, 2 P1-P4 direct, 3 P1/P2 swapped |
+| 9:6 | SNAC port to player assignment, 0-5 ([table](05_snac.md)) |
 | 13:10 | Video: 0 RGBS, 1 RGsB, 2 YPbPr, 3 Y/C NTSC, 4 Y/C PAL, 5-8 SVGA scandoubler (0/25/50/75 % scanlines), 9 HQ2x |
 | 14 | Blank the Pocket screen |
 | 15 | OSD (not used by the framework: it draws no OSD) |
 | 18:16 | Region (not used by the framework) |
+| 21:20 | Lines: 0 native, 1 480i, 2 480p |
+| 23:22 | Rotation: 0 none, 1 90° CW, 2 90° CCW |
+| 25:24 | Refresh rate: 0 Auto, 1 original, 2 standard (59.94 Hz) |
+
+The value 3 of the last three reads as 0. A file older than them has them at 0 and works as it always did.
+The file is **4 bytes long and must not grow**: some published cores would take another part of it for the settings, or
+reject it if its size is different.
 
 It can be created without the Configurator:
 
 ```sh
 python3 tools/make_analogizer_bin.py --video yc-ntsc --snac snes --assign 2 -o analogizer.bin
+python3 tools/make_analogizer_bin.py --video ypbpr --lines 480i --rotation cw -o analogizer.bin
 ```
 
 With `honor_enable = false` (the default) bit 5 is ignored. If Analogizer is disabled in the Toolbox, the file
@@ -93,24 +102,58 @@ is all zeroes and the core outputs RGBS with no SNAC controller.
 
 The Toolbox also offers a JVS option, which the framework does not support.
 
-## Core menu
+## Lines and rotation
+
+The user chooses them in Analogizer Toolbox and the core obeys, with no options in its menu:
+
+| Output in the file | Native | 480i | 480p | Rotation |
+|---|---|---|---|---|
+| RGBS, RGsB, YPbPr | 240p | 480i | 480p (31 kHz) | with 480i or 480p |
+| Y/C | 240p | does not apply | does not apply | does not apply |
+| Scandoubler (5-9) | 31 kHz | does not apply | does not apply | does not apply |
+
+If the bitstream does not include the requested mode, the output is native with no rotation. 480p is 31 kHz: it can damage
+a CRT that only takes 15 kHz.
+
+## Refresh rate
+
+The module works out the rule of the format and outputs `refresh_std` (`clk_74a` domain): at 1, the user wants 59.94 Hz.
+
+| | Native | 480i or 480p |
+|---|---|---|
+| Auto, RGBS and RGsB | original | standard |
+| Auto, YPbPr | standard | standard |
+| Auto, Y/C and scandoubler | original | — |
+| Original / Standard | as chosen | as chosen |
+
+**The framework does not change the rate:** its output is locked to the game. The core has to change its video or master
+clock. Latch `refresh_std` at start-up, once the APF has loaded the slots and with the game in reset, and choose the PLL
+setting with it. It is in `clk_74a` because `clk` is the very clock that changes.
+
+If `refresh_hz` is not from 57 to below 62 Hz, `refresh_std` is always 0. If you leave it unconnected, the game runs at its
+original rate: say so in the documentation of the core.
+
+## Core menu (optional)
+
+With `menu = true` these options are generated too. It is needed for VGA 640x480, which has no code in the file, and for
+480i or rotation with Y/C.
 
 | Register | Option | Values |
 |---|---|---|
-| `F7000004` | Analog format | 0 native, 1 480i, 2 480p, 3 SVGA 640x480 (or the HD resolution) |
-| `F7000008` | Analog rotate | 0 off, 1 90° CW, 2 90° CCW |
-| `F7000010` | SNAC override | only with SMS or PSX multitap (codes the Configurator does not know) |
+| `F7000004` | Analog format | 0 as the file, 1 480i, 2 480p, 3 SVGA 640x480 (or the HD resolution) |
+| `F7000008` | Analog rotate | 0 as the file, 1 90° CW, 2 90° CCW |
+| `F7000010` | SNAC override | only with SMS or PSX multitap (codes the Configurator does not know); independent of `menu` |
 
-The output **type** (RGBS, YPbPr, Y/C…) comes from `analogizer.bin`; the **format** (240p, 480i…) from the menu:
+If either of the first two is not 0, the menu replaces the file in **both**:
 
-| Type in the file | Native | 480i | 480p | SVGA | Rotated |
-|---|---|---|---|---|---|
-| RGBS, RGsB, Y/C | 240p | 480i | — | — | 480i |
-| YPbPr | 240p | 480i | 480p | — | 480i or 480p |
-| SVGA (5-9) | scandoubler | — | — | frame buffer | 640x480 frame buffer |
+| Type in the file | 480i | 480p | SVGA | Rotated |
+|---|---|---|---|---|
+| RGBS, RGsB, Y/C | 480i | — | — | 480i |
+| YPbPr | 480i | 480p | — | 480i or 480p |
+| SVGA (5-9) | — | — | frame buffer | 640x480 frame buffer |
 
-A bitstream that only has VGA (HD profile, or `modes = ["vga"]`) always outputs VGA, whatever the type in the
-file.
+A bitstream that only has VGA (HD profile, or `modes = ["vga"]`) always outputs VGA, whatever the type in the file. In the
+HD profile rotation stays in the menu.
 
-An invalid combination falls back to native mode (or to the scandoubler). Until the frame buffer holds a
-complete frame, the native signal is still shown.
+An invalid combination falls back to native mode (or to the scandoubler). Until the frame buffer holds a complete frame,
+the native signal is still shown.
