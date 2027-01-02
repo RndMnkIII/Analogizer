@@ -16,7 +16,7 @@ module tb;
                     .cont1_key(pocket), .cont2_key(pocket), .cont3_key(pocket), .cont4_key(pocket),
                     .stick_analog(analog), .p1_key(p1), .p2_key(p2), .p3_key(p3), .p4_key(p4), .p5_key(p5), .video_type(vt), .refresh_std(rate));
 
-    reg [7:0]  file [0:255];
+    reg [7:0]  file [0:511];
     wire [3:0] vt;
     wire       rate;
     reg [31:0] table_ [0:31];
@@ -99,9 +99,16 @@ module tb;
         settings(5'h11, 5); sticks("PSX digital, no file", 4'b0011);
         settings(5'h03, 5);
         sweep("no file", 32'h0);
-        load("build/map_common.hex", 32'hF7000100, 63);
+        load("build/map_common.hex", 32'hF7001000, 63);
         sweep("file cut short: ignored", 32'h0);
-        load("build/map_common.hex", 32'hF7000100, 64);
+        load("build/map_major2.hex", 32'hF7001000, 64);
+        sweep("file of an incompatible version: ignored", 32'h0);
+        load("build/map_future.hex", 32'hF7001000, 128);        // version 1.9, 512 bytes, all that is new in use
+        load("build/prof_future.hex", 32'hF7002000, 128);
+        sweep("newer minor version, longer file: the same map", 32'h36527401);
+        eq("  and its settings", vt, 0);
+        put(32'hF7002000, 32'h0); repeat (200) @(posedge clk74);       // profile out of the way
+        load("build/map_common.hex", 32'hF7001000, 64);
         sweep("common file, SNES", table_[3]);
         for (int b = 0; b < 8; b++) press(b);
         settings(5'h15, 5); common_n64 = table_[21]; sweep("common file, N64", table_[21]);
@@ -114,26 +121,26 @@ module tb;
         settings(5'h15, 5); sticks("N64, file says LX, analog game", 4'b0000);
         settings(5'h13, 5); sticks("PSX analog, analog game", 4'b0000);
         settings(5'h11, 5); sticks("PSX digital, file says none, analog game", 4'b0000);
-        load("build/map_core.hex", 32'hF7000200, 64);
+        load("build/map_core.hex", 32'hF7002000, 64);
         settings(5'h13, 5); sticks("PSX analog, file says RX RY, analog game", 4'b0000);
         analog = 0; repeat (200) @(posedge clk74);
         sticks("PSX analog, this core: right stick", 4'b1100);
         settings(5'h03, 5); core_snes = table_[3]; sweep("SNES in both files: the one of this core", table_[3]);
-        load("build/map_common.hex", 32'hF7000100, 64);              // now in the other order
+        load("build/map_common.hex", 32'hF7001000, 64);              // now in the other order
         settings(5'h03, 5); sweep("  the same, loaded in the other order", core_snes);
         settings(5'h15, 5); sweep("N64 only in the common file", common_n64);
         settings(5'h13, 5); sweep("PSX: this core asks for no change", 32'h0);
         eq("profile without settings: video of analogizer.bin", vt, 0);
         eq("profile without settings: assignment 5", dut.u_top.cfg_assign, 5);
         // profile with its own settings: N64, YPbPr 480i. analogizer.bin stays on SNES, RGBS
-        load("build/prof.hex", 32'hF7000200, 64);
+        load("build/prof.hex", 32'hF7002000, 64);
         settings(5'h03, 1);
         eq("profile with settings: video YPbPr", vt, 2);
         eq("profile with settings: 480i", dut.u_top.file_lines, 1);
         eq("profile with settings: standard rate", rate, 1);
         eq("profile with settings: controller N64", dut.u_top.snac_type, 5'h15);
         sweep("  N64 of the profile, map of the common file", common_n64);
-        put(32'hF7000280, 32'h0); repeat (200) @(posedge clk74);       // settings of the profile off
+        put(32'hF7002080, 32'h0); repeat (200) @(posedge clk74);       // settings of the profile off
         eq("back to analogizer.bin: video", vt, 0);
         eq("back to analogizer.bin: controller", dut.u_top.snac_type, 5'h03);
         $display("  ok  profile with and without its own settings");

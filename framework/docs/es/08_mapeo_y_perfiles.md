@@ -20,6 +20,7 @@ Los dos archivos de 256 bytes tienen la misma distribución:
 | `080`-`083` | ajustes, con el formato de `analogizer.bin`. Solo en los perfiles; con el bit 5 a 0, el core usa `analogizer.bin` |
 | `0A0`-`0B7` | nombre, para el usuario: hasta 24 caracteres ASCII, el resto a 0. El core no lo lee |
 | `0C0`-`0DF` | sticks: 32 bytes, uno por tipo de mando |
+| `0FC`-`0FF` | versión del formato: `'A' 'M'`, mayor (1) y menor (0) |
 | lo demás | reservado, a 0 |
 
 La entrada *n* es la del mando SNAC de código *n* (los bits 4:0 de `analogizer.bin`): cada tipo de mando tiene su propio mapa.
@@ -56,7 +57,23 @@ ninguno. Sin entrada decide el core: los dos ejes del izquierdo en los mandos di
 - **Saltar un botón** lo deja como estaba. Si el suyo ya se ha dado a otro, recibe el que queda libre: con solo A = B, B pasa a
   ser A. Se busca así: si el botón *d* está ocupado por *t*, se prueba el de *t*, y así hasta uno libre.
 - Ofrecer solo los mandos que admite el core, y los ejes que tiene el mando.
-- El archivo se escribe entero (256 bytes), con lo reservado como estuviera.
+- El archivo se escribe entero, con lo que no se conozca como estuviera, aunque mida más de 256 bytes.
+- No ofrecer nada que el core no pueda hacer. Lo que puede cada uno está en
+  [`docs/data/cores.json`](../../../docs/data/cores.json), campo `caps`.
+
+## Cómo crece sin romper nada
+
+Una configuración que hoy funciona tiene que seguir funcionando con cualquier core y herramienta futuros.
+
+- **Lo reservado vale 0 y 0 significa «como hasta ahora».** Una opción nueva ocupa bits reservados, y su valor 0 es el
+  comportamiento anterior.
+- **Versión menor:** solo añade. Los cores no la miran y no hacen caso de lo que no conocen.
+- **Versión mayor:** solo si cambia el significado de algo que ya existe. Un core que no la conoce ignora el archivo entero,
+  que es mejor que interpretarlo mal. Las herramientas avisan y no lo modifican.
+- **Los archivos pueden crecer** hasta 4 KB, el sitio que tiene cada uno en el bridge. Un core lee los primeros 256 bytes.
+- Los códigos (mandos, salidas, botones) y el nombre del perfil de un core no se reutilizan ni se cambian nunca.
+- `sim/run_map.sh` comprueba que el core de hoy entiende un archivo con versión menor nueva, el doble de largo y con todo lo
+  reservado en uso.
 
 ## Prioridad
 

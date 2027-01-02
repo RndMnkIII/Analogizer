@@ -462,9 +462,9 @@ def gen_slot(p):
                 "extensions": ["bin"], "address": f"0x{(p['cfg_addr'] << 24) + offset:08X}", "nonvolatile": False}
     out = [slot("Analogizer config", 10, "0x1000000", "analogizer.bin", 0)]
     if p["bmap"]:
-        out.append(slot("Analogizer buttons", 11, "0x1000000", "analogizer_map.bin", 0x100))
+        out.append(slot("Analogizer buttons", 11, "0x1000000", "analogizer_map.bin", 0x1000))
     if p["profile"]:
-        out.append(slot("Core profile", 12, "0x1000000", f"core_{p['profile']}.bin", 0x200))
+        out.append(slot("Core profile", 12, "0x1000000", f"core_{p['profile']}.bin", 0x2000))
     return json.dumps(out, indent=4) + "\n"
 
 

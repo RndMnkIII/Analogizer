@@ -24,7 +24,8 @@ from make_analogizer_bin import SNAC
 BUTTONS = ["a", "b", "x", "y", "l1", "r1", "l2", "r2"]
 AXES = ["lx", "ly", "rx", "ry"]
 IDENTITY = 0x76543210
-SIZE = 256                       # 000 buttons, 080 settings, 0A0 name, 0C0 axes; the rest is 0
+SIZE = 256                       # 000 buttons, 080 settings, 0A0 name, 0C0 axes, 0FC version; the rest is 0
+VERSION, MAJOR, MINOR = 0xFC, 1, 0
 SETTINGS, NAME, NAME_LEN, STICKS = 0x80, 0xA0, 24, 0xC0
 
 
@@ -59,7 +60,9 @@ def read(path):
     d = Path(path).read_bytes()
     if len(d) < SIZE:
         sys.exit(f"ERROR: {path} has {len(d)} bytes; cores ignore a file shorter than {SIZE}")
-    return d[:SIZE]
+    if d[VERSION:VERSION + 2] != b"AM" or d[VERSION + 2] != MAJOR:
+        sys.exit(f"ERROR: {path} is not a version {MAJOR} map or profile")
+    return d                     # whole, even if it is longer: what is not known is kept
 
 
 def show(data):
@@ -104,6 +107,8 @@ def main():
         show(read(a.show))
         return
     data = bytearray(read(a.base)) if a.base else bytearray(SIZE)
+    if not a.base:
+        data[VERSION:VERSION + 4] = b"AM" + bytes((MAJOR, MINOR))
     for name, *pairs in a.map:
         struct.pack_into("<I", data, 4 * controller(name), parse(pairs))
     for name, *axes in a.axes:

@@ -21,6 +21,7 @@ README. Conviene que cada core anote con qué versión del framework se generó.
 - **Sticks:** qué ejes mueven la cruceta, también por tipo de mando. `stick_dpad` en `[snac]` da el valor del core.
   Con `stick_analog` a 1 (el juego usa los ejes como tales) ninguno pasa a la cruceta.
 - **Perfiles por core:** `core_<nombre>.bin`, con mapeo, ajustes y nombre propios. Se activa con `profile` en `[analogizer]`.
+- Los dos archivos llevan versión de formato y sitio para crecer; reglas de compatibilidad en `docs/es/08_mapeo_y_perfiles.md`.
 - `tools/make_analogizer_map.py` y `sim/run_map.sh`.
 
 ### Cambiado

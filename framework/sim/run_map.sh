@@ -24,7 +24,19 @@ print(f"  ok  one to one: {n} ways of choosing up to 3 buttons")
 c = bytearray(open("build/map_common.bin", "rb").read())
 struct.pack_into("<I", c, 4 * 0x13, 0xFEDCBA98)          # reserved values
 open("build/map_common.hex", "w").write("\n".join(f"{b:02x}" for b in c) + "\n")
-for f in ("map_core", "prof"):
+# files of the future: another major version; and a newer minor one, longer and with every reserved byte in use
+orig = open("build/map_common.bin", "rb").read()
+b = bytearray(orig); b[0xFE] = 2
+open("build/map_major2.bin", "wb").write(b)
+def future(src):
+    b = bytearray(src) + bytes([0xA5] * 256)
+    b[0xFF] = 9
+    for i in [*range(0x84, 0xA0), *range(0xB8, 0xC0), *range(0xE0, 0xFC)]:
+        b[i] = 0xFF
+    return b
+open("build/map_future.bin", "wb").write(future(orig))
+open("build/prof_future.bin", "wb").write(future(bytes(128) + bytes(124) + orig[0xFC:]))
+for f in ("map_core", "prof", "map_major2", "map_future", "prof_future"):
     open(f"build/{f}.hex", "w").write("\n".join(f"{b:02x}" for b in open(f"build/{f}.bin", "rb").read()) + "\n")
 PY
 if $m --map snes a=b x=b -o build/no.bin 2>build/no.txt; then echo "a repeated button must be refused"; exit 1; fi

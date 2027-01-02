@@ -9,10 +9,13 @@
 // 0C0-0DF  sticks: one byte per SNAC type. [7] the entry is used. [3:0] axes that also move
 //          the d-pad: 0 left X, 1 left Y, 2 right X, 3 right Y.
 //
+// 0FC-0FF  'A' 'M', major version (1), minor version. A file with another major version is ignored.
+//          A new minor version only adds: what this module does not know is left alone.
+//
 // An entry at 0 is empty: it says nothing about that controller. For each controller the entry of
 // this core is used, or else the common one, or else nothing changes. A file counts once
-// its last word arrives, so a shorter one is ignored, and the order in which the Pocket loads
-// the files does not matter.
+// its version word arrives, so a shorter one is ignored, and the order in which the Pocket loads
+// the files does not matter. Files may grow in the future: the caller only passes the first 256 bytes.
 //
 // Controllers are read every few milliseconds, so one 8:1 multiplexer goes round all of them:
 // 5 players x 8 buttons, under 1 us.
@@ -28,6 +31,7 @@ module analogizer_button_map (
     output reg  [7:0]  out1, out2, out3, out4, out5
 );
     localparam [31:0] IDENTITY = 32'h76543210;
+    localparam [23:0] VERSION  = {8'd1, "M", "A"};
 
     // ---------------------------------------------------- tables
     (* ramstyle = "MLAB, no_rw_check" *) reg [31:0] mem [0:63];
@@ -38,7 +42,7 @@ module analogizer_button_map (
         if (!word[5])           mem[{wr_addr[8], word[4:0]}]    <= wr_data;
         if (word[5:3] == 3'd6)  mem_ax[{wr_addr[8], word[2:0]}] <= wr_data;
         if (word == 6'd0)  ok[wr_addr[8]] <= 1'b0;
-        if (word == 6'd63) ok[wr_addr[8]] <= 1'b1;
+        if (word == 6'd63) ok[wr_addr[8]] <= wr_data[23:0] == VERSION;
     end
 
     // the two tables are read in turns

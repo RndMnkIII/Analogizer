@@ -22,6 +22,7 @@ READMEs. A core should record the framework version it was built with.
   With `stick_analog` at 1 (the game uses the axes as such) none becomes the d-pad.
 - **Core profiles:** `core_<name>.bin`, with its own button map, settings and name. Turned on with `profile` in
   `[analogizer]`.
+- Both files carry a format version and have room to grow; compatibility rules in `docs/08_button_map_and_profiles.md`.
 - `tools/make_analogizer_map.py` and `sim/run_map.sh`.
 
 ### Changed

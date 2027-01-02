@@ -20,6 +20,7 @@ The two 256-byte files have the same layout:
 | `080`-`083` | settings, in the format of `analogizer.bin`. Profiles only; with bit 5 at 0, the core uses `analogizer.bin` |
 | `0A0`-`0B7` | name, for the user: up to 24 ASCII characters, then 0. The core does not read it |
 | `0C0`-`0DF` | sticks: 32 bytes, one per controller type |
+| `0FC`-`0FF` | format version: `'A' 'M'`, major (1) and minor (0) |
 | the rest | reserved, 0 |
 
 Entry *n* is for the SNAC controller with code *n* (bits 4:0 of `analogizer.bin`): each controller type has its own map. An
@@ -57,7 +58,22 @@ stick and `80` none. Without an entry the core decides: both axes of the left st
 - **Skipping a button** leaves it as it was. If its own one was given to another, it gets the one left free: with A = B alone, B
   becomes A. To find it: if button *d* is taken by *t*, try the one of *t*, and so on until a free one.
 - Offer only the controllers the core supports, and the axes the controller has.
-- Write the whole file (256 bytes), keeping what is reserved as it was.
+- Write the whole file, keeping what you do not know as it was, even if it is longer than 256 bytes.
+- Offer nothing the core cannot do. What each one can do is in [`docs/data/cores.json`](../../docs/data/cores.json), field
+  `caps`.
+
+## How it grows without breaking anything
+
+A configuration that works today must keep working with any future core and tool.
+
+- **What is reserved is 0, and 0 means "as it was".** A new option takes reserved bits, and its value 0 is the old behavior.
+- **Minor version:** it only adds. Cores do not check it and leave alone what they do not know.
+- **Major version:** only if the meaning of something that exists changes. A core that does not know it ignores the whole file,
+  which is better than reading it wrong. Tools say so and do not modify it.
+- **Files may grow** up to 4 KB, the room each one has on the bridge. A core reads the first 256 bytes.
+- Codes (controllers, outputs, buttons) and the profile name of a core are never reused or changed.
+- `sim/run_map.sh` checks that the core of today understands a file with a newer minor version, twice as long and with
+  everything reserved in use.
 
 ## Priority
 

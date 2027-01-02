@@ -12,8 +12,9 @@
 //   +08 rotation (0 = the file's, 1 90 CW, 2 90 CCW);           optional core menu
 //   +0C unused: the controller assignment only comes from analogizer.bin (Toolbox)
 //   +10 SNAC type (0 = the file's; any other value overrides it)
-//   +100..1FF analogizer_map.bin, button and stick map common to all cores
-//   +200..2FF core_<name>.bin, profile of this core: the same map, and settings at +280
+//   +1000 analogizer_map.bin, button and stick map common to all cores
+//   +2000 core_<name>.bin, profile of this core: the same map, and settings at +2080
+//   Each file has 4 KB reserved and only its first 256 bytes are read, so they can grow
 `default_nettype none
 module analogizer_top #(
     parameter integer CLK_HZ = 50_000_000,
@@ -364,8 +365,8 @@ module analogizer_top #(
         analogizer_sync #(.WIDTH(5)) u_mt (.clk(clk_74a), .i(snac_type), .o(type_74));
         analogizer_button_map u_map (
             .clk(clk_74a),
-            .wr(bridge_wr && cfg_hit && (bridge_addr[23:8] == 16'h0001 || bridge_addr[23:8] == 16'h0002)),
-            .wr_addr({bridge_addr[9], bridge_addr[7:0]}), .wr_data(file_word), .snac_type(type_74),
+            .wr(bridge_wr && cfg_hit && (bridge_addr[23:8] == 16'h0010 || bridge_addr[23:8] == 16'h0020)),
+            .wr_addr({bridge_addr[13], bridge_addr[7:0]}), .wr_data(file_word), .snac_type(type_74),
             .in1(k1s[11:4]), .in2(k2s[11:4]), .in3(k3s[11:4]), .in4(k4s[11:4]), .in5(k5s[11:4]),
             .axes(axes), .out1(m1), .out2(m2), .out3(m3), .out4(m4), .out5(m5)
         );
