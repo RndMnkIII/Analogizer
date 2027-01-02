@@ -4,12 +4,17 @@
 //   [4:0] SNAC   [5] enabled   [9:6] assignment   [13:10] video
 //   [14] blank the Pocket screen   [15] OSD   [18:16] region
 //   [21:20] lines   [23:22] rotation   [25:24] refresh rate
+// The profile of this core (core_<name>.bin) is loaded at PROFILE_OFS and has a word with the
+// same format at 080. If its bit 5 is set it replaces the whole word of analogizer.bin.
+// The profile counts once its last word arrives with a format version this core knows.
 // With HONOR_ENABLE = 0 (as in the Ikari core) the output is always on and
 // without a file you get RGBS with no SNAC controller.
 `default_nettype none
 module analogizer_config #(
     parameter [7:0] CONFIG_ADDR  = 8'hF7,
-    parameter       HONOR_ENABLE = 1'b0
+    parameter       HONOR_ENABLE = 1'b0,
+    parameter       EN_PROFILE   = 1'b1,
+    parameter [23:0] PROFILE_OFS = 24'h002000
 )(
     input  wire        clk_74a,
     input  wire        bridge_endian_little,
@@ -34,11 +39,21 @@ module analogizer_config #(
         swap = bridge_endian_little ? d : {d[7:0], d[15:8], d[23:16], d[31:24]};
     endfunction
 
-    reg [31:0] cfg = 32'd0;
+    localparam [23:0] VERSION = {8'd1, "M", "A"};      // bytes 'A' 'M' 1 and the minor version, not checked
+    reg  [31:0] shared = 32'd0, profile = 32'd0;
+    reg         profile_ok = 1'b0;
+    wire [31:0] cfg = (EN_PROFILE && profile_ok && profile[5]) ? profile : shared;
+    wire [31:0] d = swap(bridge_wr_data);
     assign bridge_rd_hit = bridge_addr[31:24] == CONFIG_ADDR;
 
     always @(posedge clk_74a) begin
-        if (bridge_wr && bridge_rd_hit && bridge_addr[23:0] == 24'd0) cfg <= swap(bridge_wr_data);
+        if (bridge_wr && bridge_rd_hit && bridge_addr[23:0] == 24'd0) shared <= swap(bridge_wr_data);
+        if (EN_PROFILE && bridge_wr && bridge_rd_hit) case (bridge_addr[23:0])
+            PROFILE_OFS:          profile_ok <= 1'b0;
+            PROFILE_OFS + 24'h80: profile    <= d;
+            PROFILE_OFS + 24'hFC: profile_ok <= d[23:0] == VERSION;
+            default: ;
+        endcase
         if (bridge_rd && bridge_rd_hit) bridge_rd_data <= bridge_addr[23:0] == 24'd0 ? swap(cfg) : 32'd0;
     end
 

@@ -24,7 +24,7 @@ module tb;
         v = 32'h23 | (32'(mode) << 6);                       // SNES, enabled
         @(posedge clk74); addr <= 32'hF7000000; wdata <= {v[7:0], v[15:8], v[23:16], v[31:24]}; wr <= 1;
         @(posedge clk74); wr <= 0;
-        repeat (30) @(posedge clk74);
+        repeat (100) @(posedge clk74);                       // the button map takes up to 44
         got = {p1[7:4], p2[7:4], p3[7:4], p4[7:4]};
         if (got !== want) begin errors++; $display("  FAIL assignment %0d: ports %h (want %h)", mode, got, want); end
         else $display("  ok   assignment %0d: P1..P4 from ports %h", mode, got);

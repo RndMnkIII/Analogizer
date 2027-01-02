@@ -13,6 +13,7 @@ import argparse
 import json
 import math
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -65,9 +66,9 @@ def load(path):
         "core": {"name", "sys_clock_hz", "video_clock_hz"},
         "game": {"width", "height", "pixel_clock_hz", "refresh_hz", "aspect", "vertical"},
         "video": {"modes", "hd", "rotation", "overscan_percent", "colorburst"},
-        "snac": {"devices", "n64_players", "n64_stick_dpad", "code_sms", "code_psx_multitap",
-                 "code_psx_multitap_analog", "gun_x_org", "gun_y_org"},
-        "analogizer": {"honor_enable", "config_address", "menu"},
+        "snac": {"devices", "n64_players", "n64_stick_dpad", "stick_dpad", "analog", "code_sms", "code_psx_multitap",
+                 "code_psx_multitap_analog", "gun_x_org", "gun_y_org", "button_map"},
+        "analogizer": {"honor_enable", "config_address", "menu", "profile"},
     }
     for s, k in keys.items():
         extra = set(c.get(s, {})) - k
@@ -272,13 +273,25 @@ def build(c):
         warn.append(f"the game runs at {fps:g} Hz: connect refresh_std and change the clock to reach 59.94 Hz. "
                     "If you leave it unconnected, say in your documentation that the rate is always the original.")
 
+    axes = snac.get("stick_dpad", [])
+    need(isinstance(axes, list) and set(axes) <= {"lx", "ly", "rx", "ry"}, "snac.stick_dpad is a list of lx, ly, rx, ry")
+    stick = sum(1 << i for i, x in enumerate(("lx", "ly", "rx", "ry")) if x in axes)
+    analog = bool(snac.get("analog", False))
+    need(not (analog and axes), "snac.analog = true: the game uses the axes as such, leave stick_dpad out")
+    profile = an.get("profile", "")
+    need(isinstance(profile, str) and re.fullmatch(r"[a-z0-9_]{0,22}", profile),
+         "analogizer.profile: lower case letters, digits and _, 22 at most (the Pocket allows 31 in a file name)")
+    if not profile:
+        warn.append("no analogizer.profile: this core will not have its own profile, only the common settings.")
+
     cfg_addr = int(an.get("config_address", 0xF7))
     return dict(
         name=core.get("name", "core"), f_sys=f_sys, f_vo=f_vo, lat=lat, w=w, h=h, en=en, sen=sen,
         devs=devs, modes=modes, hd=hd, rot=rot, table=table, cb=cb, warn=warn, codes=codes, n64p=n64p,
         n64dpad=bool(snac.get("n64_stick_dpad", False)), gunx=int(snac.get("gun_x_org", 82)),
         guny=int(snac.get("gun_y_org", 21)), honor=bool(an.get("honor_enable", False)), cfg_addr=cfg_addr,
-        menu=menu, rate_ok=rate_ok,
+        menu=menu, rate_ok=rate_ok, bmap=bool(snac.get("button_map", bool(devs))),
+        profile=profile, stick=stick, analog=analog,
         ntsc_inc=round(FSC_NTSC * 2 ** 40 / f_vo), pal_inc=round(FSC_PAL * 2 ** 40 / f_vo),
         line_length=w,
     )
@@ -330,7 +343,7 @@ def parameters(p):
            ("PAL_PHASE_INC", f"40'd{p['pal_inc']}"),
            ("COLORBURST_RANGE", "{7'd%d, 10'd%d, 10'd%d}" % tuple(p["cb"]))]
     pr += [(k, b(v)) for k, v in p["sen"].items()]
-    pr += [("N64_PADS", p["n64p"]), ("N64_STICK_DPAD", b(p["n64dpad"])),
+    pr += [("N64_PADS", p["n64p"]), ("N64_STICK_DPAD", b(p["n64dpad"])), ("STICK_DPAD", f"4'b{p['stick']:04b}"), ("EN_MAP", b(p["bmap"])), ("EN_PROFILE", b(p["profile"])),
            ("CODE_SMS", f"5'h{p['codes'][0]:02X}"), ("CODE_PSXM", f"5'h{p['codes'][1]:02X}"),
            ("CODE_PSXM_A", f"5'h{p['codes'][2]:02X}"), ("GUN_X_ORG", p["gunx"]), ("GUN_Y_ORG", p["guny"])]
     return pr
@@ -390,6 +403,7 @@ def files_for(p):
         (s["EN_GUNCON"], ["rtl/vendor/guncon_sio.sv", "rtl/vendor/analogizer_guncon.sv"]),
         (s["EN_PSX_MTAP"], ["rtl/snac/snac_psx_multitap.sv"]),
         (s["EN_SMS"], ["rtl/snac/snac_sms.sv"]),
+        (p["bmap"], ["rtl/snac/analogizer_button_map.sv"]),
         (s["EN_N64"], ["rtl/vendor/analogizer_n64.sv"]),
         (s["EN_PS2"], ["rtl/vendor/debounce.vhd", "rtl/vendor/ps2_keyboard.vhd", "rtl/vendor/ps2_mouse.sv"]),
     ]
@@ -443,9 +457,15 @@ def gen_interact(p):
 
 
 def gen_slot(p):
-    return json.dumps({"name": "Analogizer config", "id": 10, "required": False, "parameters": "0x1000000",
-                       "filename": "analogizer.bin", "extensions": ["bin"],
-                       "address": f"0x{p['cfg_addr'] << 24:08X}", "nonvolatile": False}, indent=4) + "\n"
+    def slot(name, i, parameters, filename, offset):
+        return {"name": name, "id": i, "required": False, "parameters": parameters, "filename": filename,
+                "extensions": ["bin"], "address": f"0x{(p['cfg_addr'] << 24) + offset:08X}", "nonvolatile": False}
+    out = [slot("Analogizer config", 10, "0x1000000", "analogizer.bin", 0)]
+    if p["bmap"]:
+        out.append(slot("Analogizer buttons", 11, "0x1000000", "analogizer_map.bin", 0x1000))
+    if p["profile"]:
+        out.append(slot("Core profile", 12, "0x1000000", f"core_{p['profile']}.bin", 0x2000))
+    return json.dumps(out, indent=4) + "\n"
 
 
 def gen_hook(p):
@@ -458,7 +478,7 @@ def gen_hook(p):
         "bridge_rd_hit": "analogizer_rd_hit", "bridge_rd_data": "analogizer_rd_data",
         "ce_pix": "core_ce_pix", "r": "core_r", "g": "core_g", "b": "core_b", "hs": "core_hs",
         "vs": "core_vs", "hblank": "core_hblank", "vblank": "core_vblank",
-        "gun_game": "1'b0", "gun_cal_btn": "1'b0", "gun_adj_btn": "5'd0",
+        "stick_analog": "1'b1" if p["analog"] else "1'b0", "gun_game": "1'b0", "gun_cal_btn": "1'b0", "gun_adj_btn": "5'd0",
         "cram0_ce_n": "cram0_ce0_n", "cram1_ce_n": "cram1_ce0_n",
     }
     for i in range(1, 5):
@@ -531,7 +551,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     files = {"analogizer.sv": gen_wrapper(p), "analogizer.qip": gen_qip(p, out),
              "core_top_hook.sv": gen_hook(p), "interact_variables.json": gen_interact(p),
-             "data_slot.json": gen_slot(p), "REPORT.md": gen_report(p)}
+             "data_slots.json": gen_slot(p), "REPORT.md": gen_report(p)}
     if p["en"]["EN_FB"]:
         files["analogizer_modes.sv"] = gen_modes(p)
     else:

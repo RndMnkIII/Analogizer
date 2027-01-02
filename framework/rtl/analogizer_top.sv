@@ -12,6 +12,9 @@
 //   +08 rotation (0 = the file's, 1 90 CW, 2 90 CCW);           optional core menu
 //   +0C unused: the controller assignment only comes from analogizer.bin (Toolbox)
 //   +10 SNAC type (0 = the file's; any other value overrides it)
+//   +1000 analogizer_map.bin, button and stick map common to all cores
+//   +2000 core_<name>.bin, profile of this core: the same map, and settings at +2080
+//   Each file has 4 KB reserved and only its first 256 bytes are read, so they can grow
 `default_nettype none
 module analogizer_top #(
     parameter integer CLK_HZ = 50_000_000,
@@ -32,6 +35,9 @@ module analogizer_top #(
     parameter EN_N64 = 1'b0, EN_PS2 = 1'b0,
     parameter integer N64_PADS = 4,
     parameter N64_STICK_DPAD = 1'b0,
+    parameter [3:0] STICK_DPAD = 4'b0000,      // axes that move the d-pad if the user says nothing: {RY, RX, LY, LX}
+    parameter EN_MAP = 1'b1,                   // button and stick map of the SNAC controllers
+    parameter EN_PROFILE = 1'b1,               // profile of this core
     parameter [4:0] CODE_SMS = 5'h16, CODE_PSXM = 5'h17, CODE_PSXM_A = 5'h18,
     parameter integer GUN_X_ORG = 82, GUN_Y_ORG = 21
 )(
@@ -61,6 +67,7 @@ module analogizer_top #(
     // controllers: Pocket ones in, merged ones out (clk_74a)
     input  wire [31:0] cont1_key, cont2_key, cont3_key, cont4_key,
     input  wire [31:0] cont1_joy, cont2_joy, cont3_joy, cont4_joy,
+    input  wire        stick_analog,          // 1: the game is using the sticks as analog axes (quasi-static, any clock)
     output reg  [31:0] p1_key, p2_key, p3_key, p4_key,
     output reg  [31:0] p1_joy, p2_joy, p3_joy, p4_joy,
     output reg  [15:0] p5_key,                // PC Engine multitap
@@ -116,7 +123,7 @@ module analogizer_top #(
     wire [31:0] cfg_74a;
     wire       cfg_hit;
     wire [31:0] cfg_q;
-    analogizer_config #(.CONFIG_ADDR(CONFIG_ADDR), .HONOR_ENABLE(HONOR_ENABLE)) u_cfg (
+    analogizer_config #(.CONFIG_ADDR(CONFIG_ADDR), .HONOR_ENABLE(HONOR_ENABLE), .EN_PROFILE(EN_PROFILE)) u_cfg (
         .clk_74a(clk_74a), .bridge_endian_little(bridge_endian_little), .bridge_addr(bridge_addr),
         .bridge_rd(bridge_rd), .bridge_wr(bridge_wr), .bridge_wr_data(bridge_wr_data),
         .bridge_rd_hit(cfg_hit), .bridge_rd_data(cfg_q),
@@ -134,6 +141,9 @@ module analogizer_top #(
     // core menu options
     wire [31:0] menu_d = bridge_endian_little ? {bridge_wr_data[7:0], bridge_wr_data[15:8],
                                                  bridge_wr_data[23:16], bridge_wr_data[31:24]} : bridge_wr_data;
+    // files are little endian: on the big-endian bridge their bytes arrive reversed
+    wire [31:0] file_word = bridge_endian_little ? bridge_wr_data : {bridge_wr_data[7:0], bridge_wr_data[15:8],
+                                                                   bridge_wr_data[23:16], bridge_wr_data[31:24]};
     reg [1:0] m_fmt = 2'd0, m_rot = 2'd0;
     reg [4:0] m_snac = 5'd0;
     always @(posedge clk_74a)
@@ -327,24 +337,55 @@ module analogizer_top #(
     function automatic [31:0] joy_of(input [31:0] j);
         joy_of = n64_s ? {16'h8080, n64_axis(j[15:8]), n64_axis(j[7:0])} : j;
     endfunction
-    // stick -> d-pad: always on analog controllers used in digital mode
-    function automatic [15:0] pad_of(input [15:0] k, input [31:0] j);
-        reg m;
+    // stick -> d-pad, axis by axis. Never while the game uses the axes as such. Otherwise, what the
+    // user chose for this controller; if nothing, both axes of the left stick in digital mode and
+    // the axes the core chose (STICK_DPAD) in analog mode
+    wire an_s;
+    analogizer_sync u_an (.clk(clk_74a), .i(stick_analog), .o(an_s));
+    function automatic [15:0] pad_of(input [15:0] k, input [31:0] j, input [4:0] a);
+        reg [3:0] m;
         begin
-            m = !st_s || (n64_s && N64_STICK_DPAD);
-            pad_of = k | {12'd0, m && j[7:0] > 8'hC0, m && j[7:0] < 8'h40,
-                                 m && j[15:8] > 8'hC0, m && j[15:8] < 8'h40};
+            m = (an_s && st_s) ? 4'b0000 : a[4] ? a[3:0] : !st_s ? 4'b0011 : STICK_DPAD | {2'b00, {2{n64_s && N64_STICK_DPAD}}};
+            pad_of = k | {12'd0, (m[0] && j[7:0]   > 8'hC0) || (m[2] && j[23:16] > 8'hC0),
+                                 (m[0] && j[7:0]   < 8'h40) || (m[2] && j[23:16] < 8'h40),
+                                 (m[1] && j[15:8]  > 8'hC0) || (m[3] && j[31:24] > 8'hC0),
+                                 (m[1] && j[15:8]  < 8'h40) || (m[3] && j[31:24] < 8'h40)};
         end
     endfunction
     function automatic [31:0] word(input [31:0] base, input [15:0] pad);
         word = {base[31:28] == 4'h0 ? 4'h2 : base[31:28], base[27:16], pad};
     endfunction
 
-    wire [15:0] s1 = pad_of(k1s, j1s), s2 = pad_of(k2s, j2s), s3 = pad_of(k3s, j3s), s4 = pad_of(k4s, j4s);
+    // button map: only A B X Y L1 R1 L2 R2, and only on the SNAC controllers
+    wire [15:0] k1m, k2m, k3m, k4m, k5m;
+    wire [4:0]  axes;                         // {chosen by the user, RY, RX, LY, LX}
+    generate if (EN_MAP) begin : g_map
+        wire [4:0]  type_74;
+        wire [7:0]  m1, m2, m3, m4, m5;
+        analogizer_sync #(.WIDTH(5)) u_mt (.clk(clk_74a), .i(snac_type), .o(type_74));
+        analogizer_button_map u_map (
+            .clk(clk_74a),
+            .wr(bridge_wr && cfg_hit && (bridge_addr[23:8] == 16'h0010 || bridge_addr[23:8] == 16'h0020)),
+            .wr_addr({bridge_addr[13], bridge_addr[7:0]}), .wr_data(file_word), .snac_type(type_74),
+            .in1(k1s[11:4]), .in2(k2s[11:4]), .in3(k3s[11:4]), .in4(k4s[11:4]), .in5(k5s[11:4]),
+            .axes(axes), .out1(m1), .out2(m2), .out3(m3), .out4(m4), .out5(m5)
+        );
+        assign k1m = {k1s[15:12], m1, k1s[3:0]};
+        assign k2m = {k2s[15:12], m2, k2s[3:0]};
+        assign k3m = {k3s[15:12], m3, k3s[3:0]};
+        assign k4m = {k4s[15:12], m4, k4s[3:0]};
+        assign k5m = {k5s[15:12], m5, k5s[3:0]};
+    end else begin : g_nomap
+        assign {k1m, k2m, k3m, k4m, k5m} = {k1s, k2s, k3s, k4s, k5s};
+        assign axes = 5'd0;
+    end endgenerate
+
+    wire [15:0] s1 = pad_of(k1m, j1s, axes), s2 = pad_of(k2m, j2s, axes),
+                s3 = pad_of(k3m, j3s, axes), s4 = pad_of(k4m, j4s, axes);
     always @(posedge clk_74a) begin
         p1_key <= cont1_key; p2_key <= cont2_key; p3_key <= cont3_key; p4_key <= cont4_key;
         p1_joy <= cont1_joy; p2_joy <= cont2_joy; p3_joy <= cont3_joy; p4_joy <= cont4_joy;
-        p5_key <= en_s ? k5s : 16'd0;
+        p5_key <= en_s ? k5m : 16'd0;
         // assignments as Analogizer Toolbox lists them (SNAC port -> Pocket player)
         if (en_s) case (as_s)
             4'd1: begin                                                 // 1 -> P2

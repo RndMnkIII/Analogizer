@@ -32,6 +32,7 @@ sim/lint.sh            # Verilator lint of the 4 examples
 sim/run_video.py       # frame buffer pixel by pixel (examples 03 and 04)
 sim/run_sync.sh        # 480i / 480p sync
 sim/run_snac.sh        # SNES, SMS, PSX multitap
+sim/run_map.sh         # button map and profiles
 sim/run_file.sh        # analogizer.bin: lines, rotation and rate
 sim/run_top.sh         # complete module of example 03
 sim/run_top_hd.sh      # complete module of example 04 (HD profile)
@@ -44,6 +45,7 @@ sim/run_top_hd.sh      # complete module of example 04 (HD profile)
 | 480i: 6 + 6 + 6 vertical pulses and 262.5 lines per field | correct |
 | Complete module: mode changes, SNES pad, assignment, screen blanking | correct |
 | SNES, SMS, PSX multitap with controller models | correct |
+| Button map: 256 button combinations on 4 players, 11 tables; stick axes; profile with and without its own settings | correct |
 | `analogizer.bin`: lines, rotation and rate, with the 112 examples of the format | correct |
 
 **Not checked:**

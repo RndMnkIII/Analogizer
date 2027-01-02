@@ -10,7 +10,7 @@ python3 tools/analogizer_gen.py <config.toml> -o <carpeta>     # Python 3.11 o p
 
 Genera `analogizer.sv` (envoltorio con tus parámetros), `analogizer_modes.sv` (tabla de tiempos, si hay
 frame buffer), `analogizer.qip`, `analogizer.sdc`, `core_top_hook.sv`, `interact_variables.json`,
-`data_slot.json` y `REPORT.md` (tiempos, tamaño de imagen, carga de PSRAM y avisos). No edites los
+`data_slots.json` y `REPORT.md` (tiempos, tamaño de imagen, carga de PSRAM y avisos). No edites los
 generados: cambia el TOML y regenera. Lee siempre los avisos.
 
 ## Referencia del TOML
@@ -39,6 +39,7 @@ overscan_percent = 0            # 0..20: encoge la imagen del frame buffer
 devices = ["db15", "nes", "snes", "pce", "pce_multitap", "sms",
            "psx", "psx_multitap", "guncon", "n64", "ps2"]
 n64_players = 4
+button_map = true               # mapeo de botones (ver 08_mapeo_y_perfiles.md)
 n64_stick_dpad = false          # true: el stick de N64 también mueve la cruceta
 # code_sms = 22                 # códigos propios, por si chocan con los de tu core
 # code_psx_multitap = 23
@@ -49,6 +50,7 @@ n64_stick_dpad = false          # true: el stick de N64 también mueve la crucet
 [analogizer]
 honor_enable = false            # true: el bit "activado" del fichero apaga el puerto
 config_address = 0xF7
+profile = "mi_core"             # perfil propio: core_mi_core.bin
 menu = false                    # true: el menú del core también ofrece formato y giro
 ```
 

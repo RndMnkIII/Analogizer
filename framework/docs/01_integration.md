@@ -41,7 +41,7 @@ If your core already uses a PSRAM, keep only the native paths in `modes` (`rgbs`
 6. APF:
    - `interact.json`: add the items of `interact_variables.json` to `"variables"` (it uses ids
      200-203; change any that clash).
-   - `data.json`: add the object in `data_slot.json` to `"data_slots"`.
+   - `data.json`: add the objects in `data_slots.json` to `"data_slots"`.
    - `core.json`: `"cartridge_adapter": 0` (with `-1` the port is left unpowered).
    - `core.json`: add `"analogizer"` as the **second** item of `platform_ids`, for example
      `["my_platform", "analogizer"]`. The slot needs it to read `Assets/analogizer/common/analogizer.bin`,
